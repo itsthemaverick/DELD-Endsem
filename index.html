@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Syllabus Hub | Sequential Logic Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">DLD</span>
+      <span>Sequential Circuits Exam Guide</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+<a href="01-flip-flops.html" class="">1. Flip-Flops</a>
+<a href="02-ff-conversion.html" class="">2. FF Conversion</a>
+<a href="03-shift-registers.html" class="">3. Shift Registers</a>
+<a href="04-async-sync-counters.html" class="">4. Async & Sync Counters</a>
+<a href="05-bcd-mod-presettable.html" class="">5. BCD, IC 7490 & Preset</a>
+<a href="06-sequential-circuits.html" class="">6. Moore, Mealy & FSM</a>
+    </nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Digital Sequential Circuits — University Exam Guide</h1>
+      <p>Interactive, exam-ready reference covering Flip-Flops, Conversions, Shift Registers, Ring/Johnson Counters, Asynchronous & Synchronous Counters, IC 7490, Presettable Counters, and Moore/Mealy FSMs.</p>
+      <div class="hero-tags"><span class="hero-tag">University Exam Level</span>
+<span class="hero-tag">Verified Tables & K-Maps</span>
+<span class="hero-tag">Interactive Simulators</span>
+<span class="hero-tag">Solved Questions</span></div>
+    </section>
+
+    
+<section class="section-card">
+  <h2>Study Modules (Complete Syllabus Coverage)</h2>
+  <p>Every topic from your syllabus is organised into 6 exam-focused modules with verified truth tables, excitation tables, K-map derivations, SVG circuit diagrams, interactive animations, and solved university exam questions.</p>
+  <div class="grid-3">
+    <a class="hub-card" href="01-flip-flops.html">
+      <div>
+        <span class="hub-num">MODULE 01</span>
+        <h3>Flip-Flops, Truth &amp; Excitation Tables</h3>
+        <p>SR, JK, D, T, Master-Slave JK (MSJK), Race-Around condition, Characteristic Equations, and live timing simulator.</p>
+      </div>
+      <div class="hub-pills">
+        <span class="pill">SR / JK / D / T</span>
+        <span class="pill">MSJK</span>
+        <span class="pill">Excitation Tables</span>
+      </div>
+    </a>
+
+    <a class="hub-card" href="02-ff-conversion.html">
+      <div>
+        <span class="hub-num">MODULE 02</span>
+        <h3>Conversion of Flip-Flops</h3>
+        <p>Step-by-step university exam method with K-maps, worked conversions (SR&rarr;JK, D&rarr;JK, JK&rarr;T, etc.), and 12-way explorer.</p>
+      </div>
+      <div class="hub-pills">
+        <span class="pill">5-Step Method</span>
+        <span class="pill">K-Maps</span>
+        <span class="pill">12 Conversions</span>
+      </div>
+    </a>
+
+    <a class="hub-card" href="03-shift-registers.html">
+      <div>
+        <span class="hub-num">MODULE 03</span>
+        <h3>Shift Registers, Ring &amp; Johnson Counters</h3>
+        <p>SISO, SIPO, PISO, PIPO, Bidirectional, Universal Shift Register (IC 74194), Ring Counter &amp; Johnson (Twisted Ring) Counter.</p>
+      </div>
+      <div class="hub-pills">
+        <span class="pill">IC 74194</span>
+        <span class="pill">Ring &amp; Johnson</span>
+        <span class="pill">Live Animator</span>
+      </div>
+    </a>
+
+    <a class="hub-card" href="04-async-sync-counters.html">
+      <div>
+        <span class="hub-num">MODULE 04</span>
+        <h3>Asynchronous &amp; Synchronous Counters</h3>
+        <p>Ripple Up/Down counters, propagation delay &amp; f<sub>max</sub>, Synchronous counter design via excitation tables, and side-by-side comparison.</p>
+      </div>
+      <div class="hub-pills">
+        <span class="pill">Ripple Delay</span>
+        <span class="pill">Sync Design</span>
+        <span class="pill">Comparison</span>
+      </div>
+    </a>
+
+    <a class="hub-card" href="05-bcd-mod-presettable.html">
+      <div>
+        <span class="hub-num">MODULE 05</span>
+        <h3>BCD, Modulus (IC 7490) &amp; Presettable Counters</h3>
+        <p>Decade/BCD counters, IC 7490 pinout &amp; MOD-N designs (MOD-6, 10, 24, 60), and Presettable counters (IC 74193).</p>
+      </div>
+      <div class="hub-pills">
+        <span class="pill">IC 7490 Pinout</span>
+        <span class="pill">MOD-N Design</span>
+        <span class="pill">IC 74193</span>
+      </div>
+    </a>
+
+    <a class="hub-card" href="06-sequential-circuits.html">
+      <div>
+        <span class="hub-num">MODULE 06</span>
+        <h3>Moore, Mealy, State Reduction &amp; Assignment</h3>
+        <p>Synchronous sequential circuits, "101" sequence detector (Moore &amp; Mealy), State Diagrams, State Tables, Row-Matching/Implication reduction &amp; Assignment rules.</p>
+      </div>
+      <div class="hub-pills">
+        <span class="pill">Moore vs Mealy</span>
+        <span class="pill">State Reduction</span>
+        <span class="pill">FSM Simulator</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>Syllabus Revision Tracker</h2>
+  <p id="progressText" style="font-weight:700; color:var(--primary-dark);">0 / 18 topics revised (0%)</p>
+  <div style="height:12px; background:var(--surface-alt); border-radius:999px; overflow:hidden; margin-bottom:1.1rem; border:1px solid var(--border);">
+    <div id="progressFill" style="height:100%; width:0%; background:linear-gradient(90deg, var(--primary), var(--success)); transition:width 0.3s;"></div>
+  </div>
+  <div class="grid-3">
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t1"> SR, JK, D, T Flip-Flops</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t2"> Master-Slave JK (MSJK)</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t3"> Truth &amp; Excitation Tables</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t4"> Conversion of Flip-Flops</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t5"> Shift Registers (SISO/SIPO/PISO/PIPO)</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t6"> Bidirectional Shift Register</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t7"> Universal Shift Register (IC 74194)</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t8"> Ring Counter</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t9"> Johnson (Twisted Ring) Counter</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t10"> Asynchronous (Ripple) Counter</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t11"> Synchronous Counter Design</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t12"> BCD / Decade Counter</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t13"> Modulus of Counter &amp; IC 7490</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t14"> Presettable Counter (IC 74193)</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t15"> Moore &amp; Mealy Circuits</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t16"> State Diagram &amp; State Table</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t17"> State Reduction (Minimization)</label>
+    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t18"> State Assignment Rules</label>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>Last-Minute Exam Formula &amp; Equation Cheat Sheet</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Flip-Flop / Topic</th>
+          <th>Characteristic Equation / Key Formula</th>
+          <th>Exam Watch-Out</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>SR Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = S + R&#772;Q<sub>n</sub></code> (with <code>S&middot;R = 0</code>)</td><td class="left">S=1, R=1 is invalid / forbidden state</td></tr>
+        <tr><td><strong>JK Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = JQ&#772;<sub>n</sub> + K&#772;Q<sub>n</sub></code></td><td class="left">J=K=1 toggles; causes race-around in level-triggered FF</td></tr>
+        <tr><td><strong>D Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = D</code></td><td class="left">Used in shift registers &amp; data latches</td></tr>
+        <tr><td><strong>T Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = T &oplus; Q<sub>n</sub> = TQ&#772;<sub>n</sub> + T&#772;Q<sub>n</sub></code></td><td class="left">Divide-by-2 frequency divider when T=1</td></tr>
+        <tr><td><strong>Ring / Johnson (N FFs)</strong></td><td>Ring: <code>MOD = N</code> &nbsp;|&nbsp; Johnson: <code>MOD = 2N</code></td><td class="left">Johnson uses inverted feedback <code>Q&#772;<sub>N-1</sub> &rarr; D<sub>0</sub></code></td></tr>
+        <tr><td><strong>Ripple Counter f<sub>max</sub></strong></td><td><code>f<sub>max</sub> = 1 / (N &middot; t<sub>pd</sub>)</code></td><td class="left">Total delay grows linearly with number of FFs (N)</td></tr>
+        <tr><td><strong>MOD-N Flip-Flops</strong></td><td><code>2<sup>n-1</sup> &lt; N &le; 2<sup>n</sup></code></td><td class="left">Number of unused states = <code>2<sup>n</sup> - N</code></td></tr>
+        <tr><td><strong>IC 7490</strong></td><td>Internal <code>MOD-2</code> (CLK A) + <code>MOD-5</code> (CLK B)</td><td class="left">Pins: V<sub>CC</sub>=5, GND=10, Q<sub>A</sub>=12 &rarr; CLK B=1 for BCD</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+    
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>
