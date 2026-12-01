@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intel Evolution & MPU vs MCU | Microprocessors &amp; Edge AI Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-badge">MPU &amp; AI</span><span>Processors &amp; Edge AI Guide</span></a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-intel-evolution-mpu-mcu.html" class="active">1. Intel Evolution & MPU/MCU</a>
+<a href="02-x86-pentium.html" class="">2. Intel x86 (Pentium)</a>
+<a href="03-arm-cortex-mobile-ai.html" class="">3. ARM Cortex & Mobile AI</a>
+<a href="04-nvidia-jetson-edge-ai.html" class="">4. NVIDIA Jetson Edge AI</a>
+<a href="05-assembly-c-examples.html" class="">5. Assembly & C Code</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 1: Evolution of Intel Microprocessors & MPU vs MCU</h1>
+      <p>Complete timeline from Intel 4004 to Core, real chip photographs, Von Neumann vs Harvard architecture, and 8-point Microprocessor vs Microcontroller comparison.</p>
+      <div class="hero-tags"><span class="hero-tag">4004 to Core</span>
+<span class="hero-tag">Interactive Timeline</span>
+<span class="hero-tag">MPU vs MCU</span>
+<span class="hero-tag">Von Neumann vs Harvard</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive Intel Microprocessor Evolution Explorer (1971 &rarr; Today)</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Slide Through 50+ Years of Intel Microprocessor Milestones</span>
+      <div class="sim-controls" style="flex:1; max-width:420px;">
+        <span style="font-family:var(--mono);font-size:0.82rem;">4004</span>
+        <input id="intelSlider" type="range" min="0" max="7" value="6" style="flex:1;">
+        <span style="font-family:var(--mono);font-size:0.82rem;">Core</span>
+      </div>
+    </div>
+    <div id="intelCardOut"></div>
+  </div>
+  <div class="photo-grid"><div class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Intel_C4004.jpg?width=520" alt="Intel 4004 (1971)" loading="lazy" onerror="imgFallback(this)"><div class="photo-fallback">Intel 4004 (1971)<br><small>(Connect to internet to load Wikimedia photo)</small></div><div class="photo-cap"><strong>Intel 4004 (1971)</strong>First 4-bit CPU; 16-pin ceramic DIP, 740 kHz.</div></div><div class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/I8086_(1).jpg?width=520" alt="Intel 8086 (1978)" loading="lazy" onerror="imgFallback(this)"><div class="photo-fallback">Intel 8086 (1978)<br><small>(Connect to internet to load Wikimedia photo)</small></div><div class="photo-cap"><strong>Intel 8086 (1978)</strong>First 16-bit x86 processor; 40-pin DIP, 20-bit address bus (1 MB).</div></div><div class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Intel_Pentium.jpg?width=520" alt="Intel Pentium (1993)" loading="lazy" onerror="imgFallback(this)"><div class="photo-fallback">Intel Pentium (1993)<br><small>(Connect to internet to load Wikimedia photo)</small></div><div class="photo-cap"><strong>Intel Pentium (1993)</strong>Superscalar 32-bit IA-32 CPU with 64-bit data bus & 3.1M transistors.</div></div></div>
+</section>
+
+<section class="section-card">
+  <h2>2. Evolution of Intel Microprocessors (Complete Exam Table)</h2>
+  <p>From a 4-bit calculator chip with 2,300 transistors in 1971 to billion-transistor multi-core AI processors today, Intel's microprocessor evolution closely followed <strong>Moore's Law</strong> (transistor density roughly doubling every ~2 years).</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Processor</th><th>Year</th><th>Word Size</th><th>Data Bus</th><th>Address Bus (Max RAM)</th><th>Transistors</th><th>Key Milestone</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>4004</strong></td><td>1971</td><td>4-bit</td><td>4-bit</td><td>12-bit (4 KB)</td><td>2,300</td><td class="left">World's first commercial single-chip CPU</td></tr>
+        <tr><td><strong>8008</strong></td><td>1972</td><td>8-bit</td><td>8-bit</td><td>14-bit (16 KB)</td><td>3,500</td><td class="left">First 8-bit microprocessor</td></tr>
+        <tr><td><strong>8080</strong></td><td>1974</td><td>8-bit</td><td>8-bit</td><td>16-bit (64 KB)</td><td>6,000</td><td class="left">Powered Altair 8800 (first personal computer)</td></tr>
+        <tr><td><strong>8085</strong></td><td>1976</td><td>8-bit</td><td>8-bit</td><td>16-bit (64 KB)</td><td>6,500</td><td class="left">Single +5V supply, on-chip clock &amp; 5 interrupts</td></tr>
+        <tr class="hl-active"><td><strong>8086</strong></td><td>1978</td><td>16-bit</td><td>16-bit</td><td>20-bit (1 MB)</td><td>29,000</td><td class="left">Birth of x86 ISA, segmentation, 6-byte queue</td></tr>
+        <tr><td><strong>80286</strong></td><td>1982</td><td>16-bit</td><td>16-bit</td><td>24-bit (16 MB)</td><td>134,000</td><td class="left">Protected mode &amp; hardware multitasking</td></tr>
+        <tr><td><strong>80386</strong></td><td>1985</td><td>32-bit</td><td>32-bit</td><td>32-bit (4 GB)</td><td>275,000</td><td class="left">First 32-bit IA-32 CPU, paging, Virtual 8086</td></tr>
+        <tr><td><strong>80486</strong></td><td>1989</td><td>32-bit</td><td>32-bit</td><td>32-bit (4 GB)</td><td>1.2 M</td><td class="left">On-chip 8 KB L1 cache + integrated x87 FPU</td></tr>
+        <tr class="hl-toggle"><td><strong>Pentium (P5)</strong></td><td>1993</td><td>32-bit</td><td>64-bit</td><td>32-bit (4 GB)</td><td>3.1 M</td><td class="left">Superscalar dual U/V pipes, 16 KB split L1</td></tr>
+        <tr><td><strong>Core i-Series</strong></td><td>2008+</td><td>64-bit</td><td>64/128-bit</td><td>48+ bit (TB)</td><td>Billions</td><td class="left">Multi-core, Hyper-Threading, Hybrid P/E cores, NPU</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. Overview: Microprocessor (MPU) vs Microcontroller (MCU)</h2>
+  <p>A <strong>Microprocessor (MPU)</strong> is strictly the <em>CPU on a single chip</em> (ALU + Control Unit + Registers) designed for general-purpose computing — it requires external RAM, ROM, timers, and I/O chips on a motherboard. A <strong>Microcontroller (MCU)</strong> is a complete <em>System-on-Chip (SoC)</em> integrating the CPU, Flash ROM, SRAM, Timers, ADC, and I/O ports onto a single IC for dedicated embedded control.</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 680 180" width="640" height="175">
+      <defs><style>.b1{fill:#e0e7ff;stroke:#4338ca;stroke-width:2}.b2{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.sub{fill:#fff;stroke:#475569;stroke-width:1.5}.w{stroke:#0f172a;stroke-width:1.8;fill:none}.t{font:bold 11.5px monospace;fill:#0f172a}</style></defs>
+      <text x="85" y="18" class="t">MICROPROCESSOR SYSTEM (External Chips)</text>
+      <rect x="20" y="34" width="115" height="62" rx="8" class="b1"/><text x="58" y="62" class="t">CPU</text><text x="38" y="79" class="t">(MPU Chip)</text>
+      <rect x="175" y="28" width="120" height="30" rx="5" class="sub"/><text x="195" y="47" class="t">External RAM</text>
+      <rect x="175" y="66" width="120" height="30" rx="5" class="sub"/><text x="195" y="85" class="t">External ROM</text>
+      <rect x="175" y="104" width="120" height="30" rx="5" class="sub"/><text x="188" y="123" class="t">Timers &amp; I/O</text>
+      <line x1="135" y1="65" x2="155" y2="65" class="w"/><line x1="155" y1="43" x2="155" y2="119" class="w"/>
+      <line x1="155" y1="43" x2="175" y2="43" class="w"/><line x1="155" y1="81" x2="175" y2="81" class="w"/><line x1="155" y1="119" x2="175" y2="119" class="w"/>
+      <text x="60" y="160" style="font:11px monospace;fill:#475569;">Von Neumann (Shared Bus)</text>
+      <line x1="335" y1="15" x2="335" y2="170" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,4"/>
+      <text x="415" y="18" class="t">MICROCONTROLLER (Single Chip)</text>
+      <rect x="370" y="28" width="285" height="118" rx="10" class="b2"/>
+      <rect x="385" y="42" width="85" height="40" rx="5" class="sub"/><text x="415" y="66" class="t">CPU</text>
+      <rect x="482" y="42" width="75" height="40" rx="5" class="sub"/><text x="505" y="66" class="t">RAM</text>
+      <rect x="568" y="42" width="75" height="40" rx="5" class="sub"/><text x="588" y="66" class="t">Flash</text>
+      <rect x="385" y="94" width="85" height="38" rx="5" class="sub"/><text x="405" y="117" class="t">Timers</text>
+      <rect x="482" y="94" width="75" height="38" rx="5" class="sub"/><text x="498" y="117" class="t">ADC/PWM</text>
+      <rect x="568" y="94" width="75" height="38" rx="5" class="sub"/><text x="580" y="117" class="t">I/O Port</text>
+      <text x="420" y="162" style="font:11px monospace;fill:#16a34a;font-weight:bold;">Harvard (Separate Code &amp; Data Buses)</text>
+    </svg>
+    <div class="diagram-caption">Fig 1.1: Structural Difference Between a Microprocessor System (MPU) and a Single-Chip Microcontroller (MCU)</div>
+  </div>
+
+  <div class="photo-grid"><div class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/8051_microcontroller.jpg?width=520" alt="Intel 8051 Microcontroller" loading="lazy" onerror="imgFallback(this)"><div class="photo-fallback">Intel 8051 Microcontroller<br><small>(Connect to internet to load Wikimedia photo)</small></div><div class="photo-cap"><strong>Intel 8051 Microcontroller</strong>Classic 8-bit MCU with on-chip ROM, RAM, 4 I/O ports, timers & UART.</div></div><div class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Arduino-uno.jpg?width=520" alt="Arduino Uno (ATmega328P MCU)" loading="lazy" onerror="imgFallback(this)"><div class="photo-fallback">Arduino Uno (ATmega328P MCU)<br><small>(Connect to internet to load Wikimedia photo)</small></div><div class="photo-cap"><strong>Arduino Uno (ATmega328P MCU)</strong>Popular 8-bit AVR Harvard-architecture microcontroller development board.</div></div></div>
+
+  <h3>8-Point Exam Comparison: Microprocessor vs Microcontroller</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Microprocessor (MPU)</th><th>Microcontroller (MCU)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Core Concept</strong></td><td class="left">Heart of a computer system (CPU only on chip)</td><td class="left">Heart of an embedded system (Complete computer on chip)</td></tr>
+        <tr><td><strong>Memory &amp; I/O</strong></td><td class="left">External RAM, ROM, I/O &amp; timers required</td><td class="left">RAM, Flash ROM, I/O ports, ADC, Timers built-in</td></tr>
+        <tr><td><strong>Architecture</strong></td><td class="left">Mostly Von Neumann (shared memory &amp; bus)</td><td class="left">Mostly Harvard (separate program &amp; data memory)</td></tr>
+        <tr><td><strong>Clock Speed</strong></td><td class="left">Very high (1 GHz to 6 GHz)</td><td class="left">Moderate / Low (8 MHz to ~400 MHz)</td></tr>
+        <tr><td><strong>Power Consumption</strong></td><td class="left">High (15 W to 150+ W; needs heatsink/fan)</td><td class="left">Ultra-low (milliwatts / microwatts; battery-friendly)</td></tr>
+        <tr><td><strong>Cost &amp; PCB Size</strong></td><td class="left">High overall system cost &amp; large motherboard</td><td class="left">Very low cost &amp; compact single-chip design</td></tr>
+        <tr><td><strong>Bit Manipulation</strong></td><td class="left">Limited bit-level instructions</td><td class="left">Rich bit-addressable I/O &amp; real-time interrupt handling</td></tr>
+        <tr><td><strong>Examples</strong></td><td class="left">Intel 8086, Pentium, Core i7, AMD Ryzen</td><td class="left">Intel 8051, ATmega328P, STM32 (Cortex-M), ESP32</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Trace the evolution of Intel microprocessors from 4004 to Pentium / Core, highlighting bus widths and architectural breakthroughs.</span><span class="marks-badge">6-8 Marks</span></button>
+    <div class="qa-a">Present the Evolution Table from Section 2 (4004 &rarr; 8085 &rarr; 8086 &rarr; 80286 &rarr; 80386 &rarr; 80486 &rarr; Pentium &rarr; Core), explicitly highlighting 8086 (16-bit x86 birth), 80386 (32-bit IA-32 + paging), 80486 (on-chip L1 cache + FPU), and Pentium (superscalar U/V pipelines + 64-bit data bus).</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Differentiate between a Microprocessor and a Microcontroller (minimum 6 points) with block diagrams.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Draw Fig 1.1 showing external vs internal peripherals and tabulate at least 6 points from Section 3 (Integration, Architecture, Clock speed, Power consumption, System cost, Real-time applications &amp; examples).</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="index.html">&larr; Syllabus Hub</a><a class="btn btn-primary" href="02-x86-pentium.html">Module 2: Intel x86 (Pentium) &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>

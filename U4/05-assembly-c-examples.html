@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assembly & C-Code Examples | Microprocessors &amp; Edge AI Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-badge">MPU &amp; AI</span><span>Processors &amp; Edge AI Guide</span></a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-intel-evolution-mpu-mcu.html" class="">1. Intel Evolution & MPU/MCU</a>
+<a href="02-x86-pentium.html" class="">2. Intel x86 (Pentium)</a>
+<a href="03-arm-cortex-mobile-ai.html" class="">3. ARM Cortex & Mobile AI</a>
+<a href="04-nvidia-jetson-edge-ai.html" class="">4. NVIDIA Jetson Edge AI</a>
+<a href="05-assembly-c-examples.html" class="active">5. Assembly & C Code</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 5: Assembly & C-Code-Based Examples (x86, ARM, Embedded C & CUDA)</h1>
+      <p>Exam-ready code examples across Intel x86 assembly, ARM RISC assembly, bare-metal Embedded C, and NVIDIA Jetson CUDA C++ — with a live step-by-step register simulator.</p>
+      <div class="hero-tags"><span class="hero-tag">x86 Assembly</span>
+<span class="hero-tag">ARM Assembly</span>
+<span class="hero-tag">Embedded C</span>
+<span class="hero-tag">Jetson CUDA C++</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive Live x86 &amp; ARM Assembly Execution Simulator</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Step Through Real Assembly Instructions &amp; Watch CPU Registers Change Live</span>
+      <div class="sim-controls">
+        <select id="asmProgSel">
+          <option value="X86_SUM" selected>x86 (IA-32): Sum of 1 to 4 Loop</option>
+          <option value="ARM_ADD">ARM RISC: 3-Operand Arithmetic &amp; Barrel Shift</option>
+        </select>
+        <button id="asmStepBtn" class="btn btn-primary">&#9654; Step Instruction</button>
+        <button id="asmResetBtn" class="btn">Reset</button>
+      </div>
+    </div>
+    <pre class="code-block" id="asmCodeDisplay"></pre>
+    <div class="reg-grid" id="asmRegDisplay"></div>
+    <p id="asmStepLog" style="text-align:center; font-size:0.92rem; margin-top:0.6rem;"></p>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Simple Intel x86 (IA-32) Assembly Examples</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Example 1: Add Two 32-Bit Numbers (NASM / Intel Syntax)</h3>
+      <pre class="code-block"><span class="kw">section</span> .data
+    num1 <span class="kw">dd</span> <span class="nm">25</span>          <span class="cm">; 32-bit integer 25</span>
+    num2 <span class="kw">dd</span> <span class="nm">17</span>          <span class="cm">; 32-bit integer 17</span>
+    res  <span class="kw">dd</span> <span class="nm">0</span>           <span class="cm">; Variable to store sum</span>
+
+<span class="kw">section</span> .text
+    <span class="kw">MOV</span> <span class="rg">EAX</span>, [num1]     <span class="cm">; Load num1 (25) into EAX</span>
+    <span class="kw">ADD</span> <span class="rg">EAX</span>, [num2]     <span class="cm">; EAX = EAX + num2 (42)</span>
+    <span class="kw">MOV</span> [res], <span class="rg">EAX</span>      <span class="cm">; Store result back to RAM</span></pre>
+    </div>
+
+    <div>
+      <h3>Example 2: Sum of First N Natural Numbers (Loop)</h3>
+      <pre class="code-block"><span class="cm">; Computes 1 + 2 + ... + 10 = 55 in EAX</span>
+    <span class="kw">XOR</span> <span class="rg">EAX</span>, <span class="rg">EAX</span>        <span class="cm">; Clear accumulator EAX = 0</span>
+    <span class="kw">MOV</span> <span class="rg">ECX</span>, <span class="nm">10</span>         <span class="cm">; Loop counter ECX = 10</span>
+SUM_LOOP:
+    <span class="kw">ADD</span> <span class="rg">EAX</span>, <span class="rg">ECX</span>        <span class="cm">; EAX = EAX + ECX</span>
+    <span class="kw">DEC</span> <span class="rg">ECX</span>             <span class="cm">; ECX = ECX - 1 (updates ZF)</span>
+    <span class="kw">JNZ</span> SUM_LOOP        <span class="cm">; Repeat until ECX == 0</span>
+    <span class="cm">; Result: EAX = 55 (0x37)</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. Simple ARM RISC Assembly Examples</h2>
+  <p>Notice the clean <strong>Load-Store</strong> and <strong>3-Operand</strong> RISC syntax (<code>OP Dest, Src1, Src2</code>) compared to x86's 2-operand syntax:</p>
+  <div class="grid-2">
+    <div>
+      <h3>Example 3: ARM Load-Store Addition</h3>
+      <pre class="code-block"><span class="cm">; ARM 32-bit Assembly: Add two values from memory</span>
+    <span class="kw">LDR</span> <span class="rg">R0</span>, =num1       <span class="cm">; Load address of num1</span>
+    <span class="kw">LDR</span> <span class="rg">R1</span>, [<span class="rg">R0</span>]        <span class="cm">; R1 = Memory[num1]</span>
+    <span class="kw">LDR</span> <span class="rg">R0</span>, =num2       <span class="cm">; Load address of num2</span>
+    <span class="kw">LDR</span> <span class="rg">R2</span>, [<span class="rg">R0</span>]        <span class="cm">; R2 = Memory[num2]</span>
+    <span class="kw">ADD</span> <span class="rg">R3</span>, <span class="rg">R1</span>, <span class="rg">R2</span>      <span class="cm">; R3 = R1 + R2 (3-operand!)</span>
+    <span class="kw">LDR</span> <span class="rg">R0</span>, =res
+    <span class="kw">STR</span> <span class="rg">R3</span>, [<span class="rg">R0</span>]        <span class="cm">; Store R3 into Memory[res]</span></pre>
+    </div>
+
+    <div>
+      <h3>Example 4: ARM Factorial of N (Using SUBS &amp; BNE)</h3>
+      <pre class="code-block"><span class="cm">; Computes 5! = 120 in R1</span>
+    <span class="kw">MOV</span> <span class="rg">R0</span>, #<span class="nm">5</span>          <span class="cm">; Counter N = 5</span>
+    <span class="kw">MOV</span> <span class="rg">R1</span>, #<span class="nm">1</span>          <span class="cm">; Factorial result = 1</span>
+FACT_LOOP:
+    <span class="kw">MUL</span> <span class="rg">R1</span>, <span class="rg">R1</span>, <span class="rg">R0</span>      <span class="cm">; R1 = R1 * R0</span>
+    <span class="kw">SUBS</span> <span class="rg">R0</span>, <span class="rg">R0</span>, #<span class="nm">1</span>     <span class="cm">; R0 = R0 - 1 &amp; update CPSR flags</span>
+    <span class="kw">BNE</span> FACT_LOOP       <span class="cm">; Branch if Not Equal to 0</span>
+    <span class="cm">; Result: R1 = 120 (0x78)</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. C-Code Examples: Embedded Microcontroller &amp; NVIDIA Jetson CUDA</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Example 5: Embedded C (MCU GPIO Sensor Alarm)</h3>
+      <pre class="code-block"><span class="cm">// Bare-metal C for ARM Cortex-M / AVR MCU</span>
+<span class="kw">#include</span> &lt;stdint.h&gt;
+<span class="kw">#define</span> TEMP_LIMIT <span class="nm">40</span>
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">while</span> (<span class="nm">1</span>) {                  <span class="cm">// Super-loop</span>
+        uint16_t temp = read_ADC_sensor();
+        <span class="kw">if</span> (temp &gt; TEMP_LIMIT) {
+            GPIO_PORTB |= (<span class="nm">1</span> &lt;&lt; <span class="nm">3</span>);  <span class="cm">// Set Pin 3 HIGH (Fan ON)</span>
+        } <span class="kw">else</span> {
+            GPIO_PORTB &amp;= ~(<span class="nm">1</span> &lt;&lt; <span class="nm">3</span>); <span class="cm">// Clear Pin 3 LOW (Fan OFF)</span>
+        }
+    }
+}</pre>
+    </div>
+
+    <div>
+      <h3>Example 6: NVIDIA Jetson CUDA C++ (Parallel Vector Add)</h3>
+      <pre class="code-block"><span class="cm">// Runs simultaneously on N parallel GPU CUDA threads!</span>
+<span class="kw">__global__ void</span> vectorAdd(<span class="kw">float</span> *A, <span class="kw">float</span> *B, <span class="kw">float</span> *C, <span class="kw">int</span> N) {
+    <span class="kw">int</span> i = blockIdx.x * blockDim.x + threadIdx.x;
+    <span class="kw">if</span> (i &lt; N) {
+        C[i] = A[i] + B[i];      <span class="cm">// Each GPU thread adds 1 element</span>
+    }
+}
+
+<span class="cm">// Launch 256 threads/block on Jetson GPU:</span>
+<span class="cm">// vectorAdd&lt;&lt;&lt;(N+255)/256, 256&gt;&gt;&gt;(d_A, d_B, d_C, N);</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>5. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Write an x86 assembly program and an equivalent ARM assembly program to find the sum of the first 10 natural numbers. Compare both.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Write Example 2 (x86: <code>XOR EAX,EAX; MOV ECX,10; ADD EAX,ECX; DEC ECX; JNZ</code>) and ARM equivalent (<code>MOV R1,#0; MOV R0,#10; ADD R1,R1,R0; SUBS R0,R0,#1; BNE</code>). Highlight that ARM uses explicit <code>S</code> suffix (<code>SUBS</code>) to update flags and 3-operand syntax, whereas x86 uses 2-operand syntax and updates flags implicitly on <code>DEC/ADD</code>.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Explain how a CUDA C++ kernel on NVIDIA Jetson executes a vector addition in parallel compared to a standard C for-loop on a CPU.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">On a CPU, <code>for(int i=0; i&lt;N; i++) C[i]=A[i]+B[i];</code> executes sequentially in <code>O(N)</code> iterations. On Jetson's GPU, the <code>__global__</code> CUDA kernel spawns <code>N</code> lightweight hardware threads where each thread computes its unique index <code>i = blockIdx.x * blockDim.x + threadIdx.x</code> and executes <code>C[i] = A[i] + B[i]</code> concurrently across hundreds/thousands of CUDA cores!</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="04-nvidia-jetson-edge-ai.html">&larr; Module 4: NVIDIA Jetson Edge AI</a><a class="btn btn-primary" href="index.html">Back to Syllabus Hub &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intel x86 (Pentium) Architecture | Microprocessors &amp; Edge AI Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-badge">MPU &amp; AI</span><span>Processors &amp; Edge AI Guide</span></a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-intel-evolution-mpu-mcu.html" class="">1. Intel Evolution & MPU/MCU</a>
+<a href="02-x86-pentium.html" class="active">2. Intel x86 (Pentium)</a>
+<a href="03-arm-cortex-mobile-ai.html" class="">3. ARM Cortex & Mobile AI</a>
+<a href="04-nvidia-jetson-edge-ai.html" class="">4. NVIDIA Jetson Edge AI</a>
+<a href="05-assembly-c-examples.html" class="">5. Assembly & C Code</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 2: Intel x86 (Pentium) — Architecture, Registers & Instructions</h1>
+      <p>Deep dive into Pentium P5 superscalar U/V pipelines, split L1 caches, dynamic branch prediction, IA-32 registers, instruction categories, and interactive simulators.</p>
+      <div class="hero-tags"><span class="hero-tag">Superscalar U/V Pipes</span>
+<span class="hero-tag">16 KB Split L1</span>
+<span class="hero-tag">IA-32 Registers</span>
+<span class="hero-tag">6 Instruction Types</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive Pentium U/V Superscalar Pipeline &amp; 32-Bit Register Slicer</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Live IA-32 Register Bit-Slicer (EAX &rarr; AX &rarr; AH / AL)</span>
+      <div class="sim-controls">
+        <label>32-Bit Hex Value: <code>0x</code><input id="regHexInput" type="text" value="1234ABCD" maxlength="8" style="width:108px;"></label>
+      </div>
+    </div>
+    <div class="reg-grid">
+      <div class="reg-box changed"><div class="reg-lbl">EAX (32-bit: 31..0)</div><div class="reg-val" id="valEAX">0x1234ABCD</div></div>
+      <div class="reg-box"><div class="reg-lbl">AX (Lower 16-bit: 15..0)</div><div class="reg-val" id="valAX">0xABCD</div></div>
+      <div class="reg-box"><div class="reg-lbl">AH (High Byte: 15..8)</div><div class="reg-val" id="valAH">0xAB</div></div>
+      <div class="reg-box"><div class="reg-lbl">AL (Low Byte: 7..0)</div><div class="reg-val" id="valAL">0xCD</div></div>
+    </div>
+  </div>
+
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Pentium Superscalar Dual-Pipeline (U &amp; V Pipe) Animator</span>
+      <div class="sim-controls">
+        <button id="pipeStepBtn" class="btn btn-primary">&#9654; Next Clock Cycle</button>
+        <button id="pipeResetBtn" class="btn">Reset</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="left">Instruction (Paired in U &amp; V Pipes)</th><th>CLK 1</th><th>CLK 2</th><th>CLK 3</th><th>CLK 4</th><th>CLK 5</th><th>CLK 6</th></tr></thead>
+        <tbody id="pipeTableBody"></tbody>
+      </table>
+    </div>
+    <p id="pipeStatus" style="text-align:center; font-size:0.9rem;"></p>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Intel x86 (Pentium P5) Superscalar Architecture</h2>
+  <p>Introduced in 1993 with <strong>3.1 million transistors</strong>, the <strong>Intel Pentium</strong> was the first <strong>superscalar</strong> x86 (IA-32) microprocessor — capable of executing <strong>two integer instructions simultaneously in a single clock cycle</strong>.</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 680 250" width="640" height="240">
+      <defs><style>.b{fill:#e0e7ff;stroke:#4338ca;stroke-width:2}.c{fill:#fef3c7;stroke:#d97706;stroke-width:2}.p{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.f{fill:#ede9fe;stroke:#7c3aed;stroke-width:2}.w{stroke:#0f172a;stroke-width:1.8;fill:none}.t{font:bold 11.5px monospace;fill:#0f172a}</style></defs>
+      <rect x="190" y="10" width="300" height="36" rx="6" class="b"/>
+      <text x="205" y="32" class="t">Bus Interface Unit (64-bit Data, 32-bit Addr)</text>
+      <rect x="45" y="64" width="215" height="44" rx="6" class="c"/><text x="68" y="84" class="t">8 KB Code Cache (L1)</text><text x="80" y="100" style="font:10px monospace;fill:#475569;">2-way Set Associative</text>
+      <rect x="420" y="64" width="215" height="44" rx="6" class="c"/><text x="445" y="84" class="t">8 KB Data Cache (L1)</text><text x="455" y="100" style="font:10px monospace;fill:#475569;">MESI Write-Back</text>
+      <rect x="275" y="64" width="130" height="44" rx="6" class="b"/><text x="296" y="84" class="t">Branch Target</text><text x="292" y="100" class="t">Buffer (256)</text>
+      <rect x="65" y="124" width="285" height="32" rx="6" class="b"/><text x="108" y="144" class="t">Prefetch Buffers &amp; Dual Decode Unit</text>
+      <rect x="45" y="174" width="165" height="58" rx="8" class="p"/><text x="72" y="198" class="t">U-Pipeline (ALU)</text><text x="62" y="216" style="font:10px monospace;fill:#14532d;">All integer + complex</text>
+      <rect x="230" y="174" width="165" height="58" rx="8" class="p"/><text x="256" y="198" class="t">V-Pipeline (ALU)</text><text x="245" y="216" style="font:10px monospace;fill:#14532d;">Simple paired integer</text>
+      <rect x="420" y="174" width="215" height="58" rx="8" class="f"/><text x="452" y="198" class="t">8-Stage Pipelined FPU</text><text x="445" y="216" style="font:10px monospace;fill:#4c1d95;">80-bit Floating-Point Regs</text>
+      <line x1="250" y1="46" x2="152" y2="64" class="w"/>
+      <line x1="430" y1="46" x2="528" y2="64" class="w"/>
+      <line x1="152" y1="108" x2="152" y2="124" class="w"/>
+      <line x1="340" y1="108" x2="310" y2="124" class="w"/>
+      <line x1="130" y1="156" x2="130" y2="174" class="w"/>
+      <line x1="305" y1="156" x2="305" y2="174" class="w"/>
+      <line x1="528" y1="108" x2="528" y2="174" class="w"/>
+    </svg>
+    <div class="diagram-caption">Fig 2.1: Intel Pentium (P5) Superscalar Architecture Block Diagram</div>
+  </div>
+
+  <h3>6 Key Architectural Features of Intel Pentium (Write in Exam!)</h3>
+  <ol>
+    <li><strong>Superscalar Dual Integer Pipelines (U &amp; V Pipes):</strong> Two independent 5-stage pipelines (<code>PF &rarr; D1 &rarr; D2 &rarr; EX &rarr; WB</code>). The <strong>U-pipe</strong> executes any x86 integer instruction; the <strong>V-pipe</strong> executes simple paired instructions simultaneously, achieving up to 2 instructions per clock!</li>
+    <li><strong>16 KB Split On-Chip L1 Cache (Harvard Internal Cache):</strong> Separate <strong>8 KB Code Cache</strong> and <strong>8 KB Data Cache</strong> (both 2-way set associative, 32-byte line size). Eliminates instruction/data fetch conflicts and uses the <strong>MESI</strong> (Modified, Exclusive, Shared, Invalid) write-back protocol.</li>
+    <li><strong>Dynamic Branch Prediction:</strong> Uses a <strong>256-entry Branch Target Buffer (BTB)</strong> with 2-bit history counters to predict jump/loop outcomes before execution, preventing costly pipeline flushes.</li>
+    <li><strong>64-Bit External Data Bus &amp; 32-Bit Address Bus:</strong> Doubles memory bandwidth compared to 80486 (up to 528 MB/s at 66 MHz) while addressing <code>2<sup>32</sup> = 4 GB</code> of physical memory (64 TB virtual memory).</li>
+    <li><strong>8-Stage Pipelined Floating-Point Unit (FPU):</strong> Dedicated hardware multiplier, adder, and divider with eight 80-bit registers (5&times;–10&times; faster than 80486 FPU).</li>
+    <li><strong>System Management Mode (SMM) &amp; Dual-Processing Support:</strong> Built-in power management and APIC for multi-processor motherboards.</li>
+  </ol>
+</section>
+
+<section class="section-card">
+  <h2>3. Intel x86 (IA-32) Register Set</h2>
+  <p>Pentium maintains full backward compatibility with 8086 (16-bit) and 80386 (32-bit) software by allowing lower portions of 32-bit registers to be accessed as 16-bit or 8-bit sub-registers:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>32-Bit Register</th><th>16-Bit / 8-Bit Sub-Registers</th><th>Primary Role</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4"><strong>General-Purpose<br>Data Registers</strong></td><td><code>EAX</code></td><td><code>AX (AH, AL)</code></td><td class="left"><strong>Accumulator:</strong> Arithmetic, I/O, function return values</td></tr>
+        <tr><td><code>EBX</code></td><td><code>BX (BH, BL)</code></td><td class="left"><strong>Base Register:</strong> Pointer to data in memory segment</td></tr>
+        <tr><td><code>ECX</code></td><td><code>CX (CH, CL)</code></td><td class="left"><strong>Counter:</strong> Loop counter (<code>LOOP</code>), shift/rotate count</td></tr>
+        <tr><td><code>EDX</code></td><td><code>DX (DH, DL)</code></td><td class="left"><strong>Data Register:</strong> 32-bit MUL/DIV extension &amp; I/O port address</td></tr>
+        <tr><td rowspan="4"><strong>Pointer &amp; Index<br>Registers</strong></td><td><code>ESI</code></td><td><code>SI</code></td><td class="left"><strong>Source Index:</strong> Source address for string operations</td></tr>
+        <tr><td><code>EDI</code></td><td><code>DI</code></td><td class="left"><strong>Destination Index:</strong> Destination address for string ops</td></tr>
+        <tr><td><code>ESP</code></td><td><code>SP</code></td><td class="left"><strong>Stack Pointer:</strong> Points to Top of Stack (<code>PUSH/POP</code>)</td></tr>
+        <tr><td><code>EBP</code></td><td><code>BP</code></td><td class="left"><strong>Base Pointer:</strong> Points to stack frame for local variables</td></tr>
+        <tr><td><strong>Instruction Pointer</strong></td><td><code>EIP</code></td><td><code>IP</code></td><td class="left">Holds offset address of the <strong>next instruction</strong> to fetch</td></tr>
+        <tr><td><strong>Status Register</strong></td><td><code>EFLAGS</code></td><td><code>FLAGS</code></td><td class="left">Status flags (<code>CF, PF, AF, ZF, SF, OF</code>) + Control (<code>DF, IF, TF</code>)</td></tr>
+        <tr><td><strong>Segment Registers</strong></td><td colspan="2"><code>CS, DS, SS, ES, FS, GS</code> (16-bit each)</td><td class="left">Hold base selectors for Code, Data, Stack, and Extra segments</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. Intel x86 Instruction Types (6 Main Categories)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Instruction Type</th><th>Common Mnemonics</th><th>Example &amp; Operation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Data Transfer</strong></td><td><code>MOV, PUSH, POP, XCHG, LEA, IN, OUT</code></td><td class="left"><code>MOV EAX, [EBX]</code> — Copies 32-bit data from memory to EAX</td></tr>
+        <tr><td><strong>2. Arithmetic</strong></td><td><code>ADD, SUB, INC, DEC, MUL, IMUL, DIV, CMP</code></td><td class="left"><code>ADD EAX, EBX</code> — Computes <code>EAX = EAX + EBX</code> and updates flags</td></tr>
+        <tr><td><strong>3. Logical &amp; Bit Manipulation</strong></td><td><code>AND, OR, XOR, NOT, SHL, SHR, ROL, ROR</code></td><td class="left"><code>XOR EAX, EAX</code> — Clears EAX to 0 (fast 1-cycle idiom!)</td></tr>
+        <tr><td><strong>4. String Manipulation</strong></td><td><code>MOVSB/W/D, CMPSB, SCASB, LODSB, STOSB</code></td><td class="left"><code>REP MOVSB</code> — Fast block copy of ECX bytes from ESI to EDI</td></tr>
+        <tr><td><strong>5. Control Transfer (Branch)</strong></td><td><code>JMP, JE/JZ, JNE/JNZ, JG, JL, CALL, RET, LOOP</code></td><td class="left"><code>JNZ LOOP_START</code> — Jumps if Zero Flag (<code>ZF</code>) is 0</td></tr>
+        <tr><td><strong>6. Processor Control</strong></td><td><code>NOP, HLT, CLI, STI, CLC, STC, CPUID</code></td><td class="left"><code>CLI / STI</code> — Disables / Enables maskable hardware interrupts</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>5. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Draw and explain the superscalar architecture of the Intel Pentium microprocessor.</span><span class="marks-badge">8 Marks</span></button>
+    <div class="qa-a">Draw Fig 2.1 showing the 64-bit Bus Interface, 8 KB Code + 8 KB Data Split L1 Caches, 256-entry Branch Target Buffer, Prefetch/Dual-Decode Unit, U &amp; V 5-stage integer pipelines, and 8-stage pipelined FPU. Explain all 6 key features from Section 2.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Explain the register organization of Intel x86 (Pentium) and list the major instruction types with examples.</span><span class="marks-badge">6-8 Marks</span></button>
+    <div class="qa-a">Detail the 32-bit General-Purpose registers (<code>EAX–EDX</code> with 16/8-bit sub-registers), Pointer/Index registers (<code>ESI, EDI, ESP, EBP</code>), <code>EIP</code>, <code>EFLAGS</code> (CF, ZF, SF, OF, IF), and 6 Segment registers (<code>CS, DS, SS, ES, FS, GS</code>), followed by the 6 instruction categories from Section 4.</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="01-intel-evolution-mpu-mcu.html">&larr; Module 1: Intel Evolution & MPU/MCU</a><a class="btn btn-primary" href="03-arm-cortex-mobile-ai.html">Module 3: ARM Cortex & Mobile AI &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>

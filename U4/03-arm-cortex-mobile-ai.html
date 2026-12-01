@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARM Cortex & Mobile AI | Microprocessors &amp; Edge AI Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-badge">MPU &amp; AI</span><span>Processors &amp; Edge AI Guide</span></a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-intel-evolution-mpu-mcu.html" class="">1. Intel Evolution & MPU/MCU</a>
+<a href="02-x86-pentium.html" class="">2. Intel x86 (Pentium)</a>
+<a href="03-arm-cortex-mobile-ai.html" class="active">3. ARM Cortex & Mobile AI</a>
+<a href="04-nvidia-jetson-edge-ai.html" class="">4. NVIDIA Jetson Edge AI</a>
+<a href="05-assembly-c-examples.html" class="">5. Assembly & C Code</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 3: ARM Cortex Architecture, RISC Principles & Mobile AI</h1>
+      <p>Cortex-A/R/M families, RISC vs CISC comparison, Load-Store architecture, NEON SIMD, Arm Ethos NPUs, real ARM chip photos, and an interactive Mobile AI simulator.</p>
+      <div class="hero-tags"><span class="hero-tag">Cortex-A / R / M</span>
+<span class="hero-tag">RISC Principles</span>
+<span class="hero-tag">NEON & Ethos NPU</span>
+<span class="hero-tag">Mobile AI Lab</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive ARM Mobile AI Workload Simulator (CPU vs NEON vs NPU)</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Compare Scalar CPU, NEON SIMD &amp; Arm Ethos NPU for On-Device Mobile AI</span>
+      <div class="sim-controls">
+        <label><strong>Select Mobile AI Workload:</strong>
+          <select id="armModelSel">
+            <option value="VISION" selected>MobileNetV3 (Image Classification)</option>
+            <option value="VOICE">Keyword Spotting / Voice Assistant</option>
+            <option value="CAMERA">Real-Time Night-Mode HDR / Bokeh</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div id="armAiOut"></div>
+  </div>
+  <div class="photo-grid"><div class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Raspberry_Pi_4.jpg?width=520" alt="Raspberry Pi 4 (ARM Cortex-A72)" loading="lazy" onerror="imgFallback(this)"><div class="photo-fallback">Raspberry Pi 4 (ARM Cortex-A72)<br><small>(Connect to internet to load Wikimedia photo)</small></div><div class="photo-cap"><strong>Raspberry Pi 4 (ARM Cortex-A72)</strong>Quad-core 64-bit ARM Cortex-A72 application processor board.</div></div><div class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/STMicroelectronics_STM32F303-4570.jpg?width=520" alt="STM32F303 (ARM Cortex-M4)" loading="lazy" onerror="imgFallback(this)"><div class="photo-fallback">STM32F303 (ARM Cortex-M4)<br><small>(Connect to internet to load Wikimedia photo)</small></div><div class="photo-cap"><strong>STM32F303 (ARM Cortex-M4)</strong>32-bit ARM Cortex-M4 MCU with hardware FPU & DSP instructions.</div></div><div class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_M1.jpg?width=520" alt="ARM-Based SoC (Apple M1)" loading="lazy" onerror="imgFallback(this)"><div class="photo-fallback">ARM-Based SoC (Apple M1)<br><small>(Connect to internet to load Wikimedia photo)</small></div><div class="photo-cap"><strong>ARM-Based SoC (Apple M1)</strong>Modern ARM64 SoC integrating high-efficiency RISC cores + 16-core Neural Engine.</div></div></div>
+</section>
+
+<section class="section-card">
+  <h2>2. ARM Cortex Architecture Families (A, R, and M Profiles)</h2>
+  <p><strong>ARM (Advanced RISC Machines)</strong> does not manufacture chips directly — it licenses energy-efficient <strong>RISC</strong> processor cores (IP) to Apple, Qualcomm, Samsung, MediaTek, NVIDIA, and STMicroelectronics. Over 95% of smartphones run on ARM Cortex architectures, divided into three distinct profiles:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Profile</th><th>Target Domain</th><th>Key Architectural Features</th><th>Examples &amp; Uses</th></tr></thead>
+      <tbody>
+        <tr class="hl-active"><td><strong>Cortex-A</strong><br>(Application)</td><td>Smartphones, Tablets, Edge AI, Linux/Android</td><td class="left">MMU (Virtual Memory), deep out-of-order pipelines, 64-bit ARMv8/v9, NEON SIMD &amp; SVE2, DynamIQ big.LITTLE</td><td class="left">Cortex-A55, A78, X4 — Snapdragon, Raspberry Pi, Jetson Orin</td></tr>
+        <tr class="hl-warn"><td><strong>Cortex-R</strong><br>(Real-Time)</td><td>Automotive, 5G Modems, Storage Controllers</td><td class="left">Deterministic low interrupt latency, MPU, lock-step safety cores, ECC memory, hard real-time guarantees</td><td class="left">Cortex-R5, R52, R82 — ABS braking, airbags, SSD controllers</td></tr>
+        <tr class="hl-toggle"><td><strong>Cortex-M</strong><br>(Microcontroller)</td><td>IoT, Wearables, TinyML, Industrial Sensors</td><td class="left">Ultra-low power, Thumb-2 16/32-bit instructions, NVIC interrupt controller, DSP/MVE (Helium) extensions</td><td class="left">Cortex-M0+, M4, M7, M55 — STM32, smartwatches, TinyML nodes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. RISC Principles in ARM Architecture (vs CISC / x86)</h2>
+  <p>ARM achieves remarkable <strong>performance-per-watt</strong> by adhering strictly to <strong>RISC (Reduced Instruction Set Computer)</strong> principles:</p>
+  <ol>
+    <li><strong>Load-Store Architecture:</strong> Arithmetic and logic instructions (<code>ADD, SUB, AND</code>) operate <em>only on CPU registers</em>. Memory is accessed exclusively via dedicated <code>LDR</code> (Load) and <code>STR</code> (Store) instructions.</li>
+    <li><strong>Fixed-Length Uniform Instructions:</strong> 32-bit fixed instruction width in ARM mode (and compact 16/32-bit <strong>Thumb-2</strong> for code density) makes instruction fetch &amp; decode fast, simple, and power-efficient.</li>
+    <li><strong>Large General-Purpose Register File:</strong> 16 visible 32-bit registers in ARMv7 (<code>R0–R12</code> general, <code>R13=SP</code>, <code>R14=LR</code> Link Register, <code>R15=PC</code>, plus <code>CPSR</code>) and <strong>31 64-bit registers</strong> (<code>X0–X30</code>) in ARMv8/v9 — minimizing slow RAM accesses.</li>
+    <li><strong>3-Operand Instructions &amp; Inline Barrel Shifter:</strong> <code>ADD R2, R0, R1, LSL #2</code> shifts <code>R1</code> and adds to <code>R0</code> in a <em>single clock cycle</em> without modifying <code>R0</code> or <code>R1</code>!</li>
+    <li><strong>Conditional Execution (ARM32):</strong> Instructions carry condition suffixes (e.g., <code>ADDEQ</code>, <code>SUBNE</code>) to avoid short branches and prevent pipeline stalls.</li>
+  </ol>
+
+  <h3>Exam Comparison: RISC (ARM) vs CISC (Intel x86)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>RISC (ARM Cortex)</th><th>CISC (Intel x86)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Instruction Set</strong></td><td class="left">Small, simple, fixed-length instructions</td><td class="left">Large, complex, variable-length (1–15 bytes)</td></tr>
+        <tr><td><strong>Memory Access</strong></td><td class="left">Strictly Load-Store (<code>LDR / STR</code> only)</td><td class="left">Memory-to-register &amp; register-to-memory ALU ops</td></tr>
+        <tr><td><strong>Execution Speed</strong></td><td class="left">Mostly 1 instruction per clock cycle (hardwired)</td><td class="left">Multi-cycle complex instructions (microcoded / decoded to &mu;ops)</td></tr>
+        <tr><td><strong>Register Count</strong></td><td class="left">Many (16 in ARM32; 31 in ARM64)</td><td class="left">Fewer architectural registers (8 in IA-32; 16 in x86-64)</td></tr>
+        <tr><td><strong>Power Efficiency</strong></td><td class="left">Very high — ideal for battery-powered mobile &amp; edge</td><td class="left">Higher TDP — ideal for desktops, workstations, servers</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. ARM Cortex in Mobile AI &amp; Edge Intelligence</h2>
+  <p>Running neural networks directly on smartphones and wearables (<strong>On-Device / Mobile AI</strong>) offers <strong>zero cloud latency, offline operation, and strong user privacy</strong>. ARM enables Mobile AI through four key hardware/software pillars:</p>
+  <ul>
+    <li><strong>NEON SIMD &amp; SVE2 (Vector Processing):</strong> 128-bit NEON engines execute a single instruction on multiple 8-bit/16-bit weights simultaneously (e.g., 16 INT8 multiply-accumulates per cycle) — accelerating CNN convolutions and audio/image preprocessing.</li>
+    <li><strong>Heterogeneous Compute (DynamIQ / big.LITTLE):</strong> Combines high-performance "big" cores (Cortex-X / A78) for burst AI inference with ultra-efficient "LITTLE" cores (Cortex-A55/A520) for always-on background sensing.</li>
+    <li><strong>Dedicated Neural Processing Units (Arm Ethos-U &amp; Ethos-N):</strong> Companion microNPUs (e.g., <strong>Ethos-U55/U65</strong> paired with Cortex-M55) offload quantized <strong>INT8 / INT16</strong> matrix multiplications, delivering up to 30&times;–50&times; higher energy efficiency than CPU alone.</li>
+    <li><strong>Software Stack (Arm NN, CMSIS-NN, KleidiAI):</strong> Optimized kernels for TensorFlow Lite, PyTorch Mobile, and ONNX Runtime powering real-time Face ID, computational photography (HDR/portrait), live voice translation, and on-device LLMs.</li>
+  </ul>
+</section>
+
+<section class="section-card">
+  <h2>5. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Explain the ARM Cortex architecture families (Cortex-A, Cortex-R, Cortex-M) and list the key RISC design principles used by ARM.</span><span class="marks-badge">8 Marks</span></button>
+    <div class="qa-a">Present the 3-row Cortex-A/R/M profile table from Section 2, then explain the 5 RISC principles from Section 3 (Load-Store, Fixed-length/Thumb-2, Large Register File, 3-operand + Barrel Shifter, Hardwired single-cycle pipelining) along with a brief RISC vs CISC table.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. How is ARM Cortex architecture optimized for Mobile AI applications? Explain the roles of NEON SIMD, big.LITTLE, and NPUs.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Cover the 4 Mobile AI pillars from Section 4: NEON/SVE2 SIMD vector math, DynamIQ big.LITTLE power scaling, dedicated NPUs (Arm Ethos-U / smartphone NPUs) for quantized INT8 matrix ops, and real-world use cases (camera ISP, voice assistants, TinyML wearables) emphasizing privacy, low latency, and battery savings.</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="02-x86-pentium.html">&larr; Module 2: Intel x86 (Pentium)</a><a class="btn btn-primary" href="04-nvidia-jetson-edge-ai.html">Module 4: NVIDIA Jetson Edge AI &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>

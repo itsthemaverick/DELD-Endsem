@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NVIDIA Jetson & Edge AI | Microprocessors &amp; Edge AI Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-badge">MPU &amp; AI</span><span>Processors &amp; Edge AI Guide</span></a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-intel-evolution-mpu-mcu.html" class="">1. Intel Evolution & MPU/MCU</a>
+<a href="02-x86-pentium.html" class="">2. Intel x86 (Pentium)</a>
+<a href="03-arm-cortex-mobile-ai.html" class="">3. ARM Cortex & Mobile AI</a>
+<a href="04-nvidia-jetson-edge-ai.html" class="active">4. NVIDIA Jetson Edge AI</a>
+<a href="05-assembly-c-examples.html" class="">5. Assembly & C Code</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 4: NVIDIA Jetson — GPU-Based AI, Robotics & Edge AI</h1>
+      <p>Verified NVIDIA Jetson Orin specifications (CUDA, Tensor Cores, NVDLA, 275 TOPS), JetPack/TensorRT/Isaac ROS stack, real hardware photos, and a live CPU vs GPU parallel animator.</p>
+      <div class="hero-tags"><span class="hero-tag">CUDA & Tensor Cores</span>
+<span class="hero-tag">Jetson Orin (275 TOPS)</span>
+<span class="hero-tag">Isaac ROS & TensorRT</span>
+<span class="hero-tag">Parallel Animator</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive CPU vs NVIDIA Jetson GPU Parallelism Visualizer</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Why GPUs Dominate Edge AI: Sequential CPU vs Massively Parallel CUDA/Tensor Cores</span>
+      <div class="sim-controls">
+        <button id="gpuRunBtn" class="btn btn-primary">&#9654; Run 16 Neural MAC Ops</button>
+        <button id="gpuResetBtn" class="btn">Reset</button>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h4>Scalar CPU Core (Sequential: 1 Op/Cycle)</h4>
+        <div id="cpuTaskGrid" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+      <div>
+        <h4>NVIDIA Jetson GPU (Parallel: 16 Ops/Cycle)</h4>
+        <div id="gpuTaskGrid" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+      </div>
+    </div>
+    <p id="gpuStatText" style="text-align:center; font-size:0.9rem; margin-top:0.9rem;"></p>
+  </div>
+  <div class="photo-grid"><div class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/NVIDIA_Jetson_Nano_Developer_Kit_(47616885631)_(cropped).jpg?width=520" alt="NVIDIA Jetson Nano Developer Kit" loading="lazy" onerror="imgFallback(this)"><div class="photo-fallback">NVIDIA Jetson Nano Developer Kit<br><small>(Connect to internet to load Wikimedia photo)</small></div><div class="photo-cap"><strong>NVIDIA Jetson Nano Developer Kit</strong>Compact Edge AI computer with 128-core Maxwell GPU, Quad-core ARM A57, CSI camera & 40-pin GPIO.</div></div><div class="photo-card"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Raspberry_Pi_4.jpg?width=520" alt="Comparison: Standard ARM SBC (RPi 4)" loading="lazy" onerror="imgFallback(this)"><div class="photo-fallback">Comparison: Standard ARM SBC (RPi 4)<br><small>(Connect to internet to load Wikimedia photo)</small></div><div class="photo-cap"><strong>Comparison: Standard ARM SBC (RPi 4)</strong>Unlike a CPU-only SBC, NVIDIA Jetson integrates hundreds/thousands of CUDA & Tensor Cores for real-time deep learning.</div></div></div>
+</section>
+
+<section class="section-card">
+  <h2>2. NVIDIA Jetson Architecture — GPU-Based Edge AI Processing</h2>
+  <p><strong>NVIDIA Jetson</strong> is a family of compact, low-power embedded <strong>System-on-Modules (SoMs)</strong> combining multi-core <strong>64-bit ARM Cortex-A CPUs</strong> with an integrated <strong>NVIDIA GPU (CUDA Cores + Tensor Cores)</strong> and dedicated Deep Learning Accelerators (<strong>NVDLA</strong>) sharing unified high-bandwidth memory (LPDDR4/LPDDR5).</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 680 215" width="640" height="205">
+      <defs><style>.nv{fill:#dcfce7;stroke:#15803d;stroke-width:2}.arm{fill:#e0e7ff;stroke:#4338ca;stroke-width:2}.io{fill:#fef3c7;stroke:#d97706;stroke-width:2}.mem{fill:#f1f5f9;stroke:#0f172a;stroke-width:2}.t{font:bold 11.5px monospace;fill:#0f172a}</style></defs>
+      <rect x="20" y="12" width="640" height="190" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+      <text x="200" y="32" class="t">NVIDIA JETSON ORIN SoC ARCHITECTURE</text>
+      <rect x="40" y="46" width="180" height="72" rx="8" class="arm"/><text x="64" y="72" class="t">ARM Cortex-A78AE</text><text x="56" y="90" style="font:10.5px monospace;fill:#3730a3;">6 to 12-Core 64-bit CPU</text><text x="68" y="106" style="font:10px monospace;fill:#475569;">OS, ROS 2, Control</text>
+      <rect x="235" y="46" width="225" height="72" rx="8" class="nv"/><text x="255" y="70" class="t">NVIDIA Ampere GPU</text><text x="248" y="88" style="font:10.5px monospace;fill:#14532d;">Up to 2048 CUDA Cores</text><text x="252" y="105" style="font:10.5px monospace;fill:#14532d;">+ 64 Tensor Cores (AI)</text>
+      <rect x="475" y="46" width="165" height="72" rx="8" class="nv"/><text x="498" y="70" class="t">2x NVDLA v2</text><text x="492" y="88" style="font:10.5px monospace;fill:#14532d;">+ PVA Vision Accel</text><text x="490" y="105" style="font:10px monospace;fill:#475569;">Ultra-low-power CNN</text>
+      <!-- Unified Memory -->
+      <rect x="40" y="130" width="600" height="28" rx="6" class="mem"/><text x="145" y="148" class="t">Unified High-Bandwidth LPDDR5 Memory (Zero-Copy CPU &harr; GPU)</text>
+      <!-- I/O -->
+      <rect x="40" y="166" width="600" height="26" rx="6" class="io"/><text x="80" y="183" class="t">MIPI CSI-2 Cameras | PCIe Gen4 | 10GbE | USB 3.2 | 40-Pin GPIO / CAN / I2C</text>
+    </svg>
+    <div class="diagram-caption">Fig 4.1: NVIDIA Jetson Orin Heterogeneous Edge AI System-on-Chip Block Diagram</div>
+  </div>
+
+  <h3>Key Hardware Accelerators Inside NVIDIA Jetson</h3>
+  <ul>
+    <li><strong>CUDA Cores:</strong> Hundreds to thousands of parallel programmable ALUs executing general-purpose GPU threads (image filtering, point-cloud processing, SLAM).</li>
+    <li><strong>Tensor Cores:</strong> Specialized matrix-multiply-accumulate (<code>D = A &times; B + C</code>) hardware engines operating on <strong>FP16, BF16, and INT8</strong> tensors — delivering massive AI inference throughput (measured in <strong>TOPS</strong> — Trillions of Operations Per Second).</li>
+    <li><strong>NVDLA (NVIDIA Deep Learning Accelerator) &amp; PVA:</strong> Fixed-function accelerators for power-efficient CNN inference and stereo/optical-flow computer vision, freeing the GPU for heavier models.</li>
+    <li><strong>Unified Memory:</strong> CPU and GPU share the same physical LPDDR5 RAM — eliminating slow PCIe memory copies between host and device!</li>
+  </ul>
+
+  <h3>Verified NVIDIA Jetson Product Family Specifications</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Module</th><th>AI Performance (INT8)</th><th>GPU (CUDA / Tensor Cores)</th><th>CPU (ARM)</th><th>Memory</th><th>Power (TDP)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Jetson Nano (Classic)</strong></td><td>0.47 TFLOPS (FP16)</td><td>128-core Maxwell (No Tensor)</td><td>4-core Cortex-A57</td><td>4 GB LPDDR4</td><td>5–10 W</td></tr>
+        <tr><td><strong>Jetson Orin Nano 8GB / Super</strong></td><td><strong>67 TOPS</strong></td><td>1024 CUDA / 32 Tensor (Ampere)</td><td>6-core Cortex-A78AE</td><td>8 GB LPDDR5</td><td>7–25 W</td></tr>
+        <tr><td><strong>Jetson Orin NX 16GB</strong></td><td><strong>157 TOPS</strong></td><td>1024 CUDA / 32 Tensor + 2x NVDLA</td><td>8-core Cortex-A78AE</td><td>16 GB LPDDR5</td><td>10–40 W</td></tr>
+        <tr class="hl-active"><td><strong>Jetson AGX Orin 64GB</strong></td><td><strong>275 TOPS</strong></td><td>2048 CUDA / 64 Tensor + 2x NVDLA</td><td>12-core Cortex-A78AE</td><td>64 GB LPDDR5</td><td>15–60 W</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. Software Ecosystem &amp; Applications in Robotics and Edge AI</h2>
+  <div class="grid-2">
+    <div>
+      <h3>NVIDIA JetPack SDK Stack</h3>
+      <ul>
+        <li><strong>Jetson Linux (L4T):</strong> Ubuntu-based real-time capable Linux OS.</li>
+        <li><strong>CUDA &amp; cuDNN:</strong> Parallel GPU programming &amp; deep neural primitives.</li>
+        <li><strong>TensorRT:</strong> Optimizes PyTorch/ONNX models via layer fusion and FP16/INT8 quantization (up to 5&times; faster inference).</li>
+        <li><strong>DeepStream SDK:</strong> Multi-camera real-time video analytics pipelines.</li>
+        <li><strong>Isaac ROS:</strong> GPU-accelerated packages for <strong>ROS 2</strong> (Visual SLAM, AprilTag, Nav2 obstacle avoidance).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Real-World Robotics &amp; Edge AI Uses</h3>
+      <ul>
+        <li><strong>Autonomous Mobile Robots (AMRs) &amp; Warehouse Bots:</strong> Real-time LiDAR + stereo camera Visual SLAM and path planning.</li>
+        <li><strong>Autonomous Drones &amp; Agri-Tech:</strong> On-board obstacle avoidance and precision crop-spraying without internet connectivity.</li>
+        <li><strong>Smart Cities &amp; Industrial Inspection:</strong> Running YOLOv8/YOLOv11 across 8+ HD CCTV streams simultaneously for defect detection &amp; traffic safety.</li>
+        <li><strong>Medical &amp; Surgical Edge AI:</strong> Low-latency ultrasound/endoscopy tumour segmentation right beside the patient.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Explain the architecture of NVIDIA Jetson and how GPU/Tensor Cores accelerate Edge AI and Robotics applications.</span><span class="marks-badge">8 Marks</span></button>
+    <div class="qa-a">Draw Fig 4.1 (ARM Cortex-A78AE CPU + Ampere GPU with CUDA &amp; Tensor Cores + NVDLA + Unified LPDDR5 memory + MIPI CSI/GPIO). Explain CUDA vs Tensor Cores, Unified Memory, JetPack SDK (TensorRT, Isaac ROS), and cite 3 robotics/edge AI use cases (AMRs/SLAM, drones, industrial defect detection).</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Why is Edge AI (using platforms like NVIDIA Jetson or ARM NPU) preferred over Cloud AI for robotics?</span><span class="marks-badge">4-5 Marks</span></button>
+    <div class="qa-a">Four key exam points: (1) <strong>Ultra-low deterministic latency</strong> (milliseconds — critical for collision avoidance), (2) <strong>Offline reliability</strong> (works without Wi-Fi/5G), (3) <strong>Bandwidth savings</strong> (no need to stream raw 4K video to the cloud), and (4) <strong>Data privacy &amp; security</strong> (sensitive camera feeds stay local).</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="03-arm-cortex-mobile-ai.html">&larr; Module 3: ARM Cortex & Mobile AI</a><a class="btn btn-primary" href="05-assembly-c-examples.html">Module 5: Assembly & C Code &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>
