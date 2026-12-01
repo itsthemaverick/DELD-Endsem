@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shift Registers, Ring & Johnson Counters | Sequential Logic Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">DLD</span>
+      <span>Sequential Circuits Exam Guide</span>
+    </a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-flip-flops.html" class="">1. Flip-Flops</a>
+<a href="02-ff-conversion.html" class="">2. FF Conversion</a>
+<a href="03-shift-registers.html" class="active">3. Shift Registers</a>
+<a href="04-async-sync-counters.html" class="">4. Async & Sync Counters</a>
+<a href="05-bcd-mod-presettable.html" class="">5. BCD, IC 7490 & Preset</a>
+<a href="06-sequential-circuits.html" class="">6. Moore, Mealy & FSM</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 3: Shift Registers, Ring & Johnson Counters</h1>
+      <p>SISO/SIPO/PISO/PIPO, Bidirectional & Universal Shift Register (IC 74194), Ring Counter, Johnson Counter, and interactive live shift animator.</p>
+      <div class="hero-tags"><span class="hero-tag">SISO / SIPO / PISO / PIPO</span>
+<span class="hero-tag">IC 74194</span>
+<span class="hero-tag">Ring Counter</span>
+<span class="hero-tag">Johnson Counter</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive Shift Register, Ring &amp; Johnson Counter Animator</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Live 4-Bit Shift Register &amp; Shift-Counter Lab</span>
+      <div class="sim-controls">
+        <select id="srModeSelect">
+          <option value="S_RIGHT" selected>Shift Right (SISO / SIPO)</option>
+          <option value="S_LEFT">Shift Left (Bidirectional)</option>
+          <option value="PLOAD">Parallel Load (IC 74194 S1=1,S0=1)</option>
+          <option value="HOLD">Hold / Inhibit (S1=0,S0=0)</option>
+          <option value="RING">4-Bit Ring Counter (MOD-4)</option>
+          <option value="JOHNSON">4-Bit Johnson Counter (MOD-8)</option>
+        </select>
+        <span id="srSerialWrap" style="display:inline-flex; gap:6px; align-items:center;">
+          <button id="srSerialBtn" class="btn btn-toggle on">Serial In = 1</button>
+        </span>
+        <span id="srParallelWrap" style="display:none; gap:6px; align-items:center;">
+          <label>4-bit Data: <input id="srParallelInput" type="text" value="1011" maxlength="4" style="width:72px;"></label>
+        </span>
+        <button id="srClkBtn" class="btn btn-primary">&#9654; Clock Pulse</button>
+        <button id="srAutoBtn" class="btn btn-success">Auto Run</button>
+        <button id="srResetBtn" class="btn">Reset</button>
+      </div>
+    </div>
+
+    <div class="bit-row">
+      <div class="ff-stage" id="srBit0"><div class="ff-label">FF0 (Q<sub>A</sub>)</div><div class="ff-val" id="srVal0">0</div></div>
+      <div style="align-self:center; font-size:1.3rem; font-weight:800; color:var(--primary);">&rarr;</div>
+      <div class="ff-stage" id="srBit1"><div class="ff-label">FF1 (Q<sub>B</sub>)</div><div class="ff-val" id="srVal1">0</div></div>
+      <div style="align-self:center; font-size:1.3rem; font-weight:800; color:var(--primary);">&rarr;</div>
+      <div class="ff-stage" id="srBit2"><div class="ff-label">FF2 (Q<sub>C</sub>)</div><div class="ff-val" id="srVal2">0</div></div>
+      <div style="align-self:center; font-size:1.3rem; font-weight:800; color:var(--primary);">&rarr;</div>
+      <div class="ff-stage" id="srBit3"><div class="ff-label">FF3 (Q<sub>D</sub>)</div><div class="ff-val" id="srVal3">0</div></div>
+    </div>
+    <p id="srLog" style="text-align:center; font-size:0.92rem;"></p>
+    <canvas id="srWaveCanvas" class="wave-canvas" width="840" height="200"></canvas>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Basic Shift Registers (SISO, SIPO, PISO, PIPO)</h2>
+  <p>A <strong>Shift Register</strong> is a group of cascaded D (or JK) flip-flops sharing a common clock, where each clock edge shifts stored binary bits by one position left or right. An <em>N</em>-bit shift register stores <em>N</em> bits.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Full Name</th>
+          <th>Clock Pulses to Load (N-bit)</th>
+          <th>Clock Pulses to Read Out</th>
+          <th>Primary Application</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>SISO</strong></td><td>Serial-In Serial-Out</td><td>N</td><td>N &minus; 1</td><td class="left">Time delay line (<code>Delay = N &times; T<sub>clk</sub></code>)</td></tr>
+        <tr><td><strong>SIPO</strong></td><td>Serial-In Parallel-Out</td><td>N</td><td>0 (Immediate)</td><td class="left">Serial-to-parallel data conversion (UART Rx)</td></tr>
+        <tr><td><strong>PISO</strong></td><td>Parallel-In Serial-Out</td><td>1 (Async/Sync Load)</td><td>N &minus; 1</td><td class="left">Parallel-to-serial conversion (UART Tx)</td></tr>
+        <tr><td><strong>PIPO</strong></td><td>Parallel-In Parallel-Out</td><td>1</td><td>0 (Immediate)</td><td class="left">Temporary data storage / buffer register</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 650 140" width="620" height="135">
+      <defs><style>.b{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}.w{stroke:#0f172a;stroke-width:2;fill:none}.t{font:bold 12px monospace;fill:#0f172a}</style></defs>
+      <text x="5" y="45" class="t">Serial In</text>
+      <line x1="72" y1="40" x2="105" y2="40" class="w"/>
+      <!-- 4 D FFs -->
+      <rect x="105" y="20" width="90" height="75" rx="6" class="b"/><text x="115" y="44" class="t">D0</text><text x="172" y="44" class="t">Q0</text><text x="135" y="70" class="t">FF0</text>
+      <line x1="195" y1="40" x2="245" y2="40" class="w"/>
+      <rect x="245" y="20" width="90" height="75" rx="6" class="b"/><text x="255" y="44" class="t">D1</text><text x="312" y="44" class="t">Q1</text><text x="275" y="70" class="t">FF1</text>
+      <line x1="335" y1="40" x2="385" y2="40" class="w"/>
+      <rect x="385" y="20" width="90" height="75" rx="6" class="b"/><text x="395" y="44" class="t">D2</text><text x="452" y="44" class="t">Q2</text><text x="415" y="70" class="t">FF2</text>
+      <line x1="475" y1="40" x2="525" y2="40" class="w"/>
+      <rect x="525" y="20" width="90" height="75" rx="6" class="b"/><text x="535" y="44" class="t">D3</text><text x="592" y="44" class="t">Q3</text><text x="555" y="70" class="t">FF3</text>
+      <line x1="615" y1="40" x2="645" y2="40" class="w"/>
+      <!-- Common Clock Line -->
+      <text x="20" y="122" class="t">CLK</text>
+      <line x1="55" y1="118" x2="570" y2="118" stroke="#d97706" stroke-width="2.2"/>
+      <line x1="150" y1="118" x2="150" y2="95" stroke="#d97706" stroke-width="2"/>
+      <line x1="290" y1="118" x2="290" y2="95" stroke="#d97706" stroke-width="2"/>
+      <line x1="430" y1="118" x2="430" y2="95" stroke="#d97706" stroke-width="2"/>
+      <line x1="570" y1="118" x2="570" y2="95" stroke="#d97706" stroke-width="2"/>
+    </svg>
+    <div class="diagram-caption">Fig 3.1: 4-Bit Serial-In Serial-Out (SISO) Right-Shift Register using D Flip-Flops</div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. Bidirectional Shift Register &amp; Universal Shift Register (IC 74194)</h2>
+  <h3>Bidirectional Shift Register</h3>
+  <p>A <strong>Bidirectional Shift Register</strong> shifts data either <em>right</em> or <em>left</em> based on a single Mode Control line <code>M</code> (Right/Left&#772;):</p>
+  <ul>
+    <li><strong>When M = 1 (Shift Right):</strong> Odd AND gates (G1, G3, G5, G7) are enabled; data flows <code>D<sub>R</sub> &rarr; Q<sub>3</sub> &rarr; Q<sub>2</sub> &rarr; Q<sub>1</sub> &rarr; Q<sub>0</sub></code>. (Equivalently, dividing an unsigned binary number by 2!)</li>
+    <li><strong>When M = 0 (Shift Left):</strong> Even AND gates (G2, G4, G6, G8) are enabled via inverter <code>M&#772;</code>; data flows <code>D<sub>L</sub> &rarr; Q<sub>0</sub> &rarr; Q<sub>1</sub> &rarr; Q<sub>2</sub> &rarr; Q<sub>3</sub></code>. (Equivalently, multiplying by 2!)</li>
+  </ul>
+
+  <h3>Universal Shift Register (4-Bit with 4:1 MUX / IC 74194)</h3>
+  <p>A <strong>Universal Shift Register</strong> can perform all four operations — <strong>Hold</strong>, <strong>Shift Right</strong>, <strong>Shift Left</strong>, and <strong>Parallel Load</strong> — controlled by two Mode Select lines <code>S<sub>1</sub></code> and <code>S<sub>0</sub></code>. Internally, each D flip-flop is fed by a <strong>4:1 Multiplexer</strong> whose select lines are <code>S<sub>1</sub>, S<sub>0</sub></code>:</p>
+  <ul>
+    <li>MUX Input <code>I<sub>0</sub></code> (<code>00</code>): Connected to own output <code>Q<sub>i</sub></code> (Hold / No Change)</li>
+    <li>MUX Input <code>I<sub>1</sub></code> (<code>01</code>): Connected to left neighbour <code>Q<sub>i-1</sub></code> or <code>D<sub>SR</sub></code> (Shift Right)</li>
+    <li>MUX Input <code>I<sub>2</sub></code> (<code>10</code>): Connected to right neighbour <code>Q<sub>i+1</sub></code> or <code>D<sub>SL</sub></code> (Shift Left)</li>
+    <li>MUX Input <code>I<sub>3</sub></code> (<code>11</code>): Connected to parallel data input <code>P<sub>i</sub></code> (Parallel Load)</li>
+  </ul>
+
+  <h4>IC 74194 (4-Bit Bidirectional Universal Shift Register) Function Table</h4>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>CLR&#772; (Pin 1)</th><th>S<sub>1</sub> (Pin 10)</th><th>S<sub>0</sub> (Pin 9)</th><th>CLK (Pin 11)</th><th>Operating Mode</th><th>Outputs Q<sub>A</sub> Q<sub>B</sub> Q<sub>C</sub> Q<sub>D</sub></th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl-warn"><td>0</td><td>X</td><td>X</td><td>X</td><td>Asynchronous Clear</td><td>0 0 0 0</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>&uarr;</td><td>Hold (Inhibit Clock)</td><td>Q<sub>A0</sub> Q<sub>B0</sub> Q<sub>C0</sub> Q<sub>D0</sub> (No Change)</td></tr>
+        <tr class="hl-active"><td>1</td><td>0</td><td>1</td><td>&uarr;</td><td>Shift Right (Q<sub>A</sub> &rarr; Q<sub>D</sub>)</td><td>D<sub>SR</sub>, Q<sub>A</sub>, Q<sub>B</sub>, Q<sub>C</sub></td></tr>
+        <tr class="hl-active"><td>1</td><td>1</td><td>0</td><td>&uarr;</td><td>Shift Left (Q<sub>D</sub> &rarr; Q<sub>A</sub>)</td><td>Q<sub>B</sub>, Q<sub>C</sub>, Q<sub>D</sub>, D<sub>SL</sub></td></tr>
+        <tr class="hl-toggle"><td>1</td><td>1</td><td>1</td><td>&uarr;</td><td>Synchronous Parallel Load</td><td>A, B, C, D</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. Ring Counter &amp; Johnson (Twisted-Ring) Counter</h2>
+  <p>Shift registers become <strong>Shift-Register Counters</strong> when the output of the last flip-flop is fed back to the input of the first flip-flop.</p>
+
+  <div class="grid-2">
+    <div>
+      <h3>4-Bit Ring Counter (MOD-4)</h3>
+      <p>Connects <strong>Q<sub>3</sub> directly to D<sub>0</sub></strong>. Must be initialized (preset) with a single <code>1</code> (e.g., <code>1000</code>). The single 1 circulates around the ring.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>CLK</th><th>Q<sub>0</sub></th><th>Q<sub>1</sub></th><th>Q<sub>2</sub></th><th>Q<sub>3</sub></th></tr></thead>
+          <tbody>
+            <tr><td>Initial</td><td class="hl-active">1</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td class="hl-active">1</td><td>0</td><td>0</td></tr>
+            <tr><td>2</td><td>0</td><td>0</td><td class="hl-active">1</td><td>0</td></tr>
+            <tr><td>3</td><td>0</td><td>0</td><td>0</td><td class="hl-active">1</td></tr>
+            <tr><td>4</td><td class="hl-active">1</td><td>0</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Key Facts:</strong> Number of states = <code>N</code> (4). Unused states = <code>2<sup>N</sup> &minus; N</code> (12). No decoding gates needed!</p>
+    </div>
+
+    <div>
+      <h3>4-Bit Johnson / Twisted-Ring Counter (MOD-8)</h3>
+      <p>Connects <strong>inverted output Q&#772;<sub>3</sub> to D<sub>0</sub></strong>. Starts from <code>0000</code> (no special preset needed!) and produces <code>2N = 8</code> states.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>CLK</th><th>Q<sub>0</sub></th><th>Q<sub>1</sub></th><th>Q<sub>2</sub></th><th>Q<sub>3</sub></th><th>Decoding Gate</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><code>Q&#772;<sub>0</sub>&middot;Q&#772;<sub>3</sub></code></td></tr>
+            <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td><code>Q<sub>0</sub>&middot;Q&#772;<sub>1</sub></code></td></tr>
+            <tr><td>2</td><td>1</td><td>1</td><td>0</td><td>0</td><td><code>Q<sub>1</sub>&middot;Q&#772;<sub>2</sub></code></td></tr>
+            <tr><td>3</td><td>1</td><td>1</td><td>1</td><td>0</td><td><code>Q<sub>2</sub>&middot;Q&#772;<sub>3</sub></code></td></tr>
+            <tr><td>4</td><td>1</td><td>1</td><td>1</td><td>1</td><td><code>Q<sub>0</sub>&middot;Q<sub>3</sub></code></td></tr>
+            <tr><td>5</td><td>0</td><td>1</td><td>1</td><td>1</td><td><code>Q&#772;<sub>0</sub>&middot;Q<sub>1</sub></code></td></tr>
+            <tr><td>6</td><td>0</td><td>0</td><td>1</td><td>1</td><td><code>Q&#772;<sub>1</sub>&middot;Q<sub>2</sub></code></td></tr>
+            <tr><td>7</td><td>0</td><td>0</td><td>0</td><td>1</td><td><code>Q&#772;<sub>2</sub>&middot;Q<sub>3</sub></code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h3>Comparison: Ring Counter vs Johnson Counter (Exam Favourite!)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Ring Counter (N FFs)</th><th>Johnson / Twisted-Ring Counter (N FFs)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Feedback Connection</strong></td><td><code>Q<sub>N-1</sub> &rarr; D<sub>0</sub></code> (Normal output)</td><td><code>Q&#772;<sub>N-1</sub> &rarr; D<sub>0</sub></code> (Complemented output)</td></tr>
+        <tr><td><strong>Modulus (Number of States)</strong></td><td><code>N</code></td><td><code>2N</code> (Double the states!)</td></tr>
+        <tr><td><strong>Unused States</strong></td><td><code>2<sup>N</sup> &minus; N</code></td><td><code>2<sup>N</sup> &minus; 2N</code></td></tr>
+        <tr><td><strong>Output Frequency</strong></td><td><code>f<sub>clk</sub> / N</code></td><td><code>f<sub>clk</sub> / 2N</code> (50% duty cycle square wave)</td></tr>
+        <tr><td><strong>Decoding Logic</strong></td><td>None required (one-hot outputs)</td><td>2-input AND gates (glitch-free!)</td></tr>
+        <tr><td><strong>Initialization</strong></td><td>Needs Preset of <code>100...0</code></td><td>Starts naturally from <code>000...0</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>5. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Draw and explain a 4-bit Universal Shift Register with mode control table (IC 74194).</span><span class="marks-badge">6-8 Marks</span></button>
+    <div class="qa-a">Draw 4 D-Flip-Flops each preceded by a 4:1 MUX with select lines <code>S<sub>1</sub>, S<sub>0</sub></code>. Show the 4 MUX inputs (Hold, Shift Right, Shift Left, Parallel Load) and include the IC 74194 function table from Section 3.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Differentiate between Ring Counter and Johnson Counter. Draw a 4-bit Johnson counter with its state table and timing diagram.</span><span class="marks-badge">6-8 Marks</span></button>
+    <div class="qa-a">Include the 6-point comparison table above, draw 4 D-FFs with <code>Q&#772;<sub>3</sub></code> fed back to <code>D<sub>0</sub></code>, and list all 8 states (0000, 1000, 1100, 1110, 1111, 0111, 0011, 0001). Mention that every state transition changes only 1 bit (Gray-like property), so decoding is glitch-free!</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q3. How many flip-flops are required to design a MOD-10 Ring Counter vs a MOD-10 Johnson Counter?</span><span class="marks-badge">3-4 Marks</span></button>
+    <div class="qa-a">For a <strong>Ring Counter</strong>, <code>MOD = N &rArr; 10 flip-flops</code>. For a <strong>Johnson Counter</strong>, <code>MOD = 2N &rArr; 5 flip-flops</code> (half the hardware!).</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="02-ff-conversion.html">&larr; Module 2: FF Conversion</a><a class="btn btn-primary" href="04-async-sync-counters.html">Module 4: Async & Sync Counters &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>
