@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flip-Flops, Truth & Excitation Tables | Sequential Logic Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">DLD</span>
+      <span>Sequential Circuits Exam Guide</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="">Home</a>
+<a href="01-flip-flops.html" class="active">1. Flip-Flops</a>
+<a href="02-ff-conversion.html" class="">2. FF Conversion</a>
+<a href="03-shift-registers.html" class="">3. Shift Registers</a>
+<a href="04-async-sync-counters.html" class="">4. Async & Sync Counters</a>
+<a href="05-bcd-mod-presettable.html" class="">5. BCD, IC 7490 & Preset</a>
+<a href="06-sequential-circuits.html" class="">6. Moore, Mealy & FSM</a>
+    </nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Module 1: Flip-Flops (SR, JK, D, T, MSJK)</h1>
+      <p>Complete university exam notes covering logic circuits, truth tables, characteristic equations, excitation tables, race-around condition, and an interactive timing simulator.</p>
+      <div class="hero-tags"><span class="hero-tag">SR / JK / D / T</span>
+<span class="hero-tag">Master-Slave JK</span>
+<span class="hero-tag">Race-Around</span>
+<span class="hero-tag">Excitation Tables</span></div>
+    </section>
+
+    
+<section class="section-card">
+  <h2>1. Interactive Flip-Flop Simulator &amp; Live Timing Diagram</h2>
+  <div class="sim-box" id="ffSimRoot">
+    <div class="sim-header">
+      <span class="sim-title">Live Logic Lab: Test SR, JK, MSJK, D &amp; T Flip-Flops</span>
+      <div class="sim-controls">
+        <select id="ffTypeSelect">
+          <option value="JK" selected>JK Flip-Flop</option>
+          <option value="SR">SR Flip-Flop</option>
+          <option value="MSJK">Master-Slave JK (MSJK)</option>
+          <option value="D">D Flip-Flop</option>
+          <option value="T">T Flip-Flop</option>
+        </select>
+        <button id="ffBtnA" class="btn btn-toggle off">J = 0</button>
+        <button id="ffBtnB" class="btn btn-toggle off">K = 0</button>
+        <button id="ffBtnClk" class="btn btn-primary">&#9654; Trigger Clock</button>
+        <button id="ffBtnReset" class="btn">Clear</button>
+      </div>
+    </div>
+
+    <div class="bit-row">
+      <div class="ff-stage" id="ffMasterBox" style="display:none; border-style:dashed;">
+        <div class="ff-label">MASTER Q<sub>M</sub></div>
+        <div class="ff-val" id="ffMasterVal">0</div>
+        <div class="ff-label">(Latches at CLK=1)</div>
+      </div>
+      <div class="ff-stage">
+        <div class="ff-label">OUTPUT Q</div>
+        <div class="ff-val" id="ffQVal">0</div>
+        <span class="led" id="ffQLed"></span>
+      </div>
+      <div class="ff-stage">
+        <div class="ff-label">COMPLEMENT Q&#772;</div>
+        <div class="ff-val" id="ffQBarVal">1</div>
+        <span class="led on" id="ffQBarLed"></span>
+      </div>
+    </div>
+    <p id="ffStatusText" style="text-align:center; font-size:0.93rem; margin-bottom:0.5rem;"></p>
+    <canvas id="ffWaveCanvas" class="wave-canvas" width="840" height="185"></canvas>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. SR (Set-Reset) Flip-Flop</h2>
+  <p>A clocked <strong>SR Flip-Flop</strong> is a 1-bit bistable memory element built by adding two steering NAND gates (with a Clock input) in front of a basic SR latch. It changes state only when the clock is active (edge-triggered in modern ICs).</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 560 190" width="540" height="185">
+      <defs>
+        <style>.w{stroke:#2563eb;stroke-width:2.2;fill:none}.g{fill:#f1f5f9;stroke:#0f172a;stroke-width:2}.t{font:bold 13px monospace;fill:#0f172a}</style>
+      </defs>
+      <!-- Inputs -->
+      <line x1="25" y1="45" x2="100" y2="45" class="w"/><text x="10" y="50" class="t">S</text>
+      <line x1="25" y1="95" x2="70" y2="95" class="w"/><text x="2" y="100" class="t">CLK</text>
+      <line x1="70" y1="65" x2="70" y2="125" class="w"/>
+      <line x1="70" y1="65" x2="100" y2="65" class="w"/>
+      <line x1="70" y1="125" x2="100" y2="125" class="w"/>
+      <line x1="25" y1="145" x2="100" y2="145" class="w"/><text x="10" y="150" class="t">R</text>
+      <!-- Steering NANDs -->
+      <path d="M100,32 L145,32 A23,23 0 0,1 145,78 L100,78 Z" class="g"/><circle cx="174" cy="55" r="5" class="g"/><text x="115" y="60" class="t">G1</text>
+      <path d="M100,112 L145,112 A23,23 0 0,1 145,158 L100,158 Z" class="g"/><circle cx="174" cy="135" r="5" class="g"/><text x="115" y="140" class="t">G2</text>
+      <!-- Connect to Latch NANDs -->
+      <line x1="179" y1="55" x2="290" y2="55" class="w"/>
+      <line x1="179" y1="135" x2="290" y2="135" class="w"/>
+      <!-- Cross-coupled feedback -->
+      <line x1="410" y1="65" x2="440" y2="65" class="w"/>
+      <line x1="440" y1="65" x2="440" y2="95" class="w"/>
+      <line x1="440" y1="95" x2="255" y2="118" class="w"/>
+      <line x1="255" y1="118" x2="290" y2="118" class="w"/>
+
+      <line x1="410" y1="125" x2="465" y2="125" class="w"/>
+      <line x1="465" y1="125" x2="465" y2="98" class="w"/>
+      <line x1="465" y1="98" x2="255" y2="75" class="w"/>
+      <line x1="255" y1="75" x2="290" y2="75" class="w"/>
+      <!-- Latch NANDs -->
+      <path d="M290,42 L335,42 A23,23 0 0,1 335,88 L290,88 Z" class="g"/><circle cx="364" cy="65" r="5" class="g"/><text x="305" y="70" class="t">G3</text>
+      <path d="M290,102 L335,102 A23,23 0 0,1 335,148 L290,148 Z" class="g"/><circle cx="364" cy="125" r="5" class="g"/><text x="305" y="130" class="t">G4</text>
+      <!-- Outputs -->
+      <line x1="369" y1="65" x2="515" y2="65" class="w"/><text x="525" y="70" class="t">Q</text>
+      <line x1="369" y1="125" x2="515" y2="125" class="w"/><text x="525" y="130" class="t">Q&#772;</text>
+    </svg>
+    <div class="diagram-caption">Fig 1.1: Clocked SR Flip-Flop using 4 NAND Gates</div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h4>Truth Table (SR FF)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>S</th><th>R</th><th>Q<sub>n+1</sub></th><th>Operation</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>Q<sub>n</sub></td><td>Hold (No Change)</td></tr>
+            <tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+            <tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+            <tr class="hl-invalid"><td>1</td><td>1</td><td>? (Invalid)</td><td>Forbidden / Indeterminate</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h4>Excitation Table (SR FF)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Q<sub>n</sub></th><th>Q<sub>n+1</sub></th><th>S</th><th>R</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>X</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+            <tr><td>1</td><td>1</td><td>X</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="eq-box">Characteristic Equation: <strong>Q<sub>n+1</sub> = S + R&#772;&middot;Q<sub>n</sub></strong> &nbsp;&nbsp;(Constraint: <strong>S&middot;R = 0</strong>)</div>
+</section>
+
+<section class="section-card">
+  <h2>3. JK Flip-Flop &amp; Race-Around Condition</h2>
+  <p>The <strong>JK Flip-Flop</strong> eliminates the invalid state (S=1, R=1) of the SR flip-flop by feeding the outputs <code>Q</code> and <code>Q&#772;</code> back to the input steering gates (3-input NAND gates). When <strong>J = 1, K = 1</strong>, the output <strong>toggles</strong> (<code>Q<sub>n+1</sub> = Q&#772;<sub>n</sub></code>).</p>
+
+  <div class="grid-2">
+    <div>
+      <h4>Truth Table (JK FF)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>J</th><th>K</th><th>Q<sub>n+1</sub></th><th>Operation</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>Q<sub>n</sub></td><td>Hold (No Change)</td></tr>
+            <tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+            <tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+            <tr class="hl-toggle"><td>1</td><td>1</td><td>Q&#772;<sub>n</sub></td><td>Toggle</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h4>Excitation Table (JK FF)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Q<sub>n</sub></th><th>Q<sub>n+1</sub></th><th>J</th><th>K</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>X</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>X</td></tr>
+            <tr><td>1</td><td>0</td><td>X</td><td>1</td></tr>
+            <tr><td>1</td><td>1</td><td>X</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="eq-box">Characteristic Equation: <strong>Q<sub>n+1</sub> = J&middot;Q&#772;<sub>n</sub> + K&#772;&middot;Q<sub>n</sub></strong></div>
+
+  <div class="callout callout-danger">
+    <strong>Race-Around Condition (Very Important Exam Question!):</strong><br>
+    In a <em>level-triggered</em> JK Flip-Flop, when <strong>J = 1, K = 1</strong> and the clock pulse width <code>t<sub>on</sub></code> (&Delta;t) is greater than the propagation delay <code>t<sub>pd</sub></code> of the flip-flop (<code>t<sub>on</sub> &gt; t<sub>pd</sub></code>), the output toggles multiple times (0&rarr;1&rarr;0&rarr;1...) within a single clock pulse. At the end of the clock pulse, the final state of Q becomes unpredictable.
+    <br><strong>Remedies:</strong> (1) Use an <strong>Edge-Triggered JK FF</strong>, (2) Use a <strong>Master-Slave JK (MSJK) Flip-Flop</strong>, or (3) Keep clock pulse width <code>t<sub>on</sub> &lt; t<sub>pd</sub></code> (impractical in hardware).
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. Master-Slave JK (MSJK) Flip-Flop</h2>
+  <p>A <strong>Master-Slave JK Flip-Flop</strong> consists of two cascaded clocked flip-flops: a <strong>Master</strong> (driven by <code>CLK</code>) and a <strong>Slave</strong> (driven by inverted <code>CLK&#772;</code>). The Slave's outputs <code>Q</code> and <code>Q&#772;</code> are fed back to the Master's inputs.</p>
+  <div class="diagram-box">
+    <svg viewBox="0 0 640 175" width="600" height="170">
+      <defs><style>.b{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}.l{stroke:#0f172a;stroke-width:2;fill:none}.tx{font:bold 13px monospace;fill:#0f172a}</style></defs>
+      <!-- Master Block -->
+      <rect x="110" y="30" width="145" height="95" rx="8" class="b"/>
+      <text x="148" y="65" class="tx">MASTER</text>
+      <text x="150" y="85" class="tx">(JK FF)</text>
+      <!-- Slave Block -->
+      <rect x="355" y="30" width="145" height="95" rx="8" class="b"/>
+      <text x="400" y="65" class="tx">SLAVE</text>
+      <text x="395" y="85" class="tx">(SR FF)</text>
+      <!-- Inputs J, K -->
+      <line x1="35" y1="50" x2="110" y2="50" class="l"/><text x="18" y="55" class="tx">J</text>
+      <line x1="35" y1="105" x2="110" y2="105" class="l"/><text x="18" y="110" class="tx">K</text>
+      <!-- Master to Slave -->
+      <line x1="255" y1="50" x2="355" y2="50" class="l"/><text x="278" y="43" class="tx">Q_M &rarr; S</text>
+      <line x1="255" y1="105" x2="355" y2="105" class="l"/><text x="275" y="98" class="tx">Q_M'&rarr; R</text>
+      <!-- Outputs -->
+      <line x1="500" y1="50" x2="590" y2="50" class="l"/><text x="598" y="55" class="tx">Q</text>
+      <line x1="500" y1="105" x2="590" y2="105" class="l"/><text x="598" y="110" class="tx">Q&#772;</text>
+      <!-- Feedback -->
+      <path d="M555,50 L555,14 L75,14 L75,92 L110,92" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5,3"/>
+      <path d="M540,105 L540,162 L60,162 L60,64 L110,64" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5,3"/>
+      <!-- Clock + Inverter -->
+      <line x1="35" y1="142" x2="290" y2="142" class="l"/><text x="2" y="146" class="tx">CLK</text>
+      <line x1="182" y1="142" x2="182" y2="125" class="l"/>
+      <polygon points="290,132 314,142 290,152" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="319" cy="142" r="4" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/>
+      <line x1="323" y1="142" x2="428" y2="142" class="l"/>
+      <line x1="428" y1="142" x2="428" y2="125" class="l"/>
+    </svg>
+    <div class="diagram-caption">Fig 1.2: Master-Slave JK Flip-Flop (Red dashed lines show feedback from Slave to Master)</div>
+  </div>
+  <ul>
+    <li><strong>When CLK = 1 (HIGH):</strong> Master is <em>enabled</em> and responds to J, K inputs; Slave is <em>disabled</em> (isolated) because its clock is LOW. Thus Q and Q&#772; do not change while CLK = 1, preventing feedback from toggling Master again.</li>
+    <li><strong>When CLK = 0 (LOW / Falling Edge):</strong> Master is <em>disabled</em> (holds its state); Slave is <em>enabled</em> and copies Master's state to Q and Q&#772;.</li>
+    <li><strong>Limitation ("Ones Catching"):</strong> If J or K briefly glitches to 1 while CLK = 1, the Master latches it and transfers it on the falling edge. Modern edge-triggered flip-flops avoid even this.</li>
+  </ul>
+</section>
+
+<section class="section-card">
+  <h2>5. D (Data / Delay) &amp; T (Toggle) Flip-Flops</h2>
+  <div class="grid-2">
+    <div>
+      <h3>D Flip-Flop</h3>
+      <p>Obtained from an SR or JK flip-flop by tying an inverter between inputs (<code>S = D, R = D&#772;</code>). Whatever is at D appears at Q after the active clock edge — hence a 1-clock-cycle <strong>Delay</strong> element.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>D</th><th>Q<sub>n+1</sub></th><th>State</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>Reset</td></tr>
+            <tr><td>1</td><td>1</td><td>Set</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Q<sub>n</sub></th><th>Q<sub>n+1</sub></th><th>D (Excitation)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td></tr>
+            <tr><td>1</td><td>1</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="eq-box"><strong>Q<sub>n+1</sub> = D</strong></div>
+    </div>
+
+    <div>
+      <h3>T Flip-Flop</h3>
+      <p>Obtained from a JK flip-flop by tying <code>J = K = T</code>. When <code>T = 1</code>, output toggles every clock pulse, making it a fundamental <strong>divide-by-2 frequency divider</strong> and binary counter building block.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>T</th><th>Q<sub>n+1</sub></th><th>State</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>Q<sub>n</sub></td><td>Hold</td></tr>
+            <tr class="hl-toggle"><td>1</td><td>Q&#772;<sub>n</sub></td><td>Toggle</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Q<sub>n</sub></th><th>Q<sub>n+1</sub></th><th>T (Excitation)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td></tr>
+            <tr><td>1</td><td>0</td><td>1</td></tr>
+            <tr><td>1</td><td>1</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="eq-box"><strong>Q<sub>n+1</sub> = T &oplus; Q<sub>n</sub> = T&middot;Q&#772;<sub>n</sub> + T&#772;&middot;Q<sub>n</sub></strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>6. Master Excitation Table (Memorise for Exams!)</h2>
+  <p>An <strong>Excitation Table</strong> answers: <em>"Given present state Q<sub>n</sub> and desired next state Q<sub>n+1</sub>, what inputs must be applied?"</em> It is essential for Flip-Flop Conversions and Synchronous Counter design.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Q<sub>n</sub></th><th>Q<sub>n+1</sub></th>
+          <th>S</th><th>R</th>
+          <th>J</th><th>K</th>
+          <th>D</th><th>T</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>X</td><td>0</td><td>X</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>X</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>X</td><td>0</td><td>X</td><td>0</td><td>1</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>7. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Explain the Race-Around Condition in a JK Flip-Flop. How does a Master-Slave JK Flip-Flop eliminate it?</span><span class="marks-badge">6-8 Marks</span></button>
+    <div class="qa-a">
+      <p><strong>Key Points to Write:</strong></p>
+      <ol>
+        <li>Define Race-Around: Occurs in level-triggered JK FF when <code>J=1, K=1</code> and clock HIGH duration <code>t<sub>on</sub> &gt; t<sub>pd</sub></code> (propagation delay). Output toggles continuously between 0 and 1 during a single clock pulse, leaving final Q uncertain.</li>
+        <li>Draw the Master-Slave JK diagram (Master clocked by CLK, Slave clocked by CLK&#772;, feedback from Slave Q/Q&#772; to Master).</li>
+        <li>Explain two phases: During CLK=1, Master responds but Slave is disabled so Q does not change &rarr; feedback stays constant. During CLK=0 (falling edge), Master locks and Slave transfers Master's output to Q. Thus Q toggles at most <em>once</em> per clock cycle.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Differentiate between a Latch and a Flip-Flop.</span><span class="marks-badge">4 Marks</span></button>
+    <div class="qa-a">
+      <ul>
+        <li><strong>Triggering:</strong> Latch is <em>level-triggered</em> (transparent whenever Enable is active); Flip-Flop is <em>edge-triggered</em> (changes state only on rising or falling clock edge).</li>
+        <li><strong>Clock:</strong> Latches do not require a clock signal (use Enable); Flip-Flops require a clock signal.</li>
+        <li><strong>Speed &amp; Area:</strong> Latches are faster and use fewer gates; Flip-Flops use more gates and are safer for synchronous sequential design.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q3. Derive the Characteristic Equation and Excitation Table of SR, JK, D, and T Flip-Flops.</span><span class="marks-badge">6-8 Marks</span></button>
+    <div class="qa-a">
+      <p>Write the 8-row full truth table (inputs + Q<sub>n</sub> &rarr; Q<sub>n+1</sub>), plot a 3-variable K-map for Q<sub>n+1</sub> (treating S=R=1 as don't care for SR), and simplify:</p>
+      <ul>
+        <li>SR: <code>Q<sub>n+1</sub> = S + R&#772;Q<sub>n</sub></code></li>
+        <li>JK: <code>Q<sub>n+1</sub> = JQ&#772;<sub>n</sub> + K&#772;Q<sub>n</sub></code></li>
+        <li>D: <code>Q<sub>n+1</sub> = D</code></li>
+        <li>T: <code>Q<sub>n+1</sub> = T &oplus; Q<sub>n</sub></code></li>
+      </ul>
+      <p>Then tabulate all 4 transitions (0&rarr;0, 0&rarr;1, 1&rarr;0, 1&rarr;1) using the Master Excitation Table above.</p>
+    </div>
+  </div>
+</section>
+
+
+    <div class="page-footer-nav"><a class="btn" href="index.html">&larr; Syllabus Hub</a><a class="btn btn-primary" href="02-ff-conversion.html">Module 2: FF Conversion &rarr;</a></div>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>
