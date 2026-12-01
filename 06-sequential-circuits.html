@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moore, Mealy, State Reduction & Assignment | Sequential Logic Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">DLD</span>
+      <span>Sequential Circuits Exam Guide</span>
+    </a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-flip-flops.html" class="">1. Flip-Flops</a>
+<a href="02-ff-conversion.html" class="">2. FF Conversion</a>
+<a href="03-shift-registers.html" class="">3. Shift Registers</a>
+<a href="04-async-sync-counters.html" class="">4. Async & Sync Counters</a>
+<a href="05-bcd-mod-presettable.html" class="">5. BCD, IC 7490 & Preset</a>
+<a href="06-sequential-circuits.html" class="active">6. Moore, Mealy & FSM</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 6: Synchronous Sequential Circuits (Moore, Mealy & FSMs)</h1>
+      <p>Complete exam guide to Moore & Mealy machines, State Diagrams, State Tables, State Reduction (Row-Matching), State Assignment rules, and live '101' FSM animator.</p>
+      <div class="hero-tags"><span class="hero-tag">Moore vs Mealy</span>
+<span class="hero-tag">101 Sequence Detector</span>
+<span class="hero-tag">State Reduction</span>
+<span class="hero-tag">State Assignment</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive Moore vs Mealy "101" Overlapping Sequence Detector</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Live FSM Animator: Watch States &amp; Outputs Step Through Any Bitstream</span>
+      <div class="sim-controls">
+        <select id="fsmModelSelect">
+          <option value="MEALY" selected>Mealy Machine (3 States)</option>
+          <option value="MOORE">Moore Machine (4 States)</option>
+        </select>
+        <label>Bitstream: <input id="fsmBitStream" type="text" value="10110101" style="width:120px;"></label>
+        <button id="fsmStepBtn" class="btn btn-primary">&#9654; Step Bit</button>
+        <button id="fsmResetBtn" class="btn">Reset</button>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:1.5rem; margin-bottom:0.8rem; font-family:var(--mono);">
+      <div>Present State: <strong id="fsmCurState" style="font-size:1.25rem; color:var(--primary-dark);">S0</strong></div>
+      <div>Output (Y): <strong id="fsmCurOut" style="font-size:1.25rem;">0</strong></div>
+    </div>
+
+    <!-- Mealy SVG Diagram -->
+    <div id="svgMealyBox" class="diagram-box" style="background:#0f172a; border-color:#334155;">
+      <svg viewBox="0 0 600 175" width="580" height="170">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+          </marker>
+          <style>.mt{font:bold 13px monospace;fill:#f8fafc}.ml{font:bold 12px monospace;fill:#fbbf24}</style>
+        </defs>
+        <!-- Transitions -->
+        <path d="M135,88 Q200,45 265,88" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arr)"/><text x="188" y="58" class="ml">1 / 0</text>
+        <path d="M335,88 Q400,45 465,88" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arr)"/><text x="388" y="58" class="ml">0 / 0</text>
+        <path d="M465,105 Q400,150 335,105" stroke="#22c55e" stroke-width="2.4" fill="none" marker-end="url(#arr)"/><text x="382" y="148" style="font:bold 13px monospace;fill:#4ade80;">1 / 1 (Detect!)</text>
+        <path d="M475,118 Q300,185 125,118" stroke="#94a3b8" stroke-width="1.8" fill="none" stroke-dasharray="4,3" marker-end="url(#arr)"/><text x="285" y="168" class="ml">0 / 0</text>
+        <!-- Self loops -->
+        <path d="M85,68 C65,25 135,25 115,68" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arr)"/><text x="84" y="28" class="ml">0/0</text>
+        <path d="M285,68 C265,25 335,25 315,68" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arr)"/><text x="284" y="28" class="ml">1/0</text>
+        <!-- Nodes -->
+        <circle id="mNode_S0" class="fsm-node" cx="100" cy="95" r="32" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/><text x="90" y="100" class="mt">S0</text>
+        <circle id="mNode_S1" class="fsm-node" cx="300" cy="95" r="32" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/><text x="290" y="100" class="mt">S1</text>
+        <circle id="mNode_S2" class="fsm-node" cx="500" cy="95" r="32" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/><text x="490" y="100" class="mt">S2</text>
+      </svg>
+      <div class="diagram-caption" style="color:#cbd5e1;">Mealy "101" Overlapping Detector (Edge label = Input / Output)</div>
+    </div>
+
+    <!-- Moore SVG Diagram -->
+    <div id="svgMooreBox" class="diagram-box" style="display:none; background:#0f172a; border-color:#334155;">
+      <svg viewBox="0 0 650 185" width="620" height="175">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+          </marker>
+          <style>.mt2{font:bold 12px monospace;fill:#f8fafc}.ml2{font:bold 12px monospace;fill:#fbbf24}</style>
+        </defs>
+        <path d="M112,92 L198,92" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arr2)"/><text x="150" y="84" class="ml2">1</text>
+        <path d="M262,92 L348,92" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#arr2)"/><text x="300" y="84" class="ml2">0</text>
+        <path d="M412,92 L498,92" stroke="#22c55e" stroke-width="2.4" fill="none" marker-end="url(#arr2)"/><text x="450" y="84" style="font:bold 13px monospace;fill:#4ade80;">1</text>
+        <path d="M510,122 Q455,165 400,122" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arr2)"/><text x="450" y="160" class="ml2">0</text>
+        <path d="M515,62 Q380,10 245,62" stroke="#94a3b8" stroke-width="1.8" fill="none" marker-end="url(#arr2)"/><text x="378" y="28" class="ml2">1</text>
+        <path d="M360,122 Q230,175 100,122" stroke="#94a3b8" stroke-width="1.8" fill="none" stroke-dasharray="4,3" marker-end="url(#arr2)"/><text x="225" y="166" class="ml2">0</text>
+        <!-- Nodes -->
+        <circle id="moNode_S0" class="fsm-node" cx="80" cy="92" r="32" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/><text x="64" y="96" class="mt2">S0/0</text>
+        <circle id="moNode_S1" class="fsm-node" cx="230" cy="92" r="32" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/><text x="214" y="96" class="mt2">S1/0</text>
+        <circle id="moNode_S2" class="fsm-node" cx="380" cy="92" r="32" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/><text x="364" y="96" class="mt2">S2/0</text>
+        <circle id="moNode_S3" class="fsm-node" cx="530" cy="92" r="32" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/><text x="514" y="96" class="mt2">S3/1</text>
+      </svg>
+      <div class="diagram-caption" style="color:#cbd5e1;">Moore "101" Overlapping Detector (Circle label = State / Output; requires 4 states)</div>
+    </div>
+
+    <div id="fsmTrace" style="text-align:center; font-family:var(--mono); font-size:0.95rem; margin-bottom:0.4rem;"></div>
+    <p id="fsmLog" style="text-align:center; font-size:0.92rem;"></p>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Moore Machine vs Mealy Machine (Must-Know 6 Marks!)</h2>
+  <p>A <strong>Synchronous Sequential Circuit (Finite State Machine — FSM)</strong> consists of combinational logic + clocked memory (flip-flops). Depending on how the output is generated, it is classified into <strong>Moore</strong> or <strong>Mealy</strong> models:</p>
+  <ul>
+    <li><strong>Moore Circuit:</strong> Output depends <strong>ONLY on the Present State</strong> (<code>Y = f(Present State)</code>). Output is written <em>inside</em> each state circle (<code>State / Output</code>).</li>
+    <li><strong>Mealy Circuit:</strong> Output depends on <strong>BOTH Present State AND Present Input</strong> (<code>Y = f(Present State, Input)</code>). Output is written <em>on the transition arrow</em> (<code>Input / Output</code>).</li>
+  </ul>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Moore Machine</th><th>Mealy Machine</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Output Dependency</strong></td><td class="left">Depends only on Present State</td><td class="left">Depends on Present State AND Present Input</td></tr>
+        <tr><td><strong>Number of States</strong></td><td class="left">Usually requires MORE states (e.g., 4 for "101")</td><td class="left">Requires FEWER states (e.g., 3 for "101")</td></tr>
+        <tr><td><strong>Response Speed</strong></td><td class="left">Slower — output updates only after clock edge</td><td class="left">Faster — output responds immediately to input change</td></tr>
+        <tr><td><strong>Glitch Sensitivity</strong></td><td class="left">Safer / Glitch-free (outputs synchronized to clock)</td><td class="left">Input glitches can propagate directly to output</td></tr>
+        <tr><td><strong>State Diagram Notation</strong></td><td class="left"><code>State / Output</code> inside circle; <code>Input</code> on arrow</td><td class="left"><code>State</code> inside circle; <code>Input / Output</code> on arrow</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. State Table &amp; State Reduction (Minimization)</h2>
+  <p><strong>State Reduction</strong> eliminates redundant (equivalent) states from a state table without changing the external input-output behaviour. Fewer states &rArr; fewer flip-flops (<code>n = &lceil;log<sub>2</sub>(States)&rceil;</code>) &rArr; cheaper, simpler hardware!</p>
+
+  <div class="callout callout-tip">
+    <strong>Definition of Equivalent States:</strong> Two states <code>S<sub>i</sub></code> and <code>S<sub>j</sub></code> are equivalent if, for <em>every</em> possible input combination:
+    (1) They produce the <strong>exact same output</strong>, AND
+    (2) Their <strong>next states are identical or equivalent</strong>.
+  </div>
+
+  <h3>Worked Exam Example: State Reduction by Row-Matching</h3>
+  <p>Consider the following 6-state Mealy state table:</p>
+  <div class="grid-2">
+    <div>
+      <h4>Original State Table (6 States &rarr; Needs 3 FFs)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Present</th><th>Next (X=0)</th><th>Next (X=1)</th><th>Out (X=0)</th><th>Out (X=1)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>a</strong></td><td>b</td><td>c</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>b</strong></td><td>d</td><td>e</td><td>0</td><td>1</td></tr>
+            <tr><td><strong>c</strong></td><td>f</td><td>e</td><td>0</td><td>1</td></tr>
+            <tr class="hl-active"><td><strong>d</strong></td><td>d</td><td>a</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>e</strong></td><td>a</td><td>b</td><td>1</td><td>0</td></tr>
+            <tr class="hl-active"><td><strong>f</strong></td><td>f</td><td>a</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h4>Step-by-Step Reduction</h4>
+      <ol>
+        <li><strong>Pass 1:</strong> Compare rows <code>d</code> and <code>f</code>. Both have outputs <code>(0, 0)</code>. For X=1 both go to <code>a</code>; for X=0 they self-loop (<code>d&rarr;d</code>, <code>f&rarr;f</code>). Hence <strong><code>f &equiv; d</code></strong>! Delete row <code>f</code> and replace every <code>f</code> with <code>d</code>.</li>
+        <li><strong>Pass 2:</strong> Now compare rows <code>b</code> and <code>c</code>! After replacing <code>f</code> with <code>d</code>, row <code>c</code> becomes <code>(d, e | 0, 1)</code> — identical to row <code>b</code>! Hence <strong><code>c &equiv; b</code></strong>! Delete row <code>c</code> and replace every <code>c</code> with <code>b</code>.</li>
+        <li><strong>Result:</strong> Reduced from <strong>6 states (3 FFs)</strong> down to <strong>4 states {a, b, d, e} (only 2 FFs!)</strong> — saving an entire flip-flop!</li>
+      </ol>
+    </div>
+  </div>
+
+  <h4>Final Reduced State Table (4 States &rarr; Only 2 FFs!)</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Present</th><th>Next (X=0)</th><th>Next (X=1)</th><th>Out (X=0)</th><th>Out (X=1)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>a</strong></td><td>b</td><td>b</td><td>0</td><td>0</td></tr>
+        <tr><td><strong>b</strong></td><td>d</td><td>e</td><td>0</td><td>1</td></tr>
+        <tr><td><strong>d</strong></td><td>d</td><td>a</td><td>0</td><td>0</td></tr>
+        <tr><td><strong>e</strong></td><td>a</td><td>b</td><td>1</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. State Assignment</h2>
+  <p><strong>State Assignment</strong> is the process of assigning unique binary codes to each symbolic state (<code>a, b, d, e</code>) in the reduced state table so that flip-flops can store them. Although any unique binary code works functionally, a smart assignment drastically simplifies the combinational next-state logic.</p>
+
+  <h3>Common State Assignment Schemes</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Scheme</th><th>Example (4 States)</th><th>Pros &amp; Cons</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Binary (Sequential)</strong></td><td><code>00, 01, 10, 11</code></td><td class="left">Minimum flip-flops (<code>&lceil;log<sub>2</sub>S&rceil;</code>); moderate combinational logic</td></tr>
+        <tr><td><strong>Gray Code</strong></td><td><code>00, 01, 11, 10</code></td><td class="left">Only 1 bit changes between adjacent states &rarr; lower power &amp; fewer glitches</td></tr>
+        <tr><td><strong>One-Hot Encoding</strong></td><td><code>0001, 0010, 0100, 1000</code></td><td class="left">Uses 1 FF per state (fast &amp; super simple logic — ideal for FPGAs!)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Heuristic Guidelines for Optimal State Assignment (University Exam Points)</h3>
+  <ol>
+    <li><strong>Rule 1 (High Priority):</strong> States that have the <strong>same Next State</strong> for a given input should be given <em>adjacent</em> binary codes (differing in only 1 bit, e.g., <code>00</code> and <code>01</code>).</li>
+    <li><strong>Rule 2 (Medium Priority):</strong> States that are the <strong>Next States of the same Present State</strong> should be given <em>adjacent</em> binary codes.</li>
+    <li><strong>Rule 3 (Low Priority):</strong> States that produce the <strong>same Output</strong> for a given input should be given <em>adjacent</em> binary codes.</li>
+  </ol>
+</section>
+
+<section class="section-card">
+  <h2>5. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Differentiate between Moore and Mealy machines with neat block diagrams.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Draw both block diagrams (show input X feeding Output Logic directly in Mealy, whereas in Moore only FF state outputs feed Output Logic) and write the 5-point comparison table from Section 2.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Design a Mealy overlapping sequence detector for "101" using D Flip-Flops.</span><span class="marks-badge">8 Marks</span></button>
+    <div class="qa-a">
+      <ol>
+        <li><strong>States (3):</strong> S0 (Reset), S1 (received '1'), S2 (received '10').</li>
+        <li><strong>Binary Assignment (2 FFs, Q1 Q0):</strong> S0 = 00, S1 = 01, S2 = 10 (11 is Don't Care).</li>
+        <li><strong>State Table &rarr; K-Maps for D1, D0, Y:</strong>
+          <ul>
+            <li><code>D<sub>1</sub> = Q<sub>0</sub>&middot;X&#772;</code> (enters S2 when in S1 and X=0)</li>
+            <li><code>D<sub>0</sub> = X</code> (enters S1 whenever X=1!)</li>
+            <li><code>Y = Q<sub>1</sub>&middot;X</code> (outputs 1 when in S2 and X=1!)</li>
+          </ul>
+        </li>
+        <li>Draw the circuit: just 2 D-Flip-Flops, 1 inverter, and 2 AND gates!</li>
+      </ol>
+    </div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q3. Explain State Reduction and State Assignment with suitable examples.</span><span class="marks-badge">6-8 Marks</span></button>
+    <div class="qa-a">Define equivalent states, walk through the 6-state &rarr; 4-state reduction example in Section 3 (showing how 1 flip-flop is saved), and list the 3 state assignment schemes (Binary, Gray, One-Hot) + the 3 adjacency rules from Section 4.</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="05-bcd-mod-presettable.html">&larr; Module 5: BCD, IC 7490 & Presettable</a><a class="btn btn-primary" href="index.html">Back to Syllabus Hub &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>
