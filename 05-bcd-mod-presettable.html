@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BCD, IC 7490 & Presettable Counters | Sequential Logic Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">DLD</span>
+      <span>Sequential Circuits Exam Guide</span>
+    </a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-flip-flops.html" class="">1. Flip-Flops</a>
+<a href="02-ff-conversion.html" class="">2. FF Conversion</a>
+<a href="03-shift-registers.html" class="">3. Shift Registers</a>
+<a href="04-async-sync-counters.html" class="">4. Async & Sync Counters</a>
+<a href="05-bcd-mod-presettable.html" class="active">5. BCD, IC 7490 & Preset</a>
+<a href="06-sequential-circuits.html" class="">6. Moore, Mealy & FSM</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 5: BCD Counter, Modulus (IC 7490) & Presettable Counters</h1>
+      <p>Verified IC 7490 pinout, reset table, MOD-N & cascaded counter designs (MOD-6, 10, 24, 60), Presettable IC 74193, and live 7-segment counter simulator.</p>
+      <div class="hero-tags"><span class="hero-tag">BCD / Decade</span>
+<span class="hero-tag">IC 7490 Pinout</span>
+<span class="hero-tag">MOD-N Design</span>
+<span class="hero-tag">Presettable IC 74193</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive MOD-N, IC 7490 &amp; Presettable Counter Simulator</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Live MOD-N / Decade (IC 7490) / Presettable Counter Lab</span>
+      <div class="sim-controls">
+        <select id="modSelect">
+          <option value="10" selected>MOD-10 (BCD / Decade — 0 to 9)</option>
+          <option value="6">MOD-6 (0 to 5, resets at 0110)</option>
+          <option value="8">MOD-8 (0 to 7, resets at 1000)</option>
+          <option value="12">MOD-12 (0 to 11, resets at 1100)</option>
+          <option value="16">MOD-16 (Full 4-Bit Binary — 0 to 15)</option>
+        </select>
+        <input id="presetValInput" type="number" min="0" max="15" value="5" style="width:62px;" title="Preset Value">
+        <button id="presetLoadBtn" class="btn">Parallel Load (PL&#772;)</button>
+        <button id="modClkBtn" class="btn btn-primary">&#9654; Clock Pulse</button>
+        <button id="modAutoBtn" class="btn btn-success">Auto Run</button>
+        <button id="modResetBtn" class="btn">Clear</button>
+      </div>
+    </div>
+
+    <div class="bit-row" style="align-items:center;">
+      <div class="ff-stage" id="modBoxD"><div class="ff-label">Q<sub>D</sub> (8)</div><div class="ff-val" id="modValD">0</div></div>
+      <div class="ff-stage" id="modBoxC"><div class="ff-label">Q<sub>C</sub> (4)</div><div class="ff-val" id="modValC">0</div></div>
+      <div class="ff-stage" id="modBoxB"><div class="ff-label">Q<sub>B</sub> (2)</div><div class="ff-val" id="modValB">0</div></div>
+      <div class="ff-stage" id="modBoxA"><div class="ff-label">Q<sub>A</sub> (1)</div><div class="ff-val" id="modValA">0</div></div>
+      <div style="background:#0f172a; color:#ef4444; font-family:var(--mono); font-size:2.4rem; font-weight:900; padding:0.4rem 1.2rem; border-radius:10px; border:2px solid #334155; min-width:80px; text-align:center; text-shadow:0 0 12px rgba(239,68,68,0.65);" id="mod7Seg">0</div>
+    </div>
+    <p id="modStatus" style="text-align:center; font-size:0.93rem;">Configured as <strong>MOD-10 (BCD)</strong> counter. Click Clock Pulse or Parallel Load.</p>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. BCD (Decade / MOD-10) Counter &amp; Modulus of a Counter</h2>
+  <p>The <strong>Modulus (MOD)</strong> of a counter is the total number of unique states through which the counter sequences before repeating. A counter with <code>n</code> flip-flops has a natural modulus of <code>2<sup>n</sup></code>. To design a <strong>MOD-N</strong> counter where <code>N &lt; 2<sup>n</sup></code>, choose <code>n</code> such that <code>2<sup>n-1</sup> &lt; N &le; 2<sup>n</sup></code>, and decode binary state <code>N</code> to asynchronously clear all flip-flops back to <code>0</code>.</p>
+
+  <h3>Asynchronous BCD (MOD-10) Counter using 4 JK Flip-Flops</h3>
+  <ul>
+    <li>Requires <strong>4 flip-flops</strong> (<code>2<sup>3</sup> &lt; 10 &le; 2<sup>4</sup></code>). Valid states: <code>0000</code> (0) through <code>1001</code> (9).</li>
+    <li>When the 10th clock pulse arrives, the counter momentarily enters state <code>1010</code> (<code>Q<sub>D</sub>=1, Q<sub>C</sub>=0, Q<sub>B</sub>=1, Q<sub>A</sub>=0</code>).</li>
+    <li>A 2-input <strong>NAND gate</strong> fed by <code>Q<sub>D</sub></code> and <code>Q<sub>B</sub></code> outputs <code>0</code>, which drives the active-low <code>CLR&#772;</code> pins of all 4 flip-flops, resetting the counter to <code>0000</code> within nanoseconds!</li>
+  </ul>
+</section>
+
+<section class="section-card">
+  <h2>3. IC 7490 — Decade (MOD-10) Ripple Counter (Complete Exam Reference)</h2>
+  <p><strong>IC 7490</strong> is a 14-pin TTL MSI asynchronous decade counter containing <strong>four Master-Slave JK flip-flops</strong> internally partitioned into two independent sections:</p>
+  <ul>
+    <li><strong>Section 1 (MOD-2):</strong> Flip-Flop A, clocked by <strong>Input A (Pin 14, negative edge-triggered)</strong>, output at <strong>Q<sub>A</sub> (Pin 12)</strong>.</li>
+    <li><strong>Section 2 (MOD-5):</strong> Flip-Flops B, C, D, clocked by <strong>Input B (Pin 1, negative edge-triggered)</strong>, outputs at <strong>Q<sub>B</sub> (Pin 9), Q<sub>C</sub> (Pin 8), Q<sub>D</sub> (Pin 11)</strong>.</li>
+  </ul>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 560 220" width="530" height="210">
+      <defs><style>.ic{fill:#1e293b;stroke:#0f172a;stroke-width:2}.pin{fill:#cbd5e1;stroke:#475569;stroke-width:1.2}.t{font:bold 11px monospace;fill:#0f172a}.tw{font:bold 13px monospace;fill:#f8fafc}</style></defs>
+      <!-- IC Body -->
+      <rect x="170" y="20" width="220" height="185" rx="8" class="ic"/>
+      <path d="M262,20 A18,18 0 0,0 298,20" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+      <text x="242" y="112" class="tw">IC 7490</text>
+      <text x="228" y="130" style="font:11px monospace;fill:#94a3b8;">DECADE COUNTER</text>
+      <!-- Left Pins 1 to 7 -->
+      <rect x="145" y="34" width="25" height="14" class="pin"/><text x="15" y="45" class="t">1: CLK B (In B)</text>
+      <rect x="145" y="58" width="25" height="14" class="pin"/><text x="15" y="69" class="t">2: R0(1) Reset</text>
+      <rect x="145" y="82" width="25" height="14" class="pin"/><text x="15" y="93" class="t">3: R0(2) Reset</text>
+      <rect x="145" y="106" width="25" height="14" class="pin"/><text x="15" y="117" class="t">4: NC</text>
+      <rect x="145" y="130" width="25" height="14" class="pin"/><text x="15" y="141" class="t" style="fill:#dc2626;">5: VCC (+5V)</text>
+      <rect x="145" y="154" width="25" height="14" class="pin"/><text x="15" y="165" class="t">6: R9(1) Set-9</text>
+      <rect x="145" y="178" width="25" height="14" class="pin"/><text x="15" y="189" class="t">7: R9(2) Set-9</text>
+      <!-- Right Pins 14 down to 8 -->
+      <rect x="390" y="34" width="25" height="14" class="pin"/><text x="422" y="45" class="t">14: CLK A (In A)</text>
+      <rect x="390" y="58" width="25" height="14" class="pin"/><text x="422" y="69" class="t">13: NC</text>
+      <rect x="390" y="82" width="25" height="14" class="pin"/><text x="422" y="93" class="t">12: QA (LSB)</text>
+      <rect x="390" y="106" width="25" height="14" class="pin"/><text x="422" y="117" class="t">11: QD (MSB)</text>
+      <rect x="390" y="130" width="25" height="14" class="pin"/><text x="422" y="141" class="t" style="fill:#2563eb;">10: GND (0V)</text>
+      <rect x="390" y="154" width="25" height="14" class="pin"/><text x="422" y="165" class="t">9: QB</text>
+      <rect x="390" y="178" width="25" height="14" class="pin"/><text x="422" y="189" class="t">8: QC</text>
+    </svg>
+    <div class="diagram-caption">Fig 5.1: Accurate 14-Pin DIP Pinout of IC 7490 (Notice non-standard power pins: V<sub>CC</sub> = Pin 5, GND = Pin 10!)</div>
+  </div>
+
+  <h3>IC 7490 Reset / Count Function Table</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>R<sub>0(1)</sub> (Pin 2)</th><th>R<sub>0(2)</sub> (Pin 3)</th><th>R<sub>9(1)</sub> (Pin 6)</th><th>R<sub>9(2)</sub> (Pin 7)</th><th>Q<sub>D</sub> Q<sub>C</sub> Q<sub>B</sub> Q<sub>A</sub></th><th>Mode</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hl-warn"><td>1</td><td>1</td><td>0</td><td>X</td><td>0 0 0 0</td><td>Reset to 0</td></tr>
+        <tr class="hl-warn"><td>1</td><td>1</td><td>X</td><td>0</td><td>0 0 0 0</td><td>Reset to 0</td></tr>
+        <tr class="hl-toggle"><td>X</td><td>X</td><td>1</td><td>1</td><td>1 0 0 1</td><td>Set to 9 (BCD 9)</td></tr>
+        <tr class="hl-active"><td>0</td><td>X</td><td>0</td><td>X</td><td>COUNT</td><td>Normal Counting</td></tr>
+        <tr class="hl-active"><td>X</td><td>0</td><td>X</td><td>0</td><td>COUNT</td><td>Normal Counting</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Designing MOD-N Counters Using IC 7490 (Exam Blueprint!)</h3>
+  <ul>
+    <li><strong>MOD-10 (BCD 8421 Counter):</strong> Apply clock to <code>Pin 14 (CLK A)</code>, short <code>Q<sub>A</sub> (Pin 12) &rarr; CLK B (Pin 1)</code>, ground <code>R<sub>0(1)</sub>, R<sub>0(2)</sub>, R<sub>9(1)</sub>, R<sub>9(2)</sub></code>.</li>
+    <li><strong>Bi-Quinary (Symmetrical Divide-by-10, 50% Duty Cycle):</strong> Apply clock to <code>Pin 1 (CLK B)</code>, connect <code>Q<sub>D</sub> (Pin 11) &rarr; CLK A (Pin 14)</code>. Output at <code>Q<sub>A</sub></code> has exact 50% duty cycle!</li>
+    <li><strong>MOD-6 Counter (0 to 5):</strong> Connect <code>Q<sub>A</sub> &rarr; CLK B</code>. Reset at state <code>6 = 0110</code> (<code>Q<sub>C</sub>=1, Q<sub>B</sub>=1</code>) &rArr; connect <code>Q<sub>C</sub> (Pin 8) &rarr; R<sub>0(1)</sub> (Pin 2)</code> and <code>Q<sub>B</sub> (Pin 9) &rarr; R<sub>0(2)</sub> (Pin 3)</code>. Ground <code>R<sub>9(1)</sub>, R<sub>9(2)</sub></code>.</li>
+    <li><strong>MOD-8 Counter (0 to 7):</strong> Reset at state <code>8 = 1000</code> (<code>Q<sub>D</sub>=1</code>) &rArr; tie both <code>R<sub>0(1)</sub></code> and <code>R<sub>0(2)</sub></code> to <code>Q<sub>D</sub> (Pin 11)</code>.</li>
+    <li><strong>Cascaded Counters (N &gt; 10, e.g., MOD-60 or MOD-24):</strong> Use two IC 7490 chips (Units &amp; Tens). Feed <code>Q<sub>D</sub></code> of Units IC into <code>CLK A</code> of Tens IC. For <strong>MOD-60</strong>: Units = MOD-10, Tens = MOD-6! For <strong>MOD-24</strong>: Decode Tens=2 (<code>Q<sub>B2</sub></code>) AND Units=4 (<code>Q<sub>C1</sub></code>) to reset both ICs simultaneously!</li>
+  </ul>
+</section>
+
+<section class="section-card">
+  <h2>4. Presettable Counters (IC 74192 / IC 74193)</h2>
+  <p>A <strong>Presettable Counter</strong> can be loaded with any desired starting binary count via <strong>Parallel Data Inputs (D<sub>0</sub>&ndash;D<sub>3</sub>)</strong> before counting begins. It is used to build programmable Modulo-N counters and countdown timers.</p>
+  <ul>
+    <li><strong>Asynchronous Presettable Counter (e.g., IC 74193 / 74192):</strong> Parallel Load (<code>PL&#772;</code>) and Master Reset (<code>MR</code>) override the clock immediately when activated.</li>
+    <li><strong>Synchronous Presettable Counter (e.g., IC 74160 / 74163):</strong> Parallel Load takes effect only on the next active rising clock edge.</li>
+  </ul>
+  <h4>IC 74193 (4-Bit Synchronous Presettable UP/DOWN Binary Counter) Control Summary</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>MR (Clear)</th><th>PL&#772; (Load)</th><th>CPU (Count Up)</th><th>CPD (Count Down)</th><th>Operation</th></tr></thead>
+      <tbody>
+        <tr class="hl-warn"><td>1</td><td>X</td><td>X</td><td>X</td><td>Asynchronous Clear (<code>Q = 0000</code>)</td></tr>
+        <tr class="hl-toggle"><td>0</td><td>0</td><td>X</td><td>X</td><td>Asynchronous Parallel Load (<code>Q = D<sub>3</sub>D<sub>2</sub>D<sub>1</sub>D<sub>0</sub></code>)</td></tr>
+        <tr class="hl-active"><td>0</td><td>1</td><td>&uarr;</td><td>1</td><td>Count UP (0 &rarr; 15; Borrow/Carry via TCU&#772;)</td></tr>
+        <tr class="hl-active"><td>0</td><td>1</td><td>1</td><td>&uarr;</td><td>Count DOWN (15 &rarr; 0; Borrow via TCD&#772;)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>5. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Draw the internal block diagram &amp; reset table of IC 7490 and design a MOD-6 and MOD-24 counter using IC 7490.</span><span class="marks-badge">8 Marks</span></button>
+    <div class="qa-a">
+      <p><strong>MOD-6:</strong> Wire as BCD (Q<sub>A</sub> &rarr; CLK B), tie Q<sub>C</sub> (Pin 8) &rarr; R<sub>0(1)</sub> and Q<sub>B</sub> (Pin 9) &rarr; R<sub>0(2)</sub>, ground R<sub>9(1)</sub> &amp; R<sub>9(2)</sub>.</p>
+      <p><strong>MOD-24:</strong> Cascade two IC 7490s (IC1 = Units, IC2 = Tens; Q<sub>D1</sub> &rarr; CLK A<sub>2</sub>). Count runs 00 to 23; at 24 (Tens=<code>0010</code> &rArr; Q<sub>B2</sub>=1, Units=<code>0100</code> &rArr; Q<sub>C1</sub>=1), connect Q<sub>B2</sub> to R<sub>0(1)</sub> of both ICs and Q<sub>C1</sub> to R<sub>0(2)</sub> of both ICs! Both chips clear to 00 immediately at 24.</p>
+    </div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. How can a 4-bit Presettable UP Counter be used as a MOD-11 counter?</span><span class="marks-badge">4 Marks</span></button>
+    <div class="qa-a">Preset the counter to <code>16 &minus; 11 = 5 (0101)</code> whenever the Terminal Count (Carry Out) pulses at 15 (1111). The counter counts <code>5 &rarr; 6 &rarr; ... &rarr; 15</code> (exactly 11 states!) and reloads <code>5</code> automatically.</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="04-async-sync-counters.html">&larr; Module 4: Async & Sync Counters</a><a class="btn btn-primary" href="06-sequential-circuits.html">Module 6: Moore, Mealy & FSM &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>
