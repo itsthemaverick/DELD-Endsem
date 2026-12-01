@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asynchronous & Synchronous Counters | Sequential Logic Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">DLD</span>
+      <span>Sequential Circuits Exam Guide</span>
+    </a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-flip-flops.html" class="">1. Flip-Flops</a>
+<a href="02-ff-conversion.html" class="">2. FF Conversion</a>
+<a href="03-shift-registers.html" class="">3. Shift Registers</a>
+<a href="04-async-sync-counters.html" class="active">4. Async & Sync Counters</a>
+<a href="05-bcd-mod-presettable.html" class="">5. BCD, IC 7490 & Preset</a>
+<a href="06-sequential-circuits.html" class="">6. Moore, Mealy & FSM</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 4: Asynchronous (Ripple) & Synchronous Counters</h1>
+      <p>Complete theory, ripple propagation delay, f_max numericals, step-by-step synchronous counter design with excitation tables, and live interactive comparison.</p>
+      <div class="hero-tags"><span class="hero-tag">Ripple UP/DOWN</span>
+<span class="hero-tag">Propagation Delay</span>
+<span class="hero-tag">Sync Counter Design</span>
+<span class="hero-tag">6-Point Comparison</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive 4-Bit Asynchronous (Ripple) vs Synchronous Counter Lab</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Compare Ripple Propagation Delay vs Simultaneous Synchronous Clocking</span>
+      <div class="sim-controls">
+        <select id="cntTypeSelect">
+          <option value="ASYNC" selected>Asynchronous (Ripple) Counter</option>
+          <option value="SYNC">Synchronous Counter</option>
+        </select>
+        <select id="cntDirSelect">
+          <option value="UP" selected>UP Counter (0 &rarr; 15)</option>
+          <option value="DOWN">DOWN Counter (15 &rarr; 0)</option>
+        </select>
+        <button id="cntClkBtn" class="btn btn-primary">&#9654; Clock Pulse</button>
+        <button id="cntAutoBtn" class="btn btn-success">Auto Run</button>
+        <button id="cntResetBtn" class="btn">Reset</button>
+      </div>
+    </div>
+
+    <div class="bit-row">
+      <div class="ff-stage" id="cntBit3"><div class="ff-label">Q<sub>3</sub> (MSB, 8)</div><div class="ff-val" id="cntVal3">0</div></div>
+      <div class="ff-stage" id="cntBit2"><div class="ff-label">Q<sub>2</sub> (4)</div><div class="ff-val" id="cntVal2">0</div></div>
+      <div class="ff-stage" id="cntBit1"><div class="ff-label">Q<sub>1</sub> (2)</div><div class="ff-val" id="cntVal1">0</div></div>
+      <div class="ff-stage" id="cntBit0"><div class="ff-label">Q<sub>0</sub> (LSB, 1)</div><div class="ff-val" id="cntVal0">0</div></div>
+    </div>
+    <p style="text-align:center; font-family:var(--mono); font-size:1.1rem; font-weight:800; color:var(--primary-dark);">Count = <span id="cntDecimal">0 (Binary: 0000)</span></p>
+    <p id="cntInfo" style="text-align:center; font-size:0.9rem;"></p>
+    <canvas id="cntWaveCanvas" class="wave-canvas" width="840" height="200"></canvas>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Asynchronous (Ripple) Counters</h2>
+  <p>In an <strong>Asynchronous (Ripple) Counter</strong>, only the first flip-flop (LSB, FF0) receives the external clock pulse. Every subsequent flip-flop is clocked by the output (<code>Q</code> or <code>Q&#772;</code>) of the previous flip-flop. All flip-flops operate in <strong>Toggle mode</strong> (<code>J = K = 1</code> or <code>T = 1</code>).</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 620 155" width="590" height="150">
+      <defs><style>.b{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}.w{stroke:#0f172a;stroke-width:2;fill:none}.t{font:bold 12px monospace;fill:#0f172a}</style></defs>
+      <!-- Logic 1 rail -->
+      <line x1="60" y1="22" x2="540" y2="22" stroke="#16a34a" stroke-width="2"/><text x="12" y="26" class="t">Logic 1</text>
+      <!-- FF0 -->
+      <rect x="85" y="42" width="110" height="82" rx="6" class="b"/><text x="125" y="75" class="t">FF0</text><text x="93" y="60" class="t">J</text><text x="93" y="114" class="t">K</text><text x="172" y="60" class="t">Q0</text>
+      <line x1="100" y1="22" x2="100" y2="42" stroke="#16a34a" stroke-width="1.8"/>
+      <line x1="25" y1="84" x2="77" y2="84" class="w"/><circle cx="81" cy="84" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="2" y="88" class="t">CLK</text>
+      <!-- Q0 to FF1 CLK -->
+      <line x1="195" y1="58" x2="230" y2="58" class="w"/><line x1="230" y1="58" x2="230" y2="84" class="w"/><line x1="230" y1="84" x2="257" y2="84" class="w"/>
+      <circle cx="261" cy="84" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+      <!-- FF1 -->
+      <rect x="265" y="42" width="110" height="82" rx="6" class="b"/><text x="305" y="75" class="t">FF1</text><text x="273" y="60" class="t">J</text><text x="273" y="114" class="t">K</text><text x="352" y="60" class="t">Q1</text>
+      <line x1="280" y1="22" x2="280" y2="42" stroke="#16a34a" stroke-width="1.8"/>
+      <!-- Q1 to FF2 CLK -->
+      <line x1="375" y1="58" x2="410" y2="58" class="w"/><line x1="410" y1="58" x2="410" y2="84" class="w"/><line x1="410" y1="84" x2="437" y2="84" class="w"/>
+      <circle cx="441" cy="84" r="4" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+      <!-- FF2 -->
+      <rect x="445" y="42" width="110" height="82" rx="6" class="b"/><text x="485" y="75" class="t">FF2</text><text x="453" y="60" class="t">J</text><text x="453" y="114" class="t">K</text><text x="532" y="60" class="t">Q2</text>
+      <line x1="460" y1="22" x2="460" y2="42" stroke="#16a34a" stroke-width="1.8"/>
+      <!-- Output taps -->
+      <line x1="215" y1="58" x2="215" y2="142" stroke="#2563eb" stroke-width="2"/><text x="206" y="152" class="t">Q0</text>
+      <line x1="395" y1="58" x2="395" y2="142" stroke="#2563eb" stroke-width="2"/><text x="386" y="152" class="t">Q1</text>
+      <line x1="555" y1="58" x2="585" y2="58" class="w"/><line x1="585" y1="58" x2="585" y2="142" stroke="#2563eb" stroke-width="2"/><text x="576" y="152" class="t">Q2</text>
+    </svg>
+    <div class="diagram-caption">Fig 4.1: 3-Bit Asynchronous (MOD-8) Ripple UP Counter using Negative Edge-Triggered JK Flip-Flops</div>
+  </div>
+
+  <h3>Golden Rule for Ripple UP vs DOWN Counters</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Clock Triggering of Flip-Flops</th><th>Clock of Next FF Connected To</th><th>Counting Direction</th></tr></thead>
+      <tbody>
+        <tr><td>Negative Edge-Triggered (&darr;)</td><td><code>Q</code> of previous FF</td><td class="hl-active">UP Counter</td></tr>
+        <tr><td>Negative Edge-Triggered (&darr;)</td><td><code>Q&#772;</code> of previous FF</td><td class="hl-warn">DOWN Counter</td></tr>
+        <tr><td>Positive Edge-Triggered (&uarr;)</td><td><code>Q&#772;</code> of previous FF</td><td class="hl-active">UP Counter</td></tr>
+        <tr><td>Positive Edge-Triggered (&uarr;)</td><td><code>Q</code> of previous FF</td><td class="hl-warn">DOWN Counter</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="eq-box">
+    <strong>Propagation Delay &amp; Maximum Clock Frequency of N-bit Ripple Counter:</strong><br>
+    Total worst-case delay: <code>T<sub>total</sub> = N &times; t<sub>pd</sub></code> &nbsp;&nbsp;|&nbsp;&nbsp;
+    Maximum frequency: <strong><code>f<sub>max</sub> = 1 / (N &times; t<sub>pd</sub>)</code></strong>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. Synchronous Counters — Step-by-Step University Design Procedure</h2>
+  <p>In a <strong>Synchronous Counter</strong>, <em>all flip-flops receive the same common clock simultaneously</em>. Combinational gates determine which flip-flops should toggle on the next clock edge. This eliminates cumulative ripple delay and decoding glitches.</p>
+
+  <h3>Worked Example: Design a 3-Bit Synchronous UP Counter using JK Flip-Flops</h3>
+  <p><strong>Step 1:</strong> Number of states = 8 (000 to 111) &rArr; requires <code>n = 3</code> flip-flops (<code>Q<sub>2</sub>, Q<sub>1</sub>, Q<sub>0</sub></code>).</p>
+  <p><strong>Step 2:</strong> Write the State Transition &amp; Excitation Table using the JK Excitation Table:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th colspan="3">Present State</th>
+          <th colspan="3">Next State</th>
+          <th colspan="2">FF2 (MSB)</th>
+          <th colspan="2">FF1</th>
+          <th colspan="2">FF0 (LSB)</th>
+        </tr>
+        <tr><th>Q<sub>2</sub></th><th>Q<sub>1</sub></th><th>Q<sub>0</sub></th><th>Q<sub>2</sub><sup>+</sup></th><th>Q<sub>1</sub><sup>+</sup></th><th>Q<sub>0</sub><sup>+</sup></th><th>J<sub>2</sub></th><th>K<sub>2</sub></th><th>J<sub>1</sub></th><th>K<sub>1</sub></th><th>J<sub>0</sub></th><th>K<sub>0</sub></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>X</td><td>0</td><td>X</td><td>1</td><td>X</td></tr>
+        <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>X</td><td>1</td><td>X</td><td>X</td><td>1</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>X</td><td>X</td><td>0</td><td>1</td><td>X</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>X</td><td>1</td><td>X</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>X</td><td>0</td><td>0</td><td>X</td><td>1</td><td>X</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>X</td><td>0</td><td>1</td><td>X</td><td>X</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>X</td><td>0</td><td>X</td><td>0</td><td>1</td><td>X</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>X</td><td>1</td><td>X</td><td>1</td><td>X</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Step 3:</strong> K-Map Simplification gives remarkably clean equations:</p>
+  <div class="eq-box">
+    <strong>J<sub>0</sub> = K<sub>0</sub> = 1</strong><br>
+    <strong>J<sub>1</sub> = K<sub>1</sub> = Q<sub>0</sub></strong><br>
+    <strong>J<sub>2</sub> = K<sub>2</sub> = Q<sub>1</sub> &middot; Q<sub>0</sub></strong> &nbsp;&nbsp;(and for 4-bit: <strong>J<sub>3</sub> = K<sub>3</sub> = Q<sub>2</sub> &middot; Q<sub>1</sub> &middot; Q<sub>0</sub></strong>)
+  </div>
+  <p><strong>Rule of Thumb:</strong> In a synchronous binary UP counter, flip-flop <em>i</em> toggles whenever <em>all lower-order bits are 1</em>!</p>
+</section>
+
+<section class="section-card">
+  <h2>4. Comparison: Asynchronous vs Synchronous Counters (6 Marks!)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Asynchronous (Ripple) Counter</th><th>Synchronous Counter</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Clock Connection</strong></td><td class="left">Only LSB FF gets external clock; others clocked by previous FF output</td><td class="left">All FFs share a single common external clock simultaneously</td></tr>
+        <tr><td><strong>Speed / Max Frequency</strong></td><td class="left">Slower; <code>f<sub>max</sub> = 1 / (N&middot;t<sub>pd</sub>)</code></td><td class="left">Much faster; <code>f<sub>max</sub> = 1 / (t<sub>pd(FF)</sub> + t<sub>pd(gate)</sub>)</code></td></tr>
+        <tr><td><strong>Propagation Delay</strong></td><td class="left">Cumulative (increases with number of FFs)</td><td class="left">Constant (independent of number of FFs)</td></tr>
+        <tr><td><strong>Circuit Complexity</strong></td><td class="left">Very simple; minimal logic gates</td><td class="left">More complex; requires steering AND gates</td></tr>
+        <tr><td><strong>Decoding Glitches</strong></td><td class="left">Present due to unequal transition times</td><td class="left">Glitch-free (all bits change together)</td></tr>
+        <tr><td><strong>Arbitrary Sequences</strong></td><td class="left">Difficult (mainly straight binary)</td><td class="left">Easy to design any random sequence (e.g., Gray, 0&rarr;2&rarr;5&rarr;7)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>5. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Compare Asynchronous and Synchronous Counters (any 6 points).</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Reproduce the 6-row table in Section 4 (Clock connection, Speed/f<sub>max</sub>, Propagation delay, Complexity, Decoding glitches, Arbitrary count sequences).</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Design a 3-bit Synchronous Counter for the sequence 0 &rarr; 1 &rarr; 3 &rarr; 5 &rarr; 7 &rarr; 0 using JK Flip-Flops.</span><span class="marks-badge">8 Marks</span></button>
+    <div class="qa-a">
+      <p><strong>Solution Outline:</strong></p>
+      <ol>
+        <li>3 FFs (<code>Q<sub>2</sub>Q<sub>1</sub>Q<sub>0</sub></code>). Unused states: 2 (010), 4 (100), 6 (110) &rarr; mark their next states &amp; JK inputs as Don't Care (<code>X</code>).</li>
+        <li>Transitions: <code>000&rarr;001</code>, <code>001&rarr;011</code>, <code>011&rarr;101</code>, <code>101&rarr;111</code>, <code>111&rarr;000</code>.</li>
+        <li>Solve 6 K-maps (J2, K2, J1, K1, J0, K0) using the don't-cares: <code>J<sub>0</sub> = 1, K<sub>0</sub> = Q<sub>2</sub>Q<sub>1</sub></code>; <code>J<sub>1</sub> = Q<sub>0</sub>, K<sub>1</sub> = 1</code>; <code>J<sub>2</sub> = Q<sub>1</sub>, K<sub>2</sub> = Q<sub>1</sub></code>.</li>
+        <li>Verify lock-out condition: check where unused states (2, 4, 6) go on the next clock so the counter is self-starting!</li>
+      </ol>
+    </div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q3. A 4-bit ripple counter uses flip-flops with t<sub>pd</sub> = 25 ns each. Find the maximum clock frequency.</span><span class="marks-badge">3 Marks</span></button>
+    <div class="qa-a"><code>f<sub>max</sub> = 1 / (N &times; t<sub>pd</sub>) = 1 / (4 &times; 25 &times; 10<sup>-9</sup> s) = 1 / 100 ns = <strong>10 MHz</strong></code>.</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="03-shift-registers.html">&larr; Module 3: Shift Registers</a><a class="btn btn-primary" href="05-bcd-mod-presettable.html">Module 5: BCD, IC 7490 & Presettable &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>
