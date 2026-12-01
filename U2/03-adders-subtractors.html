@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Half & Full Adders / Subtractors | Unit II Combinational Logic Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">UNIT II</span>
+      <span>Combinational Logic Design</span>
+    </a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-codes-classification.html" class="">1. Codes & Hamming</a>
+<a href="02-code-conversions.html" class="">2. Code Conversions</a>
+<a href="03-adders-subtractors.html" class="active">3. Adders & Subtractors</a>
+<a href="04-parallel-bcd-adder.html" class="">4. Parallel & BCD Adder</a>
+<a href="05-mux-demux.html" class="">5. MUX & DEMUX</a>
+<a href="06-sop-pos-mux.html" class="">6. SOP & POS via MUX</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 3: Half Adder, Full Adder, Half Subtractor & Full Subtractor</h1>
+      <p>Truth tables, Boolean equations, algebraic proofs, 2-Half-Adder & 2-Half-Subtractor realizations, and a live interactive arithmetic gate tester.</p>
+      <div class="hero-tags"><span class="hero-tag">Half / Full Adder</span>
+<span class="hero-tag">Half / Full Subtractor</span>
+<span class="hero-tag">2-HA Proof</span>
+<span class="hero-tag">Live Tester</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive Half/Full Adder &amp; Half/Full Subtractor Lab</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Live Arithmetic Logic Circuit Tester</span>
+      <div class="sim-controls">
+        <select id="asModeSel">
+          <option value="HA">Half Adder (HA)</option>
+          <option value="FA" selected>Full Adder (FA)</option>
+          <option value="HS">Half Subtractor (HS)</option>
+          <option value="FS">Full Subtractor (FS)</option>
+        </select>
+        <button id="asBtnA" class="btn btn-toggle off">A = 0</button>
+        <button id="asBtnB" class="btn btn-toggle off">B = 0</button>
+        <button id="asBtnC" class="btn btn-toggle off">Cin = 0</button>
+      </div>
+    </div>
+    <div class="bit-row">
+      <div class="bit-box">
+        <div class="bit-lbl" id="asOut1Lbl">SUM (S)</div>
+        <div class="bit-val" id="asOut1Val">0</div>
+        <span class="led" id="asOut1Led"></span>
+      </div>
+      <div class="bit-box">
+        <div class="bit-lbl" id="asOut2Lbl">CARRY OUT (Cout)</div>
+        <div class="bit-val" id="asOut2Val">0</div>
+        <span class="led" id="asOut2Led"></span>
+      </div>
+    </div>
+    <p id="asEqText" style="text-align:center; font-family:var(--mono); font-size:0.93rem;"></p>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Half Adder &amp; Full Adder</h2>
+  <div class="grid-2">
+    <div>
+      <h3>A. Half Adder (2 Inputs: A, B)</h3>
+      <p>Adds two 1-bit binary numbers and produces <strong>Sum (S)</strong> and <strong>Carry (C)</strong>. It cannot accept a carry from a lower bit stage.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>A</th><th>B</th><th>Sum (S)</th><th>Carry (C)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>1</td><td>0</td><td class="hl-active">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="eq-box"><strong>S = A &oplus; B</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>C = A &middot; B</strong><br>(1 XOR gate + 1 AND gate; or 5 NAND gates)</div>
+    </div>
+
+    <div>
+      <h3>B. Full Adder (3 Inputs: A, B, C<sub>in</sub>)</h3>
+      <p>Adds two 1-bit numbers plus a carry-in (<code>C<sub>in</sub></code>) from the previous stage, producing <strong>Sum (S)</strong> and <strong>Carry-out (C<sub>out</sub>)</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>A</th><th>B</th><th>C<sub>in</sub></th><th>Sum (S)</th><th>C<sub>out</sub></th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>0</td><td class="hl-active">1</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>1</td><td>0</td><td class="hl-active">1</td></tr>
+            <tr><td>1</td><td>1</td><td>0</td><td>0</td><td class="hl-active">1</td></tr>
+            <tr><td>1</td><td>1</td><td>1</td><td class="hl-active">1</td><td class="hl-active">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="eq-box">
+    <strong>Full Adder Equations:</strong><br>
+    <strong>S = A &oplus; B &oplus; C<sub>in</sub></strong><br>
+    <strong>C<sub>out</sub> = A&middot;B + B&middot;C<sub>in</sub> + A&middot;C<sub>in</sub> = A&middot;B + C<sub>in</sub>&middot;(A &oplus; B)</strong>
+  </div>
+
+  <h3>Full Adder Realization using Two Half Adders + One OR Gate (Exam Favourite!)</h3>
+  <div class="diagram-box">
+    <svg viewBox="0 0 600 165" width="570" height="160">
+      <defs><style>.b{fill:#ccfbf1;stroke:#0f766e;stroke-width:2}.w{stroke:#0f172a;stroke-width:2;fill:none}.g{fill:#f1f5f9;stroke:#0f172a;stroke-width:2}.t{font:bold 12px monospace;fill:#0f172a}</style></defs>
+      <line x1="25" y1="45" x2="95" y2="45" class="w"/><text x="8" y="49" class="t">A</text>
+      <line x1="25" y1="85" x2="95" y2="85" class="w"/><text x="8" y="89" class="t">B</text>
+      <rect x="95" y="30" width="110" height="72" rx="8" class="b"/><text x="115" y="62" class="t">Half Adder</text><text x="135" y="80" class="t">HA 1</text>
+      <!-- S1 to HA2 -->
+      <line x1="205" y1="48" x2="290" y2="48" class="w"/><text x="225" y="40" class="t">A&oplus;B</text>
+      <!-- Cin to HA2 -->
+      <line x1="25" y1="135" x2="255" y2="135" class="w"/><text x="2" y="139" class="t">Cin</text>
+      <line x1="255" y1="135" x2="255" y2="85" class="w"/><line x1="255" y1="85" x2="290" y2="85" class="w"/>
+      <rect x="290" y="30" width="110" height="72" rx="8" class="b"/><text x="310" y="62" class="t">Half Adder</text><text x="330" y="80" class="t">HA 2</text>
+      <!-- Final Sum -->
+      <line x1="400" y1="48" x2="545" y2="48" class="w"/><text x="553" y="52" class="t">Sum</text>
+      <!-- Carries to OR gate -->
+      <line x1="205" y1="88" x2="232" y2="88" class="w"/><line x1="232" y1="88" x2="232" y2="148" class="w"/><line x1="232" y1="148" x2="450" y2="148" class="w"/>
+      <line x1="400" y1="88" x2="425" y2="88" class="w"/><line x1="425" y1="88" x2="425" y2="124" class="w"/><line x1="425" y1="124" x2="450" y2="124" class="w"/>
+      <rect x="450" y="114" width="58" height="44" rx="14" class="g"/><text x="469" y="140" class="t">OR</text>
+      <line x1="508" y1="136" x2="545" y2="136" class="w"/><text x="550" y="140" class="t">Cout</text>
+    </svg>
+    <div class="diagram-caption">Fig 3.1: Full Adder Constructed Using Two Half Adders and One OR Gate (2 XOR, 2 AND, 1 OR)</div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. Half Subtractor &amp; Full Subtractor</h2>
+  <div class="grid-2">
+    <div>
+      <h3>A. Half Subtractor (A &minus; B)</h3>
+      <p>Subtracts subtrahend <code>B</code> from minuend <code>A</code>, producing <strong>Difference (D)</strong> and <strong>Borrow (B<sub>out</sub>)</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>A</th><th>B</th><th>Diff (D)</th><th>Borrow (B<sub>out</sub>)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td class="hl-warn">1</td></tr>
+            <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="eq-box"><strong>D = A &oplus; B</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>B<sub>out</sub> = A&#772; &middot; B</strong><br>(1 XOR + 1 NOT + 1 AND)</div>
+    </div>
+
+    <div>
+      <h3>B. Full Subtractor (A &minus; B &minus; B<sub>in</sub>)</h3>
+      <p>Computes <code>A &minus; B &minus; B<sub>in</sub></code>, accounting for a borrow-in from the previous lower bit stage.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>A</th><th>B</th><th>B<sub>in</sub></th><th>Diff (D)</th><th>B<sub>out</sub></th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>0</td><td>1</td><td>1</td><td class="hl-warn">1</td></tr>
+            <tr><td>0</td><td>1</td><td>0</td><td>1</td><td class="hl-warn">1</td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>0</td><td class="hl-warn">1</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+            <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>1</td><td>1</td><td>1</td><td>1</td><td class="hl-warn">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="eq-box">
+    <strong>Full Subtractor Equations:</strong><br>
+    <strong>D = A &oplus; B &oplus; B<sub>in</sub></strong><br>
+    <strong>B<sub>out</sub> = A&#772;&middot;B + B&middot;B<sub>in</sub> + A&#772;&middot;B<sub>in</sub> = A&#772;&middot;B + B<sub>in</sub>&middot;(A &oplus; B)&#772;</strong><br>
+    <em>Note:</em> Built from <strong>Two Half Subtractors + One OR Gate</strong> (identical block structure to Fig 3.1!).
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Realize a Full Adder using two Half Adders and an OR gate. Prove the Carry-Out equation algebraically.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">
+      <p>From K-map, <code>C<sub>out</sub> = AB + BC<sub>in</sub> + AC<sub>in</sub></code>.</p>
+      <p>Algebraic proof: <code>C<sub>out</sub> = AB + C<sub>in</sub>(A&#772;B + AB&#772; + AB) = AB(1 + C<sub>in</sub>) + C<sub>in</sub>(A&#772;B + AB&#772;) = <strong>AB + C<sub>in</sub>(A &oplus; B)</strong></code>.</p>
+      <p>Here <code>AB</code> is the carry from HA1 and <code>C<sub>in</sub>(A &oplus; B)</code> is the carry from HA2; OR-ing them yields <code>C<sub>out</sub></code>!</p>
+    </div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Design a Full Subtractor using two Half Subtractors and an OR gate.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Write the 8-row truth table, derive <code>D = A&oplus;B&oplus;B<sub>in</sub></code> and <code>B<sub>out</sub> = A&#772;B + B<sub>in</sub>(A&oplus;B)&#772;</code>. Feed (A, B) into HS1 (outputs <code>A&oplus;B</code> and <code>A&#772;B</code>), feed (<code>A&oplus;B</code>, <code>B<sub>in</sub></code>) into HS2 (outputs <code>D</code> and <code>(A&oplus;B)&#772;&middot;B<sub>in</sub></code>), and OR the two borrows.</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="02-code-conversions.html">&larr; Module 2: Code Conversions</a><a class="btn btn-primary" href="04-parallel-bcd-adder.html">Module 4: Parallel & BCD Adder &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>

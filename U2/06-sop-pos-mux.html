@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOP & POS Implementation using MUX | Unit II Combinational Logic Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">UNIT II</span>
+      <span>Combinational Logic Design</span>
+    </a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-codes-classification.html" class="">1. Codes & Hamming</a>
+<a href="02-code-conversions.html" class="">2. Code Conversions</a>
+<a href="03-adders-subtractors.html" class="">3. Adders & Subtractors</a>
+<a href="04-parallel-bcd-adder.html" class="">4. Parallel & BCD Adder</a>
+<a href="05-mux-demux.html" class="">5. MUX & DEMUX</a>
+<a href="06-sop-pos-mux.html" class="active">6. SOP & POS via MUX</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 6: Implementation of SOP & POS using MUX (and Decoder)</h1>
+      <p>Master the 4-step Implementation Table method for SOP (Σm) and POS (ΠM) functions using 4:1 & 8:1 MUXes, Full Adder via MUX, and a live table generator.</p>
+      <div class="hero-tags"><span class="hero-tag">SOP (Σm) via MUX</span>
+<span class="hero-tag">POS (ΠM) via MUX</span>
+<span class="hero-tag">4:1 & 8:1 MUX</span>
+<span class="hero-tag">Live Generator</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive SOP &amp; POS to MUX Implementation Table Generator</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Auto-Solve Any 3-Var (4:1 MUX) or 4-Var (8:1 MUX) SOP / POS Problem!</span>
+      <div class="sim-controls">
+        <select id="muxFormSel">
+          <option value="SOP" selected>SOP: &Sigma;m (Minterms)</option>
+          <option value="POS">POS: &Pi;M (Maxterms)</option>
+        </select>
+        <select id="muxSizeSel">
+          <option value="8" selected>4-Variable F(A,B,C,D) &rarr; 8:1 MUX</option>
+          <option value="4">3-Variable F(A,B,C) &rarr; 4:1 MUX</option>
+        </select>
+        <label>Terms: <input id="muxTermsInput" type="text" value="0, 1, 3, 4, 8, 9, 15" style="width:170px;"></label>
+        <button id="muxGenBtn" class="btn btn-primary">Generate Table</button>
+      </div>
+    </div>
+    <div id="muxImplOutput"></div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Implementing SOP Functions (&Sigma;m) Using a Multiplexer</h2>
+  <p>A <code>2<sup>n-1</sup>:1</code> Multiplexer can implement <strong>ANY n-variable Boolean function</strong> without a single extra AND/OR gate (only one NOT gate for the LSB variable if needed)!</p>
+
+  <h3>Standard 4-Step Exam Method (Implementation Table Method)</h3>
+  <ol>
+    <li><strong>Step 1 — Express in Standard SOP:</strong> Write the function as a list of minterms <code>F = &Sigma;m(...)</code>.</li>
+    <li><strong>Step 2 — Assign Select Lines:</strong> Connect the <code>n &minus; 1</code> MSB variables (e.g., <code>A, B, C</code> for 4 variables) to the MUX Select lines (<code>S<sub>2</sub>, S<sub>1</sub>, S<sub>0</sub></code>). The remaining LSB variable (<code>D</code>) is the data variable.</li>
+    <li><strong>Step 3 — Draw Implementation Table:</strong> Make columns <code>I<sub>0</sub>, I<sub>1</sub>, ..., I<sub>2^(n-1)-1</sub></code>. Write two rows: top row for <code>D&#772;</code> (even minterms <code>0, 2, 4...</code>) and bottom row for <code>D</code> (odd minterms <code>1, 3, 5...</code>). Circle all minterms present in <code>&Sigma;m</code>.</li>
+    <li><strong>Step 4 — Read Column Rules:</strong>
+      <ul>
+        <li>Neither cell circled &rarr; Connect <strong><code>0 (GND)</code></strong></li>
+        <li>Both cells circled &rarr; Connect <strong><code>1 (V<sub>CC</sub>)</code></strong></li>
+        <li>Only top cell (<code>D&#772;</code>) circled &rarr; Connect <strong><code>D&#772;</code></strong></li>
+        <li>Only bottom cell (<code>D</code>) circled &rarr; Connect <strong><code>D</code></strong></li>
+      </ul>
+    </li>
+  </ol>
+
+  <h3>Worked Example A (SOP): Implement <code>F(A,B,C,D) = &Sigma;m(0, 1, 3, 4, 8, 9, 15)</code> using 8:1 MUX</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>I<sub>0</sub></th><th>I<sub>1</sub></th><th>I<sub>2</sub></th><th>I<sub>3</sub></th><th>I<sub>4</sub></th><th>I<sub>5</sub></th><th>I<sub>6</sub></th><th>I<sub>7</sub></th></tr></thead>
+      <tbody>
+        <tr><td><strong>D&#772; (0)</strong></td><td class="hl-active"><strong>(0)</strong></td><td>2</td><td class="hl-active"><strong>(4)</strong></td><td>6</td><td class="hl-active"><strong>(8)</strong></td><td>10</td><td>12</td><td>14</td></tr>
+        <tr><td><strong>D (1)</strong></td><td class="hl-active"><strong>(1)</strong></td><td class="hl-active"><strong>(3)</strong></td><td>5</td><td>7</td><td class="hl-active"><strong>(9)</strong></td><td>11</td><td>13</td><td class="hl-active"><strong>(15)</strong></td></tr>
+        <tr class="hl-toggle"><td><strong>MUX Input</strong></td><td><strong>1</strong></td><td><strong>D</strong></td><td><strong>D&#772;</strong></td><td><strong>0</strong></td><td><strong>1</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>D</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Circuit Wiring:</strong> Connect <code>S<sub>2</sub>=A, S<sub>1</sub>=B, S<sub>0</sub>=C</code>, tie <code>I<sub>0</sub>, I<sub>4</sub> &rarr; V<sub>CC</sub> (1)</code>, <code>I<sub>3</sub>, I<sub>5</sub>, I<sub>6</sub> &rarr; GND (0)</code>, <code>I<sub>1</sub>, I<sub>7</sub> &rarr; D</code>, and <code>I<sub>2</sub> &rarr; D&#772;</code>.</p>
+</section>
+
+<section class="section-card">
+  <h2>3. Implementing POS Functions (&Pi;M) Using a Multiplexer</h2>
+  <p>In exams, you are frequently given a <strong>POS (Product of Sums)</strong> expression like <code>F(A,B,C,D) = &Pi;M(0, 3, 5, 7, 8, 9, 10, 14)</code>. There are <strong>two guaranteed-correct ways</strong> to solve it:</p>
+
+  <div class="callout callout-success">
+    <strong>Method 1 (Fastest &amp; Least Error-Prone — Convert &Pi;M to &Sigma;m):</strong><br>
+    Simply list all remaining terms NOT in <code>&Pi;M</code>! That gives the exact equivalent <code>&Sigma;m</code>, and you apply the exact same SOP Implementation Table rules above!
+    <br><em>Example:</em> <code>F(A,B,C) = &Pi;M(0, 2, 4, 7)</code> &hArr; <strong><code>F(A,B,C) = &Sigma;m(1, 3, 5, 6)</code></strong>.
+  </div>
+
+  <div class="callout callout-tip">
+    <strong>Method 2 (Direct Maxterm Table — Complemented Rules):</strong><br>
+    Circle the <strong>Maxterms</strong> (<code>0</code>-outputs) in the table. Then apply the <em>inverted</em> column rule:
+    &bull; Neither circled &rarr; <strong><code>1</code></strong> &nbsp;|&nbsp; Both circled &rarr; <strong><code>0</code></strong> &nbsp;|&nbsp; Only top (<code>D&#772;</code>) circled &rarr; <strong><code>D</code></strong> &nbsp;|&nbsp; Only bottom (<code>D</code>) circled &rarr; <strong><code>D&#772;</code></strong>.
+  </div>
+
+  <h3>Worked Example B (POS): Implement <code>F(A,B,C) = &Pi;M(0, 2, 4, 7)</code> using a 4:1 MUX</h3>
+  <p>Equivalent SOP: <code>F(A,B,C) = &Sigma;m(1, 3, 5, 6)</code>. Select lines: <code>S<sub>1</sub> = A, S<sub>0</sub> = B</code>; Data variable: <code>C</code>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variable</th><th>I<sub>0</sub></th><th>I<sub>1</sub></th><th>I<sub>2</sub></th><th>I<sub>3</sub></th></tr></thead>
+      <tbody>
+        <tr><td><strong>C&#772; (0)</strong></td><td>0</td><td>2</td><td>4</td><td class="hl-active"><strong>(6)</strong></td></tr>
+        <tr><td><strong>C (1)</strong></td><td class="hl-active"><strong>(1)</strong></td><td class="hl-active"><strong>(3)</strong></td><td class="hl-active"><strong>(5)</strong></td><td>7</td></tr>
+        <tr class="hl-toggle"><td><strong>4:1 MUX Input</strong></td><td><strong>C</strong></td><td><strong>C</strong></td><td><strong>C</strong></td><td><strong>C&#772;</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Bonus: Implementing SOP &amp; POS Using a Decoder / DEMUX (IC 74138)</h3>
+  <ul>
+    <li><strong>SOP with Active-HIGH Decoder:</strong> Connect all required minterm outputs to an external <strong>OR gate</strong>.</li>
+    <li><strong>SOP with Active-LOW Decoder (IC 74138):</strong> Connect all required minterm outputs (<code>Y&#772;<sub>i</sub></code>) to an external <strong>NAND gate</strong> (by De Morgan's Law, <code>(Y&#772;<sub>a</sub> &middot; Y&#772;<sub>b</sub>)' = Y<sub>a</sub> + Y<sub>b</sub></code>!).</li>
+    <li><strong>POS with Active-LOW Decoder (IC 74138):</strong> Connect all Maxterm outputs to an external <strong>AND gate</strong>!</li>
+  </ul>
+</section>
+
+<section class="section-card">
+  <h2>4. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Implement F(A,B,C,D) = &Sigma;m(0, 1, 3, 4, 8, 9, 15) using an 8:1 Multiplexer.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Draw the Implementation Table from Worked Example A above, derive <code>I<sub>0</sub>=1, I<sub>1</sub>=D, I<sub>2</sub>=D&#772;, I<sub>3</sub>=0, I<sub>4</sub>=1, I<sub>5</sub>=0, I<sub>6</sub>=0, I<sub>7</sub>=D</code>, and draw the 8:1 MUX block with <code>S<sub>2</sub>=A, S<sub>1</sub>=B, S<sub>0</sub>=C</code>.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Implement the POS function F(A,B,C) = &Pi;M(0, 2, 4, 7) using a 4:1 Multiplexer.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Convert <code>&Pi;M(0, 2, 4, 7)</code> to <code>&Sigma;m(1, 3, 5, 6)</code>, draw the 4-column Implementation Table (Worked Example B), and connect <code>I<sub>0</sub>=I<sub>1</sub>=I<sub>2</sub>=C</code>, <code>I<sub>3</sub>=C&#772;</code> with <code>S<sub>1</sub>=A, S<sub>0</sub>=B</code>.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q3. Realize a Full Adder using two 4:1 Multiplexers (or one Dual 4:1 MUX IC 74153).</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">
+      <ul>
+        <li><strong>Sum:</strong> <code>S(A,B,C<sub>in</sub>) = &Sigma;m(1, 2, 4, 7)</code> &rArr; With <code>S<sub>1</sub>=A, S<sub>0</sub>=B</code>: <code>I<sub>0</sub> = C<sub>in</sub>, I<sub>1</sub> = C&#772;<sub>in</sub>, I<sub>2</sub> = C&#772;<sub>in</sub>, I<sub>3</sub> = C<sub>in</sub></code>.</li>
+        <li><strong>Carry:</strong> <code>C<sub>out</sub>(A,B,C<sub>in</sub>) = &Sigma;m(3, 5, 6, 7)</code> &rArr; With <code>S<sub>1</sub>=A, S<sub>0</sub>=B</code>: <code>I<sub>0</sub> = 0, I<sub>1</sub> = C<sub>in</sub>, I<sub>2</sub> = C<sub>in</sub>, I<sub>3</sub> = 1</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="05-mux-demux.html">&larr; Module 5: MUX & DEMUX</a><a class="btn btn-primary" href="index.html">Back to Syllabus Hub &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>

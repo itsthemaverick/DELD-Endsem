@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classification of Codes & Hamming Code | Unit II Combinational Logic Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">UNIT II</span>
+      <span>Combinational Logic Design</span>
+    </a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-codes-classification.html" class="active">1. Codes & Hamming</a>
+<a href="02-code-conversions.html" class="">2. Code Conversions</a>
+<a href="03-adders-subtractors.html" class="">3. Adders & Subtractors</a>
+<a href="04-parallel-bcd-adder.html" class="">4. Parallel & BCD Adder</a>
+<a href="05-mux-demux.html" class="">5. MUX & DEMUX</a>
+<a href="06-sop-pos-mux.html" class="">6. SOP & POS via MUX</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 1: Classification of Codes & Error Control</h1>
+      <p>Weighted & Non-Weighted, Self-Complementary, Reflective (Binary, BCD, Gray, Excess-3), Parity, and Hamming(7,4) single-bit error correction with live simulator.</p>
+      <div class="hero-tags"><span class="hero-tag">Weighted / Non-Weighted</span>
+<span class="hero-tag">Self-Complementary</span>
+<span class="hero-tag">Gray & Excess-3</span>
+<span class="hero-tag">Hamming(7,4) Lab</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive Code Inspector &amp; Hamming(7,4) Error Correction Lab</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Live Code Comparator (Decimal 0–15)</span>
+      <div class="sim-controls">
+        <label><strong>Enter Decimal (0–15):</strong> <input id="codeDecInput" type="number" min="0" max="15" value="6" style="width:72px;"></label>
+      </div>
+    </div>
+    <div id="codeTableOut"></div>
+  </div>
+
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Interactive Hamming(7,4) Encoder &amp; Single-Bit Error Corrector</span>
+      <div class="sim-controls">
+        <label>4-Bit Data (D7 D6 D5 D3): <input id="hamDataInput" type="text" value="1011" maxlength="4" style="width:74px;"></label>
+        <select id="hamParityType">
+          <option value="EVEN" selected>Even Parity</option>
+          <option value="ODD">Odd Parity</option>
+        </select>
+        <button id="hamFixBtn" class="btn btn-primary">Auto-Correct Error</button>
+      </div>
+    </div>
+    <div class="bit-row" id="hamBitsRow"></div>
+    <p id="hamStatus" style="text-align:center; font-size:0.92rem;"></p>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Classification of Digital Codes</h2>
+  <p>Digital systems represent numbers, characters, and control signals using binary codes. For university exams, codes are classified into five key categories:</p>
+  <div class="grid-2">
+    <div class="callout callout-tip">
+      <strong>1. Weighted Codes:</strong> Every bit position has a fixed positional weight; the decimal value equals the sum of weights where bit = 1.<br>
+      <em>Examples:</em> <strong>Binary / 8421 BCD</strong>, <strong>2421</strong>, <strong>5211</strong>, <strong>84-2-1</strong> (negatively weighted).
+    </div>
+    <div class="callout callout-warn">
+      <strong>2. Non-Weighted Codes:</strong> Bit positions do <em>not</em> have fixed positional weights.<br>
+      <em>Examples:</em> <strong>Excess-3 (XS-3)</strong> and <strong>Gray Code</strong>.
+    </div>
+    <div class="callout callout-success">
+      <strong>3. Self-Complementary Codes:</strong> The <strong>9's complement</strong> of any decimal digit <code>d</code> (i.e., <code>9 &minus; d</code>) is obtained directly by taking the <strong>1's complement</strong> (inverting every bit) of its codeword!<br>
+      <em>Condition for weighted codes:</em> Sum of weights must equal 9 (e.g., 2+4+2+1 = 9).<br>
+      <em>Examples:</em> <strong>Excess-3</strong>, <strong>2421</strong>, <strong>5211</strong>, <strong>84-2-1</strong>. (Note: 8421 BCD is <em>NOT</em> self-complementary!)
+    </div>
+    <div class="callout callout-tip">
+      <strong>4. Reflective &amp; Unit-Distance Codes:</strong><br>
+      &bull; <strong>Reflective Code:</strong> Code for 9 is the mirror/complement image of 0, 8 of 1, 7 of 2, 6 of 3, and 5 of 4 (e.g., <strong>Gray</strong>, <strong>Excess-3</strong>, <strong>2421</strong>).<br>
+      &bull; <strong>Unit-Distance (Cyclic) Code:</strong> Adjacent decimal values differ in <em>only 1 bit</em> (e.g., <strong>Gray Code</strong> — eliminates glitches in rotary encoders!).
+    </div>
+  </div>
+
+  <h3>Master Comparison Table (Decimal 0 to 9)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Decimal</th>
+          <th>8421 BCD<br>(Weighted)</th>
+          <th>Excess-3<br>(Non-Weighted, Self-Comp.)</th>
+          <th>4-Bit Gray<br>(Unit-Distance, Reflective)</th>
+          <th>2421 Code<br>(Weighted, Self-Comp.)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>0000</td><td>0011</td><td>0000</td><td>0000</td></tr>
+        <tr><td>1</td><td>0001</td><td>0100</td><td>0001</td><td>0001</td></tr>
+        <tr><td>2</td><td>0010</td><td>0101</td><td>0011</td><td>0010</td></tr>
+        <tr><td>3</td><td>0011</td><td>0110</td><td>0010</td><td>0011</td></tr>
+        <tr><td>4</td><td>0100</td><td>0111</td><td>0110</td><td>0100</td></tr>
+        <tr><td>5</td><td>0101</td><td>1000</td><td>0111</td><td>1011</td></tr>
+        <tr><td>6</td><td>0110</td><td>1001</td><td>0101</td><td>1100</td></tr>
+        <tr><td>7</td><td>0111</td><td>1010</td><td>0100</td><td>1101</td></tr>
+        <tr><td>8</td><td>1000</td><td>1011</td><td>1100</td><td>1110</td></tr>
+        <tr><td>9</td><td>1001</td><td>1100</td><td>1101</td><td>1111</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.88rem; color:var(--text-muted);"><strong>Check Self-Complementary Property in Excess-3:</strong> Code for <code>2 = 0101</code>; bitwise 1's complement = <code>1010</code> = Code for <code>7 (9 &minus; 2)</code>!</p>
+</section>
+
+<section class="section-card">
+  <h2>3. Error Detecting &amp; Error Correcting Codes (Parity &amp; Hamming Code)</h2>
+  <h3>A. Parity Bit (Error Detecting Only)</h3>
+  <ul>
+    <li><strong>Even Parity:</strong> Append 1 parity bit so that the total number of 1s in the transmitted word is <strong>even</strong>.</li>
+    <li><strong>Odd Parity:</strong> Append 1 parity bit so that the total number of 1s is <strong>odd</strong>.</li>
+    <li><strong>Limitation:</strong> Detects any <em>odd</em> number of bit errors (1, 3, 5...), cannot detect even errors (2, 4...), and <strong>cannot locate/correct</strong> the error.</li>
+  </ul>
+
+  <h3>B. Hamming Code (Single-Bit Error Detection &amp; Correction)</h3>
+  <p>For <code>m</code> data bits, the minimum number of parity bits <code>p</code> required to locate any single-bit error (or no error) satisfies:</p>
+  <div class="eq-box"><strong>2<sup>p</sup> &ge; m + p + 1</strong> &nbsp;&nbsp;(For <code>m = 4</code> data bits &rArr; <code>p = 3</code> parity bits, since <code>2<sup>3</sup> = 8 &ge; 4 + 3 + 1</code> &rArr; <strong>Hamming(7,4)</strong>)</div>
+
+  <ul>
+    <li><strong>Bit Positions (1-indexed):</strong> Parity bits occupy powers of 2: <code>P<sub>1</sub> (Pos 1), P<sub>2</sub> (Pos 2), P<sub>4</sub> (Pos 4)</code>. Data bits occupy <code>D<sub>3</sub> (3), D<sub>5</sub> (5), D<sub>6</sub> (6), D<sub>7</sub> (7)</code>.</li>
+    <li><strong>Parity Coverage Rules (Even Parity):</strong>
+      <ul>
+        <li><code>P<sub>1</sub></code> checks positions with LSB = 1 &rarr; <strong>1, 3, 5, 7</strong> (<code>P<sub>1</sub> = D<sub>3</sub> &oplus; D<sub>5</sub> &oplus; D<sub>7</sub></code>)</li>
+        <li><code>P<sub>2</sub></code> checks positions with 2nd bit = 1 &rarr; <strong>2, 3, 6, 7</strong> (<code>P<sub>2</sub> = D<sub>3</sub> &oplus; D<sub>6</sub> &oplus; D<sub>7</sub></code>)</li>
+        <li><code>P<sub>4</sub></code> checks positions with 3rd bit = 1 &rarr; <strong>4, 5, 6, 7</strong> (<code>P<sub>4</sub> = D<sub>5</sub> &oplus; D<sub>6</sub> &oplus; D<sub>7</sub></code>)</li>
+      </ul>
+    </li>
+    <li><strong>Error Detection &amp; Correction at Receiver:</strong> Recompute check bits <code>C<sub>1</sub>, C<sub>2</sub>, C<sub>4</sub></code>. The binary number <strong><code>(C<sub>4</sub> C<sub>2</sub> C<sub>1</sub>)<sub>2</sub></code></strong> directly gives the <strong>exact erroneous bit position</strong>! Flip that bit to correct the data. If <code>000</code>, no error occurred.</li>
+  </ul>
+</section>
+
+<section class="section-card">
+  <h2>4. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Encode the 4-bit data 1011 into a 7-bit Even-Parity Hamming Code. If bit 5 gets inverted during transmission, show how the receiver detects and corrects it.</span><span class="marks-badge">6-8 Marks</span></button>
+    <div class="qa-a">
+      <ol>
+        <li>Assign data: <code>D<sub>7</sub>=1, D<sub>6</sub>=0, D<sub>5</sub>=1, D<sub>3</sub>=1</code>.</li>
+        <li>Compute Even Parity: <code>P<sub>1</sub> = D<sub>3</sub>&oplus;D<sub>5</sub>&oplus;D<sub>7</sub> = 1&oplus;1&oplus;1 = 1</code>; <code>P<sub>2</sub> = D<sub>3</sub>&oplus;D<sub>6</sub>&oplus;D<sub>7</sub> = 1&oplus;0&oplus;1 = 0</code>; <code>P<sub>4</sub> = D<sub>5</sub>&oplus;D<sub>6</sub>&oplus;D<sub>7</sub> = 1&oplus;0&oplus;1 = 0</code>.</li>
+        <li>Transmitted Codeword (7..1): <strong><code>1 0 1 0 1 0 1</code></strong>.</li>
+        <li>If Bit 5 (D<sub>5</sub>) flips from 1&rarr;0, Received Word = <code>1 0 0 0 1 0 1</code>.</li>
+        <li>Receiver checks: <code>C<sub>1</sub> = 1&oplus;1&oplus;0&oplus;1 = 1</code>, <code>C<sub>2</sub> = 0&oplus;1&oplus;0&oplus;1 = 0</code>, <code>C<sub>4</sub> = 0&oplus;0&oplus;0&oplus;1 = 1</code>.</li>
+        <li>Syndrome <code>(C<sub>4</sub>C<sub>2</sub>C<sub>1</sub>)<sub>2</sub> = (101)<sub>2</sub> = 5</code> &rArr; Bit 5 is wrong! Invert Bit 5 back to 1 &rarr; Original codeword <code>1010101</code> restored.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Differentiate between Weighted and Non-Weighted codes. Explain Self-Complementary and Reflective codes with examples.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Define Weighted (fixed positional weights, e.g., 8421 BCD, 2421) vs Non-Weighted (no fixed weights, e.g., Excess-3, Gray). Prove Excess-3 is self-complementary using <code>2 (0101)</code> and <code>7 (1010)</code>, and explain why Gray code is unit-distance &amp; reflective (used in shaft encoders and K-map numbering).</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="index.html">&larr; Syllabus Hub</a><a class="btn btn-primary" href="02-code-conversions.html">Module 2: Code Conversions &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>

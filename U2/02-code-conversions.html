@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Conversions | Unit II Combinational Logic Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">UNIT II</span>
+      <span>Combinational Logic Design</span>
+    </a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-codes-classification.html" class="">1. Codes & Hamming</a>
+<a href="02-code-conversions.html" class="active">2. Code Conversions</a>
+<a href="03-adders-subtractors.html" class="">3. Adders & Subtractors</a>
+<a href="04-parallel-bcd-adder.html" class="">4. Parallel & BCD Adder</a>
+<a href="05-mux-demux.html" class="">5. MUX & DEMUX</a>
+<a href="06-sop-pos-mux.html" class="">6. SOP & POS via MUX</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 2: Code Conversions (Binary ↔ Gray, BCD → Excess-3)</h1>
+      <p>Step-by-step university exam derivations with truth tables, K-maps with don't cares, shared-gate optimizations, SVG diagrams, and a live bit converter.</p>
+      <div class="hero-tags"><span class="hero-tag">Binary ↔ Gray</span>
+<span class="hero-tag">BCD → Excess-3</span>
+<span class="hero-tag">K-Maps with X</span>
+<span class="hero-tag">Live Converter</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive Live Code Converter &amp; Step-by-Step Tracer</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Test Binary &harr; Gray and BCD &rarr; Excess-3 Live</span>
+      <div class="sim-controls">
+        <select id="convModeSel">
+          <option value="BIN_GRAY" selected>4-Bit Binary &rarr; Gray Code</option>
+          <option value="GRAY_BIN">4-Bit Gray &rarr; Binary Code</option>
+          <option value="BCD_XS3">4-Bit BCD &rarr; Excess-3 Code</option>
+        </select>
+        <label>4-Bit Input: <input id="convBitsInput" type="text" value="1001" maxlength="4" style="width:74px;"></label>
+      </div>
+    </div>
+    <div id="convSimOutput"></div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Binary to Gray &amp; Gray to Binary Code Conversion</h2>
+  <div class="grid-2">
+    <div>
+      <h3>A. 4-Bit Binary to Gray Converter</h3>
+      <p>Keep the MSB unchanged, then XOR each adjacent pair of binary bits:</p>
+      <div class="eq-box">
+        G<sub>3</sub> = B<sub>3</sub><br>
+        G<sub>2</sub> = B<sub>3</sub> &oplus; B<sub>2</sub><br>
+        G<sub>1</sub> = B<sub>2</sub> &oplus; B<sub>1</sub><br>
+        G<sub>0</sub> = B<sub>1</sub> &oplus; B<sub>0</sub>
+      </div>
+      <div class="diagram-box">
+        <svg viewBox="0 0 360 180" width="340" height="170">
+          <defs><style>.w{stroke:#0f766e;stroke-width:2;fill:none}.g{fill:#f1f5f9;stroke:#0f172a;stroke-width:2}.t{font:bold 12px monospace;fill:#0f172a}</style></defs>
+          <text x="10" y="30" class="t">B3</text><line x1="35" y1="26" x2="310" y2="26" class="w"/><text x="318" y="30" class="t">G3</text>
+          <text x="10" y="75" class="t">B2</text><line x1="35" y1="71" x2="155" y2="71" class="w"/>
+          <text x="10" y="120" class="t">B1</text><line x1="35" y1="116" x2="155" y2="116" class="w"/>
+          <text x="10" y="165" class="t">B0</text><line x1="35" y1="161" x2="155" y2="161" class="w"/>
+          <!-- Taps -->
+          <line x1="85" y1="26" x2="85" y2="55" class="w"/><line x1="85" y1="55" x2="155" y2="55" class="w"/>
+          <line x1="105" y1="71" x2="105" y2="100" class="w"/><line x1="105" y1="100" x2="155" y2="100" class="w"/>
+          <line x1="125" y1="116" x2="125" y2="145" class="w"/><line x1="125" y1="145" x2="155" y2="145" class="w"/>
+          <!-- 3 XOR boxes -->
+          <rect x="155" y="47" width="65" height="32" rx="6" class="g"/><text x="174" y="67" class="t">XOR</text><line x1="220" y1="63" x2="310" y2="63" class="w"/><text x="318" y="67" class="t">G2</text>
+          <rect x="155" y="92" width="65" height="32" rx="6" class="g"/><text x="174" y="112" class="t">XOR</text><line x1="220" y1="108" x2="310" y2="108" class="w"/><text x="318" y="112" class="t">G1</text>
+          <rect x="155" y="137" width="65" height="32" rx="6" class="g"/><text x="174" y="157" class="t">XOR</text><line x1="220" y1="153" x2="310" y2="153" class="w"/><text x="318" y="157" class="t">G0</text>
+        </svg>
+        <div class="diagram-caption">Fig 2.1: 4-Bit Binary-to-Gray Converter (3 Parallel XOR Gates)</div>
+      </div>
+    </div>
+
+    <div>
+      <h3>B. 4-Bit Gray to Binary Converter</h3>
+      <p>Keep the MSB unchanged, then XOR the <em>previously obtained Binary bit</em> with the next Gray bit:</p>
+      <div class="eq-box">
+        B<sub>3</sub> = G<sub>3</sub><br>
+        B<sub>2</sub> = B<sub>3</sub> &oplus; G<sub>2</sub><br>
+        B<sub>1</sub> = B<sub>2</sub> &oplus; G<sub>1</sub><br>
+        B<sub>0</sub> = B<sub>1</sub> &oplus; G<sub>0</sub>
+      </div>
+      <div class="diagram-box">
+        <svg viewBox="0 0 360 180" width="340" height="170">
+          <defs><style>.w{stroke:#0284c7;stroke-width:2;fill:none}.g{fill:#f1f5f9;stroke:#0f172a;stroke-width:2}.t{font:bold 12px monospace;fill:#0f172a}</style></defs>
+          <text x="10" y="30" class="t">G3</text><line x1="35" y1="26" x2="310" y2="26" class="w"/><text x="318" y="30" class="t">B3</text>
+          <text x="10" y="75" class="t">G2</text><line x1="35" y1="71" x2="105" y2="71" class="w"/>
+          <text x="10" y="120" class="t">G1</text><line x1="35" y1="116" x2="165" y2="116" class="w"/>
+          <text x="10" y="165" class="t">G0</text><line x1="35" y1="161" x2="225" y2="161" class="w"/>
+          <!-- Cascaded feedback taps -->
+          <line x1="75" y1="26" x2="75" y2="55" class="w"/><line x1="75" y1="55" x2="105" y2="55" class="w"/>
+          <rect x="105" y="47" width="52" height="32" rx="6" class="g"/><text x="118" y="67" class="t">XOR</text><line x1="157" y1="63" x2="310" y2="63" class="w"/><text x="318" y="67" class="t">B2</text>
+          <line x1="175" y1="63" x2="175" y2="100" class="w"/><line x1="175" y1="100" x2="165" y2="100" class="w"/>
+          <rect x="165" y="92" width="52" height="32" rx="6" class="g"/><text x="178" y="112" class="t">XOR</text><line x1="217" y1="108" x2="310" y2="108" class="w"/><text x="318" y="112" class="t">B1</text>
+          <line x1="235" y1="108" x2="235" y2="145" class="w"/><line x1="235" y1="145" x2="225" y2="145" class="w"/>
+          <rect x="225" y="137" width="52" height="32" rx="6" class="g"/><text x="238" y="157" class="t">XOR</text><line x1="277" y1="153" x2="310" y2="153" class="w"/><text x="318" y="157" class="t">B0</text>
+        </svg>
+        <div class="diagram-caption">Fig 2.2: 4-Bit Gray-to-Binary Converter (3 Cascaded XOR Gates)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. BCD (8421) to Excess-3 Code Converter (Complete Exam Derivation)</h2>
+  <p>To convert a 4-bit BCD input (<code>B<sub>3</sub> B<sub>2</sub> B<sub>1</sub> B<sub>0</sub></code>, valid for 0–9) to Excess-3 (<code>E<sub>3</sub> E<sub>2</sub> E<sub>1</sub> E<sub>0</sub></code>), we add <code>3 (0011)</code> to each valid BCD digit. Inputs 10 through 15 (<code>1010</code> to <code>1111</code>) never occur in BCD, so they are marked as <strong>Don't Cares (X)</strong> in the K-maps!</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Decimal</th><th>B<sub>3</sub></th><th>B<sub>2</sub></th><th>B<sub>1</sub></th><th>B<sub>0</sub></th><th>E<sub>3</sub></th><th>E<sub>2</sub></th><th>E<sub>1</sub></th><th>E<sub>0</sub></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>2</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>3</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>4</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>5</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>6</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>7</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>8</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>9</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr class="hl-warn"><td>10–15</td><td colspan="4">Invalid BCD (1010–1111)</td><td>X</td><td>X</td><td>X</td><td>X</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>K-Map Simplification (with Don't Cares m10–m15)</h3>
+  <div>
+    <div class="kmap-wrap">
+      <div class="kmap-title">E<sub>3</sub> (B<sub>3</sub>B<sub>2</sub> \ B<sub>1</sub>B<sub>0</sub>)</div>
+      <table class="kmap">
+        <tr><th></th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+        <tr><th>00</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th>01</th><td>0</td><td class="g1">1</td><td class="g1">1</td><td class="g2">1</td></tr>
+        <tr><th>11</th><td class="gx">X</td><td class="gx">X</td><td class="gx">X</td><td class="gx">X</td></tr>
+        <tr><th>10</th><td class="g3">1</td><td class="g3">1</td><td class="gx">X</td><td class="gx">X</td></tr>
+      </table>
+    </div>
+    <div class="kmap-wrap">
+      <div class="kmap-title">E<sub>2</sub> (B<sub>3</sub>B<sub>2</sub> \ B<sub>1</sub>B<sub>0</sub>)</div>
+      <table class="kmap">
+        <tr><th></th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+        <tr><th>00</th><td>0</td><td class="g1">1</td><td class="g1">1</td><td class="g2">1</td></tr>
+        <tr><th>01</th><td class="g3">1</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th>11</th><td class="gx">X</td><td class="gx">X</td><td class="gx">X</td><td class="gx">X</td></tr>
+        <tr><th>10</th><td>0</td><td class="g1">1</td><td class="gx">X</td><td class="gx">X</td></tr>
+      </table>
+    </div>
+    <div class="kmap-wrap">
+      <div class="kmap-title">E<sub>1</sub> (B<sub>3</sub>B<sub>2</sub> \ B<sub>1</sub>B<sub>0</sub>)</div>
+      <table class="kmap">
+        <tr><th></th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+        <tr><th>00</th><td class="g1">1</td><td>0</td><td class="g2">1</td><td>0</td></tr>
+        <tr><th>01</th><td class="g1">1</td><td>0</td><td class="g2">1</td><td>0</td></tr>
+        <tr><th>11</th><td class="gx">X</td><td class="gx">X</td><td class="gx">X</td><td class="gx">X</td></tr>
+        <tr><th>10</th><td class="g1">1</td><td>0</td><td class="gx">X</td><td class="gx">X</td></tr>
+      </table>
+    </div>
+    <div class="kmap-wrap">
+      <div class="kmap-title">E<sub>0</sub> (B<sub>3</sub>B<sub>2</sub> \ B<sub>1</sub>B<sub>0</sub>)</div>
+      <table class="kmap">
+        <tr><th></th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+        <tr><th>00</th><td class="g1">1</td><td>0</td><td>0</td><td class="g1">1</td></tr>
+        <tr><th>01</th><td class="g1">1</td><td>0</td><td>0</td><td class="g1">1</td></tr>
+        <tr><th>11</th><td class="gx">X</td><td class="gx">X</td><td class="gx">X</td><td class="gx">X</td></tr>
+        <tr><th>10</th><td class="g1">1</td><td>0</td><td class="gx">X</td><td class="gx">X</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="eq-box">
+    <strong>Verified Minimized Equations (BCD &rarr; Excess-3):</strong><br>
+    <strong>E<sub>0</sub> = B&#772;<sub>0</sub></strong><br>
+    <strong>E<sub>1</sub> = B&#772;<sub>1</sub>&middot;B&#772;<sub>0</sub> + B<sub>1</sub>&middot;B<sub>0</sub> = B<sub>1</sub> &#8857; B<sub>0</sub></strong> (XNOR)<br>
+    <strong>E<sub>2</sub> = B&#772;<sub>2</sub>&middot;(B<sub>1</sub> + B<sub>0</sub>) + B<sub>2</sub>&middot;B&#772;<sub>1</sub>&middot;B&#772;<sub>0</sub> = B<sub>2</sub> &oplus; (B<sub>1</sub> + B<sub>0</sub>)</strong><br>
+    <strong>E<sub>3</sub> = B<sub>3</sub> + B<sub>2</sub>&middot;(B<sub>1</sub> + B<sub>0</sub>)</strong>
+  </div>
+  <div class="callout callout-tip">
+    <strong>Hardware Sharing Trick (Scores Extra Marks!):</strong> Notice that the term <code>(B<sub>1</sub> + B<sub>0</sub>)</code> appears in both <code>E<sub>2</sub></code> and <code>E<sub>3</sub></code>! Generating <code>T = B<sub>1</sub> + B<sub>0</sub></code> once with a single OR gate cuts down total gate count dramatically.
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Design a 4-bit BCD to Excess-3 code converter using K-maps and draw its logic diagram.</span><span class="marks-badge">8 Marks</span></button>
+    <div class="qa-a">Write the 10-row truth table (marking 10–15 as Don't Care X), draw the 4 K-maps from Section 3, derive <code>E<sub>0</sub>=B&#772;<sub>0</sub></code>, <code>E<sub>1</sub>=B<sub>1</sub>&#8857;B<sub>0</sub></code>, <code>E<sub>2</sub>=B<sub>2</sub>&oplus;(B<sub>1</sub>+B<sub>0</sub>)</code>, <code>E<sub>3</sub>=B<sub>3</sub>+B<sub>2</sub>(B<sub>1</sub>+B<sub>0</sub>)</code>, and draw the shared-gate circuit.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Design a 4-bit Binary-to-Gray and Gray-to-Binary code converter using XOR gates.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Show the 16-row Binary/Gray table (or state the XOR rules directly), write the 4 equations for each converter, and draw Figs 2.1 and 2.2. Mention that Binary-to-Gray is faster because all XOR gates operate in parallel (1 gate delay vs 3 gate delays in Gray-to-Binary).</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="01-codes-classification.html">&larr; Module 1: Codes & Hamming</a><a class="btn btn-primary" href="03-adders-subtractors.html">Module 3: Adders & Subtractors &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplexers & Demultiplexers | Unit II Combinational Logic Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">UNIT II</span>
+      <span>Combinational Logic Design</span>
+    </a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-codes-classification.html" class="">1. Codes & Hamming</a>
+<a href="02-code-conversions.html" class="">2. Code Conversions</a>
+<a href="03-adders-subtractors.html" class="">3. Adders & Subtractors</a>
+<a href="04-parallel-bcd-adder.html" class="">4. Parallel & BCD Adder</a>
+<a href="05-mux-demux.html" class="active">5. MUX & DEMUX</a>
+<a href="06-sop-pos-mux.html" class="">6. SOP & POS via MUX</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 5: Multiplexers (MUX) & Demultiplexers (DEMUX)</h1>
+      <p>Complete theory of 4:1, 8:1, 16:1 MUXes, MUX Trees, 1:4 & 1:8 DEMUXes, IC 74151 / 74138, comparison table, and an interactive live 8-channel signal router.</p>
+      <div class="hero-tags"><span class="hero-tag">4:1 & 8:1 MUX</span>
+<span class="hero-tag">MUX Tree</span>
+<span class="hero-tag">1:8 DEMUX</span>
+<span class="hero-tag">Live Signal Router</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive 8:1 MUX &amp; 1:8 DEMUX Live Signal Router</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Test Data Selection (MUX) &amp; Data Distribution (DEMUX) Live</span>
+      <div class="sim-controls">
+        <button id="s2Btn" class="btn btn-toggle off">S2 = 0</button>
+        <button id="s1Btn" class="btn btn-toggle off">S1 = 0</button>
+        <button id="s0Btn" class="btn btn-toggle off">S0 = 0</button>
+        <button id="demuxInBtn" class="btn btn-toggle on">DEMUX Data In = 1</button>
+      </div>
+    </div>
+
+    <h4>8:1 Multiplexer Data Inputs (Click to toggle D0–D7; highlighted button is selected!)</h4>
+    <div style="display:flex; flex-wrap:wrap; gap:0.45rem; justify-content:center; margin-bottom:0.85rem;" id="muxDataBtns"></div>
+    <div class="bit-row">
+      <div class="bit-box" style="border-color:var(--primary);">
+        <div class="bit-lbl">8:1 MUX OUTPUT Y</div>
+        <div class="bit-val" id="muxYVal">0</div>
+        <span class="led" id="muxYLed"></span>
+      </div>
+    </div>
+
+    <h4>1:8 Demultiplexer Outputs (Y0–Y7)</h4>
+    <div class="bit-row" id="demuxOutRow"></div>
+    <p id="routerInfo" style="text-align:center; font-size:0.9rem;"></p>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Multiplexers (MUX — "Many-to-One" Data Selector)</h2>
+  <p>A <strong>Multiplexer (MUX)</strong> is a combinational circuit that selects binary information from one of <code>2<sup>n</sup></code> input lines and routes it to a <strong>single output line</strong>, controlled by <code>n</code> Select lines (<code>S<sub>n-1</sub>...S<sub>0</sub></code>). Because a MUX can realize any Boolean function, it is also called a <strong>Universal Logic Circuit</strong>.</p>
+
+  <div class="grid-2">
+    <div>
+      <h3>4:1 Multiplexer (Truth Table &amp; Equation)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Enable (E&#772;)</th><th>S<sub>1</sub></th><th>S<sub>0</sub></th><th>Output (Y)</th></tr></thead>
+          <tbody>
+            <tr class="hl-warn"><td>1 (Disabled)</td><td>X</td><td>X</td><td>0</td></tr>
+            <tr><td>0</td><td>0</td><td>0</td><td>D<sub>0</sub></td></tr>
+            <tr><td>0</td><td>0</td><td>1</td><td>D<sub>1</sub></td></tr>
+            <tr><td>0</td><td>1</td><td>0</td><td>D<sub>2</sub></td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>D<sub>3</sub></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="eq-box"><strong>Y = S&#772;<sub>1</sub>S&#772;<sub>0</sub>D<sub>0</sub> + S&#772;<sub>1</sub>S<sub>0</sub>D<sub>1</sub> + S<sub>1</sub>S&#772;<sub>0</sub>D<sub>2</sub> + S<sub>1</sub>S<sub>0</sub>D<sub>3</sub></strong></div>
+    </div>
+
+    <div>
+      <h3>Popular MUX ICs &amp; MUX Tree (Cascading)</h3>
+      <ul>
+        <li><strong>IC 74157:</strong> Quad 2:1 MUX</li>
+        <li><strong>IC 74153:</strong> Dual 4:1 MUX (active-low strobe)</li>
+        <li><strong>IC 74151:</strong> 8:1 MUX (complementary outputs Y and Y&#772;)</li>
+        <li><strong>IC 74150:</strong> 16:1 MUX (inverted output W)</li>
+      </ul>
+      <div class="callout callout-tip">
+        <strong>Building a Larger MUX (MUX Tree):</strong><br>
+        &bull; <strong>8:1 MUX using 4:1 MUXes:</strong> Use two 4:1 MUXes (sharing <code>S<sub>1</sub>, S<sub>0</sub></code>) + one 2:1 MUX (controlled by <code>S<sub>2</sub></code>) — OR connect <code>S<sub>2</sub></code> to Enable of first and <code>S&#772;<sub>2</sub></code> to Enable of second + OR gate.<br>
+        &bull; <strong>16:1 MUX using 4:1 MUXes:</strong> Use <strong>four</strong> 4:1 MUXes in Level 1 (sharing <code>S<sub>1</sub>, S<sub>0</sub></code>) feeding <strong>one</strong> 4:1 MUX in Level 2 (controlled by <code>S<sub>3</sub>, S<sub>2</sub></code>) &rArr; total <strong>5</strong> 4:1 MUXes!
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. Demultiplexers (DEMUX — "One-to-Many" Data Distributor)</h2>
+  <p>A <strong>Demultiplexer (DEMUX)</strong> performs the exact reverse of a MUX: it takes a <strong>single data input (D<sub>in</sub>)</strong> and routes it to one of <code>2<sup>n</sup></code> output lines based on <code>n</code> Select lines. All unselected outputs remain 0 (or 1 for active-low ICs like IC 74138).</p>
+
+  <div class="grid-2">
+    <div>
+      <h3>1:4 DEMUX Truth Table</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>S<sub>1</sub></th><th>S<sub>0</sub></th><th>Y<sub>0</sub></th><th>Y<sub>1</sub></th><th>Y<sub>2</sub></th><th>Y<sub>3</sub></th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td class="hl-active">D<sub>in</sub></td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>0</td><td>1</td><td>0</td><td class="hl-active">D<sub>in</sub></td><td>0</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>0</td><td class="hl-active">D<sub>in</sub></td><td>0</td></tr>
+            <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="hl-active">D<sub>in</sub></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>1:4 DEMUX Output Equations</h3>
+      <div class="eq-box">
+        Y<sub>0</sub> = S&#772;<sub>1</sub>&middot;S&#772;<sub>0</sub>&middot;D<sub>in</sub><br>
+        Y<sub>1</sub> = S&#772;<sub>1</sub>&middot;S<sub>0</sub>&middot;D<sub>in</sub><br>
+        Y<sub>2</sub> = S<sub>1</sub>&middot;S&#772;<sub>0</sub>&middot;D<sub>in</sub><br>
+        Y<sub>3</sub> = S<sub>1</sub>&middot;S<sub>0</sub>&middot;D<sub>in</sub>
+      </div>
+      <p><strong>Decoder vs DEMUX:</strong> A <em>3-to-8 Decoder with an Enable pin</em> (like <strong>IC 74138</strong>) works identically to a <strong>1:8 DEMUX</strong> when the data input is applied to the Enable pin and the 3 decoder inputs serve as Select lines!</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>4. Comparison: Multiplexer vs Demultiplexer</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Multiplexer (MUX)</th><th>Demultiplexer (DEMUX)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Function</strong></td><td class="left">Many-to-One (Data Selector)</td><td class="left">One-to-Many (Data Distributor)</td></tr>
+        <tr><td><strong>Inputs / Outputs</strong></td><td class="left"><code>2<sup>n</sup></code> data inputs, 1 output, <code>n</code> select lines</td><td class="left">1 data input, <code>2<sup>n</sup></code> outputs, <code>n</code> select lines</td></tr>
+        <tr><td><strong>Conversion Role</strong></td><td class="left">Parallel-to-Serial conversion</td><td class="left">Serial-to-Parallel conversion</td></tr>
+        <tr><td><strong>Logic Realization</strong></td><td class="left">Single IC realizes SOP/POS directly</td><td class="left">Requires external OR/NAND gate to sum minterms</td></tr>
+        <tr><td><strong>Common TTL ICs</strong></td><td class="left">IC 74151 (8:1), IC 74153 (Dual 4:1), IC 74150 (16:1)</td><td class="left">IC 74138 (1:8), IC 74154 (1:16), IC 74155 (Dual 1:4)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>5. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Design a 16:1 Multiplexer using only 4:1 Multiplexers.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Use <strong>four</strong> 4:1 MUXes in Stage 1 (inputs D0–D3, D4–D7, D8–D11, D12–D15), all sharing lower select lines <code>S<sub>1</sub>, S<sub>0</sub></code>. Feed their 4 outputs into <strong>one</strong> 4:1 MUX in Stage 2 controlled by upper select lines <code>S<sub>3</sub>, S<sub>2</sub></code>. Total = 5 four-to-one MUXes.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Differentiate between Multiplexer and Demultiplexer. How does a Decoder act as a Demultiplexer?</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Write the 5-point comparison table from Section 4, and explain that applying the serial Data Input to the <em>Enable</em> pin of an <code>n-to-2<sup>n</sup></code> Decoder (e.g., IC 74138) turns it directly into a <code>1:2<sup>n</sup></code> Demultiplexer.</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="04-parallel-bcd-adder.html">&larr; Module 4: Parallel & BCD Adder</a><a class="btn btn-primary" href="06-sop-pos-mux.html">Module 6: SOP & POS via MUX &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>

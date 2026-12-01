@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4-Bit Parallel Adder & BCD Adder | Unit II Combinational Logic Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">UNIT II</span>
+      <span>Combinational Logic Design</span>
+    </a>
+    <nav class="nav-links"><a href="index.html" class="">Home</a>
+<a href="01-codes-classification.html" class="">1. Codes & Hamming</a>
+<a href="02-code-conversions.html" class="">2. Code Conversions</a>
+<a href="03-adders-subtractors.html" class="">3. Adders & Subtractors</a>
+<a href="04-parallel-bcd-adder.html" class="active">4. Parallel & BCD Adder</a>
+<a href="05-mux-demux.html" class="">5. MUX & DEMUX</a>
+<a href="06-sop-pos-mux.html" class="">6. SOP & POS via MUX</a></nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Module 4: 4-Bit Parallel Adder (IC 7483) & BCD Adder</h1>
+      <p>Ripple Carry Adder, 4-bit Adder/Subtractor, complete BCD Adder (+6 correction derivation & block diagram), and an interactive live BCD/Binary adder simulator.</p>
+      <div class="hero-tags"><span class="hero-tag">4-Bit Parallel Adder</span>
+<span class="hero-tag">IC 7483</span>
+<span class="hero-tag">BCD Adder</span>
+<span class="hero-tag">+6 Correction Lab</span></div>
+    </section>
+    
+<section class="section-card">
+  <h2>1. Interactive 4-Bit Parallel Adder &amp; BCD Adder Simulator</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Watch Ripple Carry &amp; BCD +6 (0110) Correction Live</span>
+      <div class="sim-controls">
+        <select id="pbModeSel">
+          <option value="BCD" selected>BCD Adder (Inputs 0–9, Auto +6 Correction)</option>
+          <option value="BIN">4-Bit Binary Parallel Adder (Inputs 0–15)</option>
+        </select>
+        <label>A: <input id="pbInputA" type="number" min="0" max="15" value="7" style="width:60px;"></label>
+        <label>B: <input id="pbInputB" type="number" min="0" max="15" value="8" style="width:60px;"></label>
+        <button id="pbCinBtn" class="btn btn-toggle off">Cin = 0</button>
+        <button id="pbRunBtn" class="btn btn-primary">Compute</button>
+      </div>
+    </div>
+    <div id="pbResultDiv"></div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. 4-Bit Binary Parallel Adder (Ripple Carry Adder &amp; IC 7483)</h2>
+  <p>A <strong>4-Bit Parallel Adder</strong> adds two 4-bit binary numbers <code>A<sub>3</sub>A<sub>2</sub>A<sub>1</sub>A<sub>0</sub></code> and <code>B<sub>3</sub>B<sub>2</sub>B<sub>1</sub>B<sub>0</sub></code> simultaneously by cascading <strong>four Full Adders</strong> (FA0 to FA3). The Carry-out of each stage ripples into the Carry-in of the next higher stage.</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 640 165" width="610" height="160">
+      <defs><style>.b{fill:#ccfbf1;stroke:#0f766e;stroke-width:2}.w{stroke:#0f172a;stroke-width:2;fill:none}.t{font:bold 12px monospace;fill:#0f172a}</style></defs>
+      <!-- 4 FA Blocks (MSB left to LSB right) -->
+      <rect x="65" y="48" width="95" height="65" rx="6" class="b"/><text x="98" y="85" class="t">FA 3</text>
+      <rect x="205" y="48" width="95" height="65" rx="6" class="b"/><text x="238" y="85" class="t">FA 2</text>
+      <rect x="345" y="48" width="95" height="65" rx="6" class="b"/><text x="378" y="85" class="t">FA 1</text>
+      <rect x="485" y="48" width="95" height="65" rx="6" class="b"/><text x="518" y="85" class="t">FA 0</text>
+      <!-- Inputs A, B on top -->
+      <line x1="92" y1="20" x2="92" y2="48" class="w"/><text x="84" y="14" class="t">A3</text>
+      <line x1="132" y1="20" x2="132" y2="48" class="w"/><text x="124" y="14" class="t">B3</text>
+      <line x1="232" y1="20" x2="232" y2="48" class="w"/><text x="224" y="14" class="t">A2</text>
+      <line x1="272" y1="20" x2="272" y2="48" class="w"/><text x="264" y="14" class="t">B2</text>
+      <line x1="372" y1="20" x2="372" y2="48" class="w"/><text x="364" y="14" class="t">A1</text>
+      <line x1="412" y1="20" x2="412" y2="48" class="w"/><text x="404" y="14" class="t">B1</text>
+      <line x1="512" y1="20" x2="512" y2="48" class="w"/><text x="504" y="14" class="t">A0</text>
+      <line x1="552" y1="20" x2="552" y2="48" class="w"/><text x="544" y="14" class="t">B0</text>
+      <!-- Carry chain right to left -->
+      <line x1="625" y1="80" x2="580" y2="80" stroke="#dc2626" stroke-width="2.2"/><text x="595" y="72" class="t">Cin</text>
+      <line x1="485" y1="80" x2="440" y2="80" stroke="#dc2626" stroke-width="2.2"/><text x="454" y="72" class="t">C1</text>
+      <line x1="345" y1="80" x2="300" y2="80" stroke="#dc2626" stroke-width="2.2"/><text x="314" y="72" class="t">C2</text>
+      <line x1="205" y1="80" x2="160" y2="80" stroke="#dc2626" stroke-width="2.2"/><text x="174" y="72" class="t">C3</text>
+      <line x1="65" y1="80" x2="15" y2="80" stroke="#dc2626" stroke-width="2.2"/><text x="8" y="72" class="t">C4</text>
+      <!-- Sum outputs bottom -->
+      <line x1="112" y1="113" x2="112" y2="145" class="w"/><text x="104" y="158" class="t">S3</text>
+      <line x1="252" y1="113" x2="252" y2="145" class="w"/><text x="244" y="158" class="t">S2</text>
+      <line x1="392" y1="113" x2="392" y2="145" class="w"/><text x="384" y="158" class="t">S1</text>
+      <line x1="532" y1="113" x2="532" y2="145" class="w"/><text x="524" y="158" class="t">S0</text>
+    </svg>
+    <div class="diagram-caption">Fig 4.1: 4-Bit Binary Parallel (Ripple Carry) Adder (IC 7483 / IC 74283)</div>
+  </div>
+
+  <ul>
+    <li><strong>IC 7483 / 74283:</strong> Standard 16-pin TTL 4-bit binary full adder with internal <strong>Carry Look-Ahead (CLA)</strong> to avoid slow ripple delay.</li>
+    <li><strong>4-Bit Adder/Subtractor (2's Complement):</strong> Place four XOR gates on inputs <code>B<sub>3</sub>..B<sub>0</sub></code> controlled by a Mode pin <code>M</code>, and tie <code>C<sub>in</sub> = M</code>:
+      <ul>
+        <li><code>M = 0</code>: XOR passes <code>B</code> unchanged &rarr; Computes <strong><code>A + B</code></strong>.</li>
+        <li><code>M = 1</code>: XOR inverts <code>B</code> to <code>B&#772;</code> and adds <code>C<sub>in</sub> = 1</code> &rarr; Computes <strong><code>A + B&#772; + 1 = A &minus; B</code></strong>!</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+<section class="section-card">
+  <h2>3. BCD Adder (Single-Digit Decade Adder — Guaranteed Exam Question!)</h2>
+  <p>A <strong>BCD Adder</strong> adds two 4-bit BCD digits (0 to 9 each) plus a carry-in (0 or 1). The maximum possible sum is <code>9 + 9 + 1 = 19</code>. Because 4-bit binary addition produces valid BCD only for sums <strong>0 to 9</strong>, any binary sum from <strong>10 to 19</strong> is invalid in BCD and must be corrected by adding <strong>6 (<code>0110</code>)</strong> (skipping the 6 invalid BCD states 1010–1111)!</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Decimal Sum</th><th>Binary Sum (K Z<sub>8</sub> Z<sub>4</sub> Z<sub>2</sub> Z<sub>1</sub>)</th><th>Valid BCD?</th><th>Correction (+6)</th><th>Final BCD (C<sub>out</sub> S<sub>3</sub>S<sub>2</sub>S<sub>1</sub>S<sub>0</sub>)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0 to 9</td><td>0 0000 to 0 1001</td><td class="hl-active">Yes (Valid)</td><td>Add <code>0000</code></td><td>0 0000 to 0 1001</td></tr>
+        <tr><td>10 to 15</td><td>0 1010 to 0 1111 (<code>Z<sub>8</sub>Z<sub>4</sub>=1</code> or <code>Z<sub>8</sub>Z<sub>2</sub>=1</code>)</td><td class="hl-invalid">No (&gt;9)</td><td>Add <code>0110</code></td><td>1 0000 to 1 0101</td></tr>
+        <tr><td>16 to 19</td><td>1 0000 to 1 0011 (<code>K = 1</code>)</td><td class="hl-invalid">No (&gt;9)</td><td>Add <code>0110</code></td><td>1 0110 to 1 1001</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="eq-box">
+    <strong>BCD Correction &amp; Output Carry Condition:</strong><br>
+    <strong>C<sub>out</sub> = K + Z<sub>8</sub>&middot;Z<sub>4</sub> + Z<sub>8</sub>&middot;Z<sub>2</sub></strong><br>
+    (Where <code>K</code> = Carry-out of Adder-1, and <code>Z<sub>8</sub>, Z<sub>4</sub>, Z<sub>2</sub>, Z<sub>1</sub></code> are the 4 sum bits of Adder-1)
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 640 245" width="600" height="235">
+      <defs><style>.b{fill:#ccfbf1;stroke:#0f766e;stroke-width:2}.g{fill:#fef3c7;stroke:#d97706;stroke-width:2}.w{stroke:#0f172a;stroke-width:2;fill:none}.t{font:bold 12px monospace;fill:#0f172a}</style></defs>
+      <!-- Adder 1 -->
+      <rect x="180" y="18" width="260" height="58" rx="8" class="b"/>
+      <text x="208" y="44" class="t">4-Bit Binary Adder #1</text>
+      <text x="255" y="62" class="t">(IC 7483)</text>
+      <text x="205" y="12" class="t">Augend A (4-bit)   Addend B (4-bit)</text>
+      <line x1="440" y1="47" x2="495" y2="47" class="w"/><text x="498" y="51" class="t">Cin</text>
+      <!-- K carry out -->
+      <line x1="180" y1="47" x2="72" y2="47" stroke="#dc2626" stroke-width="2"/>
+      <line x1="72" y1="47" x2="72" y2="116" stroke="#dc2626" stroke-width="2"/><text x="48" y="42" class="t">K</text>
+      <!-- Z8 Z4 Z2 Z1 down to Adder 2 -->
+      <line x1="230" y1="76" x2="230" y2="170" class="w"/><text x="210" y="95" class="t">Z8</text>
+      <line x1="285" y1="76" x2="285" y2="170" class="w"/><text x="265" y="95" class="t">Z4</text>
+      <line x1="340" y1="76" x2="340" y2="170" class="w"/><text x="320" y="95" class="t">Z2</text>
+      <line x1="395" y1="76" x2="395" y2="170" class="w"/><text x="375" y="95" class="t">Z1</text>
+      <!-- Correction Logic Box -->
+      <rect x="28" y="116" width="160" height="44" rx="8" class="g"/>
+      <text x="40" y="135" class="t">C = K + Z8Z4 + Z8Z2</text>
+      <text x="64" y="152" class="t">(2 AND + 1 OR)</text>
+      <!-- Correction feed to Adder 2 (0 C C 0) -->
+      <line x1="108" y1="160" x2="108" y2="202" stroke="#dc2626" stroke-width="2.2"/>
+      <line x1="108" y1="202" x2="180" y2="202" stroke="#dc2626" stroke-width="2.2"/>
+      <text x="18" y="206" class="t" style="fill:#dc2626;">BCD Cout</text>
+      <line x1="108" y1="202" x2="82" y2="202" stroke="#dc2626" stroke-width="2.2"/>
+      <text x="112" y="194" class="t" style="fill:#dc2626;">0 C C 0</text>
+      <!-- Adder 2 -->
+      <rect x="180" y="170" width="260" height="58" rx="8" class="b"/>
+      <text x="208" y="196" class="t">4-Bit Binary Adder #2</text>
+      <text x="218" y="214" class="t">(Adds 0000 or 0110)</text>
+      <text x="235" y="242" class="t">Final BCD Sum: S3  S2  S1  S0</text>
+    </svg>
+    <div class="diagram-caption">Fig 4.2: Complete 1-Digit BCD Adder Using Two 4-Bit Binary Adders (IC 7483) + Correction Logic</div>
+  </div>
+  <p><strong>Clever Hardware Connection:</strong> The second 4-bit adder's B-inputs are wired as <strong><code>0, C<sub>out</sub>, C<sub>out</sub>, 0</code></strong>. So when <code>C<sub>out</sub>=0</code> it adds <code>0000</code>, and when <code>C<sub>out</sub>=1</code> it automatically adds <code>0110 (+6)</code>! Its carry-out is ignored because <code>C<sub>out</sub></code> already serves as the BCD carry to the next decimal digit.</p>
+</section>
+
+<section class="section-card">
+  <h2>4. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Design and explain a 1-digit BCD Adder using 4-bit binary parallel adders (IC 7483) and necessary logic gates.</span><span class="marks-badge">8 Marks</span></button>
+    <div class="qa-a">Explain why sums &gt; 9 require adding <code>0110 (+6)</code>, tabulate binary vs BCD sums for 0–19, derive <code>C<sub>out</sub> = K + Z<sub>8</sub>Z<sub>4</sub> + Z<sub>8</sub>Z<sub>2</sub></code> via K-map, and draw Fig 4.2 showing Adder-2's inputs wired as <code>0, C<sub>out</sub>, C<sub>out</sub>, 0</code>.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Explain how a 4-bit Binary Parallel Adder (IC 7483) can be used as a 4-bit Adder/Subtractor.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Place 4 XOR gates on the B-inputs with one input of each XOR tied to Mode control <code>M</code>, and connect <code>C<sub>in</sub> = M</code>. For <code>M=0</code>, <code>B &oplus; 0 = B</code> &rarr; computes <code>A + B</code>. For <code>M=1</code>, <code>B &oplus; 1 = B&#772;</code> and <code>C<sub>in</sub>=1</code> &rarr; computes <code>A + B&#772; + 1 = A &minus; B</code> (2's complement subtraction).</div>
+  </div>
+</section>
+
+    <div class="page-footer-nav"><a class="btn" href="03-adders-subtractors.html">&larr; Module 3: Adders & Subtractors</a><a class="btn btn-primary" href="05-mux-demux.html">Module 5: MUX & DEMUX &rarr;</a></div>
+  </main>
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>
