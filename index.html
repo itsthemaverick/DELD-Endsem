@@ -3,180 +3,640 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home - Syllabus Hub | Sequential Logic Exam Guide</title>
+  <title>DELD Endsem Exam Guide — Units II, III &amp; IV Syllabus Hub</title>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">
-      <span class="brand-badge">DLD</span>
-      <span>Sequential Circuits Exam Guide</span>
+      <span class="brand-badge">DELD</span>
+      <span>Endsem Exam Guide</span>
     </a>
     <nav class="nav-links">
-      <a href="index.html" class="active">Home</a>
-<a href="01-flip-flops.html" class="">1. Flip-Flops</a>
-<a href="02-ff-conversion.html" class="">2. FF Conversion</a>
-<a href="03-shift-registers.html" class="">3. Shift Registers</a>
-<a href="04-async-sync-counters.html" class="">4. Async & Sync Counters</a>
-<a href="05-bcd-mod-presettable.html" class="">5. BCD, IC 7490 & Preset</a>
-<a href="06-sequential-circuits.html" class="">6. Moore, Mealy & FSM</a>
+      <a href="index.html" class="active">All Units</a>
+      <a href="#unit-2">Unit II: Combinational</a>
+      <a href="#unit-3">Unit III: Sequential</a>
+      <a href="#unit-4">Unit IV: MPU &amp; Edge AI</a>
+      <a href="#tracker">Revision Tracker</a>
+      <a href="#cheatsheet">Cheat Sheet</a>
     </nav>
     <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <h1>Digital Sequential Circuits — University Exam Guide</h1>
-      <p>Interactive, exam-ready reference covering Flip-Flops, Conversions, Shift Registers, Ring/Johnson Counters, Asynchronous & Synchronous Counters, IC 7490, Presettable Counters, and Moore/Mealy FSMs.</p>
-      <div class="hero-tags"><span class="hero-tag">University Exam Level</span>
-<span class="hero-tag">Verified Tables & K-Maps</span>
-<span class="hero-tag">Interactive Simulators</span>
-<span class="hero-tag">Solved Questions</span></div>
+    <section class="hero hero-hub">
+      <h1>Digital Electronics &amp; Logic Design — Endsem Exam Guide</h1>
+      <p>Complete interactive university exam reference spanning <strong>Unit II (Combinational Logic Design)</strong>, <strong>Unit III (Sequential Circuits)</strong>, and <strong>Unit IV (Microprocessors, ARM Cortex &amp; NVIDIA Jetson Edge AI)</strong> — with 17 modules, live simulators, verified truth tables, K-maps, SVG diagrams, and solved exam questions.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">3 Complete Units</span>
+        <span class="hero-tag">17 Study Modules</span>
+        <span class="hero-tag">Interactive Simulators</span>
+        <span class="hero-tag">46-Topic Revision Tracker</span>
+        <span class="hero-tag">Print-Ready Notes</span>
+      </div>
     </section>
 
-    
-<section class="section-card">
-  <h2>Study Modules (Complete Syllabus Coverage)</h2>
-  <p>Every topic from your syllabus is organised into 6 exam-focused modules with verified truth tables, excitation tables, K-map derivations, SVG circuit diagrams, interactive animations, and solved university exam questions.</p>
-  <div class="grid-3">
-    <a class="hub-card" href="01-flip-flops.html">
-      <div>
-        <span class="hub-num">MODULE 01</span>
-        <h3>Flip-Flops, Truth &amp; Excitation Tables</h3>
-        <p>SR, JK, D, T, Master-Slave JK (MSJK), Race-Around condition, Characteristic Equations, and live timing simulator.</p>
-      </div>
-      <div class="hub-pills">
-        <span class="pill">SR / JK / D / T</span>
-        <span class="pill">MSJK</span>
-        <span class="pill">Excitation Tables</span>
-      </div>
-    </a>
+    <!-- Unit Overview Cards -->
+    <section class="section-card">
+      <h2>Course Units Overview</h2>
+      <p>Jump straight into any unit's modules, open its dedicated unit hub, or track your syllabus revision progress across all 46 topics.</p>
+      <div class="unit-grid">
+        <article class="unit-card unit-u2">
+          <div>
+            <div class="unit-meta">
+              <span class="unit-badge">UNIT II</span>
+              <span class="unit-count">6 Modules &middot; 16 Topics</span>
+            </div>
+            <h3>Combinational Logic Design</h3>
+            <p>Digital codes, Hamming(7,4) error correction, Binary/Gray/BCD conversions, Adders &amp; Subtractors, IC 7483 BCD Adder, MUX/DEMUX trees, and SOP/POS realization via MUX.</p>
+          </div>
+          <div class="unit-progress-wrap">
+            <div class="unit-progress-label">
+              <span>Unit II Progress</span>
+              <span data-unit-progress="dld_u2_progress">0 / 16 revised (0%)</span>
+            </div>
+            <div class="unit-progress-track">
+              <div class="unit-progress-fill" data-unit-bar="dld_u2_progress"></div>
+            </div>
+          </div>
+          <div class="unit-actions">
+            <a class="btn btn-u2" href="#unit-2">Browse Modules &darr;</a>
+            <a class="btn" href="U2/index.html">Unit II Hub &rarr;</a>
+          </div>
+        </article>
 
-    <a class="hub-card" href="02-ff-conversion.html">
-      <div>
-        <span class="hub-num">MODULE 02</span>
-        <h3>Conversion of Flip-Flops</h3>
-        <p>Step-by-step university exam method with K-maps, worked conversions (SR&rarr;JK, D&rarr;JK, JK&rarr;T, etc.), and 12-way explorer.</p>
-      </div>
-      <div class="hub-pills">
-        <span class="pill">5-Step Method</span>
-        <span class="pill">K-Maps</span>
-        <span class="pill">12 Conversions</span>
-      </div>
-    </a>
+        <article class="unit-card unit-u3">
+          <div>
+            <div class="unit-meta">
+              <span class="unit-badge">UNIT III</span>
+              <span class="unit-count">6 Modules &middot; 18 Topics</span>
+            </div>
+            <h3>Sequential Logic Circuits</h3>
+            <p>SR, JK, D, T &amp; Master-Slave JK Flip-Flops, 12-way FF conversions, Shift Registers (IC 74194), Ring/Johnson counters, Ripple vs Sync counters, IC 7490/74193, and Moore/Mealy FSMs.</p>
+          </div>
+          <div class="unit-progress-wrap">
+            <div class="unit-progress-label">
+              <span>Unit III Progress</span>
+              <span data-unit-progress="dld_progress">0 / 18 revised (0%)</span>
+            </div>
+            <div class="unit-progress-track">
+              <div class="unit-progress-fill" data-unit-bar="dld_progress"></div>
+            </div>
+          </div>
+          <div class="unit-actions">
+            <a class="btn btn-u3" href="#unit-3">Browse Modules &darr;</a>
+            <a class="btn" href="01-flip-flops.html">Start Module 01 &rarr;</a>
+          </div>
+        </article>
 
-    <a class="hub-card" href="03-shift-registers.html">
-      <div>
-        <span class="hub-num">MODULE 03</span>
-        <h3>Shift Registers, Ring &amp; Johnson Counters</h3>
-        <p>SISO, SIPO, PISO, PIPO, Bidirectional, Universal Shift Register (IC 74194), Ring Counter &amp; Johnson (Twisted Ring) Counter.</p>
+        <article class="unit-card unit-u4">
+          <div>
+            <div class="unit-meta">
+              <span class="unit-badge">UNIT IV</span>
+              <span class="unit-count">5 Modules &middot; 12 Topics</span>
+            </div>
+            <h3>Microprocessors &amp; Edge AI</h3>
+            <p>Intel 4004&rarr;Core evolution, MPU vs MCU, Von Neumann vs Harvard, x86 Pentium superscalar U/V pipelines, ARM Cortex-A/R/M &amp; Mobile AI, NVIDIA Jetson Orin, and Assembly/C/CUDA lab.</p>
+          </div>
+          <div class="unit-progress-wrap">
+            <div class="unit-progress-label">
+              <span>Unit IV Progress</span>
+              <span data-unit-progress="dld_mp_progress">0 / 12 revised (0%)</span>
+            </div>
+            <div class="unit-progress-track">
+              <div class="unit-progress-fill" data-unit-bar="dld_mp_progress"></div>
+            </div>
+          </div>
+          <div class="unit-actions">
+            <a class="btn btn-u4" href="#unit-4">Browse Modules &darr;</a>
+            <a class="btn" href="U4/index.html">Unit IV Hub &rarr;</a>
+          </div>
+        </article>
       </div>
-      <div class="hub-pills">
-        <span class="pill">IC 74194</span>
-        <span class="pill">Ring &amp; Johnson</span>
-        <span class="pill">Live Animator</span>
-      </div>
-    </a>
+    </section>
 
-    <a class="hub-card" href="04-async-sync-counters.html">
-      <div>
-        <span class="hub-num">MODULE 04</span>
-        <h3>Asynchronous &amp; Synchronous Counters</h3>
-        <p>Ripple Up/Down counters, propagation delay &amp; f<sub>max</sub>, Synchronous counter design via excitation tables, and side-by-side comparison.</p>
+    <!-- Filter & Search Bar -->
+    <div class="filter-bar" aria-label="Filter and search modules">
+      <div class="filter-pills" id="unitFilterPills">
+        <button type="button" class="filter-pill active" data-unit-filter="all">All Units (17)</button>
+        <button type="button" class="filter-pill" data-unit-filter="u2">Unit II (6)</button>
+        <button type="button" class="filter-pill" data-unit-filter="u3">Unit III (6)</button>
+        <button type="button" class="filter-pill" data-unit-filter="u4">Unit IV (5)</button>
       </div>
-      <div class="hub-pills">
-        <span class="pill">Ripple Delay</span>
-        <span class="pill">Sync Design</span>
-        <span class="pill">Comparison</span>
+      <input id="moduleSearch" class="search-input" type="text" placeholder="Search modules, ICs, topics (e.g., 7490, Hamming, Pentium, FSM)..." aria-label="Search modules">
+    </div>
+
+    <div id="emptySearchMsg" class="empty-search is-hidden">
+      No study modules matched your search. Clear the search box or select <strong>All Units</strong>.
+    </div>
+
+    <!-- UNIT II -->
+    <section class="section-card unit-section" id="unit-2" data-unit="u2">
+      <div class="unit-section-head u2">
+        <div>
+          <span class="unit-badge u2">UNIT II &middot; 6 MODULES</span>
+          <h2>Unit II: Combinational Logic Design</h2>
+        </div>
+        <a class="btn" href="U2/index.html">Open Unit II Hub &rarr;</a>
       </div>
-    </a>
+      <p>Digital codes, code conversions, arithmetic adders/subtractors, BCD parallel addition, multiplexers/demultiplexers, and Boolean function realization via MUX.</p>
+      <div class="grid-3">
+        <a class="hub-card u2-card" href="U2/01-codes-classification.html" data-unit="u2">
+          <div>
+            <span class="hub-num">U2 &middot; MODULE 01</span>
+            <h3>Classification of Codes &amp; Error Control</h3>
+            <p>Weighted &amp; Non-weighted, Self-Complementary, Reflective (Binary, BCD, Gray, Excess-3), Parity &amp; Hamming(7,4) Code simulator.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">BCD / Gray / XS-3</span>
+            <span class="pill">Hamming(7,4)</span>
+            <span class="pill">Live Lab</span>
+          </div>
+        </a>
 
-    <a class="hub-card" href="05-bcd-mod-presettable.html">
-      <div>
-        <span class="hub-num">MODULE 05</span>
-        <h3>BCD, Modulus (IC 7490) &amp; Presettable Counters</h3>
-        <p>Decade/BCD counters, IC 7490 pinout &amp; MOD-N designs (MOD-6, 10, 24, 60), and Presettable counters (IC 74193).</p>
+        <a class="hub-card u2-card" href="U2/02-code-conversions.html" data-unit="u2">
+          <div>
+            <span class="hub-num">U2 &middot; MODULE 02</span>
+            <h3>Code Conversions</h3>
+            <p>Binary-to-Gray, Gray-to-Binary, BCD-to-Excess-3 (and Excess-3-to-BCD) with full truth tables, K-maps, and SVG XOR/gate circuits.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">Bin &harr; Gray</span>
+            <span class="pill">BCD &rarr; XS-3</span>
+            <span class="pill">K-Maps</span>
+          </div>
+        </a>
+
+        <a class="hub-card u2-card" href="U2/03-adders-subtractors.html" data-unit="u2">
+          <div>
+            <span class="hub-num">U2 &middot; MODULE 03</span>
+            <h3>Half &amp; Full Adders / Subtractors</h3>
+            <p>Half Adder, Full Adder (using 2 Half Adders), Half Subtractor, Full Subtractor (using 2 Half Subtractors), K-maps &amp; live logic lab.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">HA &amp; FA</span>
+            <span class="pill">HS &amp; FS</span>
+            <span class="pill">2-HA Realization</span>
+          </div>
+        </a>
+
+        <a class="hub-card u2-card" href="U2/04-parallel-bcd-adder.html" data-unit="u2">
+          <div>
+            <span class="hub-num">U2 &middot; MODULE 04</span>
+            <h3>4-Bit Parallel Adder &amp; BCD Adder</h3>
+            <p>4-Bit Ripple Carry Adder, IC 7483, 4-bit Adder/Subtractor, BCD Adder (+6 correction logic <code>K + Z8Z4 + Z8Z2</code>) &amp; live animator.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">IC 7483</span>
+            <span class="pill">BCD +6 Logic</span>
+            <span class="pill">Carry Animator</span>
+          </div>
+        </a>
+
+        <a class="hub-card u2-card" href="U2/05-mux-demux.html" data-unit="u2">
+          <div>
+            <span class="hub-num">U2 &middot; MODULE 05</span>
+            <h3>Multiplexers (MUX) &amp; Demultiplexers (DEMUX)</h3>
+            <p>2:1, 4:1, 8:1, 16:1 MUX, MUX Trees, IC 74151, 1:4 &amp; 1:8 DEMUX, IC 74138, MUX vs DEMUX comparison, and live signal router.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">8:1 MUX</span>
+            <span class="pill">1:8 DEMUX</span>
+            <span class="pill">MUX Tree</span>
+          </div>
+        </a>
+
+        <a class="hub-card u2-card" href="U2/06-sop-pos-mux.html" data-unit="u2">
+          <div>
+            <span class="hub-num">U2 &middot; MODULE 06</span>
+            <h3>SOP &amp; POS Implementation using MUX</h3>
+            <p>Implementing 3-variable and 4-variable SOP (&Sigma;m) and POS (&Pi;M) functions using 4:1 &amp; 8:1 MUX (plus Decoder/DEMUX) with live generator.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">SOP &Sigma;m</span>
+            <span class="pill">POS &Pi;M</span>
+            <span class="pill">Impl. Table</span>
+          </div>
+        </a>
       </div>
-      <div class="hub-pills">
-        <span class="pill">IC 7490 Pinout</span>
-        <span class="pill">MOD-N Design</span>
-        <span class="pill">IC 74193</span>
+    </section>
+
+    <!-- UNIT III -->
+    <section class="section-card unit-section" id="unit-3" data-unit="u3">
+      <div class="unit-section-head u3">
+        <div>
+          <span class="unit-badge u3">UNIT III &middot; 6 MODULES</span>
+          <h2>Unit III: Sequential Logic Circuits</h2>
+        </div>
+        <a class="btn" href="01-flip-flops.html">Start Module 01 &rarr;</a>
       </div>
-    </a>
+      <p>Flip-flops, excitation tables, FF conversions, shift registers, asynchronous &amp; synchronous counters, IC 7490/74193/74194, and Moore/Mealy finite state machines.</p>
+      <div class="grid-3">
+        <a class="hub-card" href="01-flip-flops.html" data-unit="u3">
+          <div>
+            <span class="hub-num">U3 &middot; MODULE 01</span>
+            <h3>Flip-Flops, Truth &amp; Excitation Tables</h3>
+            <p>SR, JK, D, T, Master-Slave JK (MSJK), Race-Around condition, Characteristic Equations, and live timing simulator.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">SR / JK / D / T</span>
+            <span class="pill">MSJK</span>
+            <span class="pill">Excitation Tables</span>
+          </div>
+        </a>
 
-    <a class="hub-card" href="06-sequential-circuits.html">
-      <div>
-        <span class="hub-num">MODULE 06</span>
-        <h3>Moore, Mealy, State Reduction &amp; Assignment</h3>
-        <p>Synchronous sequential circuits, "101" sequence detector (Moore &amp; Mealy), State Diagrams, State Tables, Row-Matching/Implication reduction &amp; Assignment rules.</p>
+        <a class="hub-card" href="02-ff-conversion.html" data-unit="u3">
+          <div>
+            <span class="hub-num">U3 &middot; MODULE 02</span>
+            <h3>Conversion of Flip-Flops</h3>
+            <p>Step-by-step university exam method with K-maps, worked conversions (SR&rarr;JK, D&rarr;JK, JK&rarr;T, etc.), and 12-way explorer.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">5-Step Method</span>
+            <span class="pill">K-Maps</span>
+            <span class="pill">12 Conversions</span>
+          </div>
+        </a>
+
+        <a class="hub-card" href="03-shift-registers.html" data-unit="u3">
+          <div>
+            <span class="hub-num">U3 &middot; MODULE 03</span>
+            <h3>Shift Registers, Ring &amp; Johnson Counters</h3>
+            <p>SISO, SIPO, PISO, PIPO, Bidirectional, Universal Shift Register (IC 74194), Ring Counter &amp; Johnson (Twisted Ring) Counter.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">IC 74194</span>
+            <span class="pill">Ring &amp; Johnson</span>
+            <span class="pill">Live Animator</span>
+          </div>
+        </a>
+
+        <a class="hub-card" href="04-async-sync-counters.html" data-unit="u3">
+          <div>
+            <span class="hub-num">U3 &middot; MODULE 04</span>
+            <h3>Asynchronous &amp; Synchronous Counters</h3>
+            <p>Ripple Up/Down counters, propagation delay &amp; f<sub>max</sub>, Synchronous counter design via excitation tables, and side-by-side comparison.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">Ripple Delay</span>
+            <span class="pill">Sync Design</span>
+            <span class="pill">Comparison</span>
+          </div>
+        </a>
+
+        <a class="hub-card" href="05-bcd-mod-presettable.html" data-unit="u3">
+          <div>
+            <span class="hub-num">U3 &middot; MODULE 05</span>
+            <h3>BCD, Modulus (IC 7490) &amp; Presettable Counters</h3>
+            <p>Decade/BCD counters, IC 7490 pinout &amp; MOD-N designs (MOD-6, 10, 24, 60), and Presettable counters (IC 74193).</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">IC 7490 Pinout</span>
+            <span class="pill">MOD-N Design</span>
+            <span class="pill">IC 74193</span>
+          </div>
+        </a>
+
+        <a class="hub-card" href="06-sequential-circuits.html" data-unit="u3">
+          <div>
+            <span class="hub-num">U3 &middot; MODULE 06</span>
+            <h3>Moore, Mealy, State Reduction &amp; Assignment</h3>
+            <p>Synchronous sequential circuits, &ldquo;101&rdquo; sequence detector (Moore &amp; Mealy), State Diagrams, State Tables, Row-Matching/Implication reduction &amp; Assignment rules.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">Moore vs Mealy</span>
+            <span class="pill">State Reduction</span>
+            <span class="pill">FSM Simulator</span>
+          </div>
+        </a>
       </div>
-      <div class="hub-pills">
-        <span class="pill">Moore vs Mealy</span>
-        <span class="pill">State Reduction</span>
-        <span class="pill">FSM Simulator</span>
+    </section>
+
+    <!-- UNIT IV -->
+    <section class="section-card unit-section" id="unit-4" data-unit="u4">
+      <div class="unit-section-head u4">
+        <div>
+          <span class="unit-badge u4">UNIT IV &middot; 5 MODULES</span>
+          <h2>Unit IV: Microprocessors, ARM Cortex &amp; NVIDIA Jetson Edge AI</h2>
+        </div>
+        <a class="btn" href="U4/index.html">Open Unit IV Hub &rarr;</a>
       </div>
-    </a>
-  </div>
-</section>
+      <p>Intel microprocessor evolution, MPU vs MCU, x86 Pentium superscalar architecture, ARM Cortex-A/R/M &amp; Mobile AI, NVIDIA Jetson Edge AI, and Assembly/C/CUDA examples.</p>
+      <div class="grid-3">
+        <a class="hub-card u4-card" href="U4/01-intel-evolution-mpu-mcu.html" data-unit="u4">
+          <div>
+            <span class="hub-num">U4 &middot; MODULE 01</span>
+            <h3>Intel Evolution &amp; MPU vs MCU</h3>
+            <p>Intel 4004 to Core i-series evolution table, interactive timeline slider, Von Neumann vs Harvard architecture, and 8-point MPU vs MCU comparison.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">4004 &rarr; Core</span>
+            <span class="pill">MPU vs MCU</span>
+            <span class="pill">Real Photos</span>
+          </div>
+        </a>
 
-<section class="section-card">
-  <h2>Syllabus Revision Tracker</h2>
-  <p id="progressText" style="font-weight:700; color:var(--primary-dark);">0 / 18 topics revised (0%)</p>
-  <div style="height:12px; background:var(--surface-alt); border-radius:999px; overflow:hidden; margin-bottom:1.1rem; border:1px solid var(--border);">
-    <div id="progressFill" style="height:100%; width:0%; background:linear-gradient(90deg, var(--primary), var(--success)); transition:width 0.3s;"></div>
-  </div>
-  <div class="grid-3">
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t1"> SR, JK, D, T Flip-Flops</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t2"> Master-Slave JK (MSJK)</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t3"> Truth &amp; Excitation Tables</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t4"> Conversion of Flip-Flops</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t5"> Shift Registers (SISO/SIPO/PISO/PIPO)</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t6"> Bidirectional Shift Register</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t7"> Universal Shift Register (IC 74194)</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t8"> Ring Counter</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t9"> Johnson (Twisted Ring) Counter</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t10"> Asynchronous (Ripple) Counter</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t11"> Synchronous Counter Design</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t12"> BCD / Decade Counter</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t13"> Modulus of Counter &amp; IC 7490</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t14"> Presettable Counter (IC 74193)</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t15"> Moore &amp; Mealy Circuits</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t16"> State Diagram &amp; State Table</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t17"> State Reduction (Minimization)</label>
-    <label class="check-item"><input type="checkbox" class="syllabus-check" data-id="t18"> State Assignment Rules</label>
-  </div>
-</section>
+        <a class="hub-card u4-card" href="U4/02-x86-pentium.html" data-unit="u4">
+          <div>
+            <span class="hub-num">U4 &middot; MODULE 02</span>
+            <h3>Intel x86 (Pentium) Architecture</h3>
+            <p>Superscalar U &amp; V 5-stage pipelines, 16 KB split L1 cache, Branch Target Buffer, IA-32 Register Set (EAX&ndash;EFLAGS), and all 6 instruction types.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">U/V Pipeline</span>
+            <span class="pill">IA-32 Regs</span>
+            <span class="pill">Instruction Types</span>
+          </div>
+        </a>
 
-<section class="section-card">
-  <h2>Last-Minute Exam Formula &amp; Equation Cheat Sheet</h2>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Flip-Flop / Topic</th>
-          <th>Characteristic Equation / Key Formula</th>
-          <th>Exam Watch-Out</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>SR Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = S + R&#772;Q<sub>n</sub></code> (with <code>S&middot;R = 0</code>)</td><td class="left">S=1, R=1 is invalid / forbidden state</td></tr>
-        <tr><td><strong>JK Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = JQ&#772;<sub>n</sub> + K&#772;Q<sub>n</sub></code></td><td class="left">J=K=1 toggles; causes race-around in level-triggered FF</td></tr>
-        <tr><td><strong>D Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = D</code></td><td class="left">Used in shift registers &amp; data latches</td></tr>
-        <tr><td><strong>T Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = T &oplus; Q<sub>n</sub> = TQ&#772;<sub>n</sub> + T&#772;Q<sub>n</sub></code></td><td class="left">Divide-by-2 frequency divider when T=1</td></tr>
-        <tr><td><strong>Ring / Johnson (N FFs)</strong></td><td>Ring: <code>MOD = N</code> &nbsp;|&nbsp; Johnson: <code>MOD = 2N</code></td><td class="left">Johnson uses inverted feedback <code>Q&#772;<sub>N-1</sub> &rarr; D<sub>0</sub></code></td></tr>
-        <tr><td><strong>Ripple Counter f<sub>max</sub></strong></td><td><code>f<sub>max</sub> = 1 / (N &middot; t<sub>pd</sub>)</code></td><td class="left">Total delay grows linearly with number of FFs (N)</td></tr>
-        <tr><td><strong>MOD-N Flip-Flops</strong></td><td><code>2<sup>n-1</sup> &lt; N &le; 2<sup>n</sup></code></td><td class="left">Number of unused states = <code>2<sup>n</sup> - N</code></td></tr>
-        <tr><td><strong>IC 7490</strong></td><td>Internal <code>MOD-2</code> (CLK A) + <code>MOD-5</code> (CLK B)</td><td class="left">Pins: V<sub>CC</sub>=5, GND=10, Q<sub>A</sub>=12 &rarr; CLK B=1 for BCD</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+        <a class="hub-card u4-card" href="U4/03-arm-cortex-mobile-ai.html" data-unit="u4">
+          <div>
+            <span class="hub-num">U4 &middot; MODULE 03</span>
+            <h3>ARM Cortex &amp; Mobile AI</h3>
+            <p>Cortex-A, Cortex-R &amp; Cortex-M profiles, RISC principles vs CISC, Load-Store model, NEON SIMD, big.LITTLE, and Arm Ethos NPU for mobile AI.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">Cortex-A/R/M</span>
+            <span class="pill">RISC</span>
+            <span class="pill">Mobile AI</span>
+          </div>
+        </a>
 
+        <a class="hub-card u4-card" href="U4/04-nvidia-jetson-edge-ai.html" data-unit="u4">
+          <div>
+            <span class="hub-num">U4 &middot; MODULE 04</span>
+            <h3>NVIDIA Jetson &amp; Edge AI</h3>
+            <p>Jetson Nano to AGX Orin (275 TOPS, 2048 CUDA &amp; 64 Tensor Cores), GPU vs CPU parallelism, JetPack / TensorRT / Isaac ROS, robotics &amp; edge AI.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">CUDA &amp; Tensor</span>
+            <span class="pill">Orin Specs</span>
+            <span class="pill">Robotics</span>
+          </div>
+        </a>
 
-    
+        <a class="hub-card u4-card" href="U4/05-assembly-c-examples.html" data-unit="u4">
+          <div>
+            <span class="hub-num">U4 &middot; MODULE 05</span>
+            <h3>Assembly &amp; C-Code Examples</h3>
+            <p>x86 Assembly, ARM RISC Assembly, Embedded C (GPIO/Sensor), Jetson CUDA C++ kernel, plus a live step-by-step CPU Register Execution Simulator.</p>
+          </div>
+          <div class="hub-pills">
+            <span class="pill">x86 &amp; ARM ASM</span>
+            <span class="pill">Embedded C</span>
+            <span class="pill">CUDA C++</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Unified Syllabus Revision Tracker -->
+    <section class="section-card" id="tracker">
+      <h2>Unified Syllabus Revision Tracker (All 3 Units)</h2>
+      <p>Your progress syncs automatically with each unit's dedicated hub via browser <code>localStorage</code>.</p>
+      <p id="progressText" style="font-weight:700; color:var(--primary-dark);">0 / 46 topics revised (0%)</p>
+      <div style="height:12px; background:var(--surface-alt); border-radius:999px; overflow:hidden; margin-bottom:1.1rem; border:1px solid var(--border);">
+        <div id="progressFill" style="height:100%; width:0%; background:linear-gradient(90deg, var(--u2), var(--u3), var(--u4)); transition:width 0.3s;"></div>
+      </div>
+
+      <div class="tab-bar" id="trackerTabs" style="margin-bottom:0.75rem;">
+        <button type="button" class="tab-btn active" data-tracker-tab="all">All (46)</button>
+        <button type="button" class="tab-btn" data-tracker-tab="u2">Unit II (16)</button>
+        <button type="button" class="tab-btn" data-tracker-tab="u3">Unit III (18)</button>
+        <button type="button" class="tab-btn" data-tracker-tab="u4">Unit IV (12)</button>
+      </div>
+
+      <div class="tracker-group" data-tracker-unit="u2">
+        <div class="tracker-group-head">
+          <h3><span class="unit-badge u2">UNIT II</span> Combinational Logic Design</h3>
+          <span class="tracker-mini" data-unit-progress="dld_u2_progress">0 / 16 revised (0%)</span>
+        </div>
+        <div class="grid-3">
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_1"> Weighted &amp; Non-Weighted Codes</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_2"> Self-Complementary &amp; Reflective Codes</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_3"> Parity &amp; Hamming(7,4) Code</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_4"> Binary &harr; Gray Conversion</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_5"> BCD &rarr; Excess-3 Conversion</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_6"> Half Adder &amp; Full Adder</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_7"> Full Adder using 2 Half Adders</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_8"> Half Subtractor &amp; Full Subtractor</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_9"> 4-Bit Parallel Adder (IC 7483)</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_10"> 4-Bit Binary Adder/Subtractor</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_11"> BCD Adder &amp; +6 Correction Logic</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_12"> Multiplexers (4:1, 8:1, MUX Tree)</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_13"> Demultiplexers (1:4, 1:8 DEMUX)</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_14"> SOP Implementation using MUX</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_15"> POS Implementation using MUX</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_u2_progress" data-id="u2_16"> SOP/POS using Decoder / DEMUX</label>
+        </div>
+      </div>
+
+      <div class="tracker-group" data-tracker-unit="u3">
+        <div class="tracker-group-head">
+          <h3><span class="unit-badge u3">UNIT III</span> Sequential Logic Circuits</h3>
+          <span class="tracker-mini" data-unit-progress="dld_progress">0 / 18 revised (0%)</span>
+        </div>
+        <div class="grid-3">
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t1"> SR, JK, D, T Flip-Flops</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t2"> Master-Slave JK (MSJK)</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t3"> Truth &amp; Excitation Tables</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t4"> Conversion of Flip-Flops</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t5"> Shift Registers (SISO/SIPO/PISO/PIPO)</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t6"> Bidirectional Shift Register</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t7"> Universal Shift Register (IC 74194)</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t8"> Ring Counter</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t9"> Johnson (Twisted Ring) Counter</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t10"> Asynchronous (Ripple) Counter</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t11"> Synchronous Counter Design</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t12"> BCD / Decade Counter</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t13"> Modulus of Counter &amp; IC 7490</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t14"> Presettable Counter (IC 74193)</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t15"> Moore &amp; Mealy Circuits</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t16"> State Diagram &amp; State Table</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t17"> State Reduction (Minimization)</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_progress" data-id="t18"> State Assignment Rules</label>
+        </div>
+      </div>
+
+      <div class="tracker-group" data-tracker-unit="u4">
+        <div class="tracker-group-head">
+          <h3><span class="unit-badge u4">UNIT IV</span> Microprocessors &amp; Edge AI</h3>
+          <span class="tracker-mini" data-unit-progress="dld_mp_progress">0 / 12 revised (0%)</span>
+        </div>
+        <div class="grid-3">
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m1"> Evolution of Intel Microprocessors</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m2"> Microprocessor vs Microcontroller</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m3"> Von Neumann vs Harvard Architecture</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m4"> Pentium Superscalar Architecture</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m5"> x86 IA-32 Registers &amp; EFLAGS</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m6"> x86 Instruction Types</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m7"> ARM Cortex-A / R / M Families</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m8"> RISC Principles vs CISC</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m9"> ARM in Mobile AI (NEON &amp; Ethos NPU)</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m10"> NVIDIA Jetson GPU &amp; Tensor Cores</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m11"> Jetson in Robotics &amp; Edge AI</label>
+          <label class="check-item"><input type="checkbox" class="syllabus-check" data-store="dld_mp_progress" data-id="m12"> Assembly &amp; C / CUDA Examples</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Last-Minute Exam Cheat Sheet -->
+    <section class="section-card" id="cheatsheet">
+      <h2>Last-Minute Exam Formula &amp; Architecture Cheat Sheet</h2>
+      <div class="tab-bar" id="cheatTabs" style="margin-bottom:1rem;">
+        <button type="button" class="tab-btn active" data-cheat-tab="all">All Units</button>
+        <button type="button" class="tab-btn" data-cheat-tab="u2">Unit II: Combinational</button>
+        <button type="button" class="tab-btn" data-cheat-tab="u3">Unit III: Sequential</button>
+        <button type="button" class="tab-btn" data-cheat-tab="u4">Unit IV: MPU &amp; Edge AI</button>
+      </div>
+
+      <div class="cheat-group" data-cheat-unit="u2">
+        <h3><span class="unit-badge u2">UNIT II</span> Combinational Logic Formulas</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Key Equation / Rule</th><th>Exam Watch-Out</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Binary &rarr; Gray</strong></td><td><code>G<sub>3</sub>=B<sub>3</sub>, G<sub>2</sub>=B<sub>3</sub>&oplus;B<sub>2</sub>, G<sub>1</sub>=B<sub>2</sub>&oplus;B<sub>1</sub>, G<sub>0</sub>=B<sub>1</sub>&oplus;B<sub>0</sub></code></td><td class="left">All 3 XORs run in parallel (fast)</td></tr>
+              <tr><td><strong>Gray &rarr; Binary</strong></td><td><code>B<sub>3</sub>=G<sub>3</sub>, B<sub>2</sub>=B<sub>3</sub>&oplus;G<sub>2</sub>, B<sub>1</sub>=B<sub>2</sub>&oplus;G<sub>1</sub>, B<sub>0</sub>=B<sub>1</sub>&oplus;G<sub>0</sub></code></td><td class="left">Cascaded XORs (uses previously computed B)</td></tr>
+              <tr><td><strong>Half Adder</strong></td><td><code>S = A&oplus;B</code>, <code>C = A&middot;B</code></td><td class="left">Cannot accept Carry-In (C<sub>in</sub>)</td></tr>
+              <tr><td><strong>Full Adder</strong></td><td><code>S = A&oplus;B&oplus;C<sub>in</sub></code>, <code>C<sub>out</sub> = AB + C<sub>in</sub>(A&oplus;B)</code></td><td class="left">Needs 2 Half Adders + 1 OR gate</td></tr>
+              <tr><td><strong>Full Subtractor</strong></td><td><code>D = A&oplus;B&oplus;B<sub>in</sub></code>, <code>B<sub>out</sub> = A&#772;B + B<sub>in</sub>(A&oplus;B)&#772;</code></td><td class="left">Needs 2 Half Subtractors + 1 OR gate</td></tr>
+              <tr><td><strong>BCD Adder (IC 7483)</strong></td><td><code>C<sub>out</sub> = K + Z<sub>8</sub>Z<sub>4</sub> + Z<sub>8</sub>Z<sub>2</sub></code></td><td class="left">Add <code>0110 (+6)</code> whenever binary sum &gt; 9</td></tr>
+              <tr><td><strong>Hamming Code</strong></td><td><code>2<sup>p</sup> &ge; m + p + 1</code> (p = parity bits, m = data bits)</td><td class="left">Parity at powers of 2: positions 1, 2, 4, 8&hellip;</td></tr>
+              <tr><td><strong>MUX Select Lines</strong></td><td><code>2<sup>n</sup> : 1</code> MUX has <code>n</code> select lines</td><td class="left">n-variable Boolean function needs <code>2<sup>n-1</sup>:1</code> MUX</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cheat-group" data-cheat-unit="u3">
+        <h3><span class="unit-badge u3">UNIT III</span> Sequential Logic Equations</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Flip-Flop / Topic</th>
+                <th>Characteristic Equation / Key Formula</th>
+                <th>Exam Watch-Out</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SR Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = S + R&#772;Q<sub>n</sub></code> (with <code>S&middot;R = 0</code>)</td><td class="left">S=1, R=1 is invalid / forbidden state</td></tr>
+              <tr><td><strong>JK Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = JQ&#772;<sub>n</sub> + K&#772;Q<sub>n</sub></code></td><td class="left">J=K=1 toggles; causes race-around in level-triggered FF</td></tr>
+              <tr><td><strong>D Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = D</code></td><td class="left">Used in shift registers &amp; data latches</td></tr>
+              <tr><td><strong>T Flip-Flop</strong></td><td><code>Q<sub>n+1</sub> = T &oplus; Q<sub>n</sub> = TQ&#772;<sub>n</sub> + T&#772;Q<sub>n</sub></code></td><td class="left">Divide-by-2 frequency divider when T=1</td></tr>
+              <tr><td><strong>Ring / Johnson (N FFs)</strong></td><td>Ring: <code>MOD = N</code> &nbsp;|&nbsp; Johnson: <code>MOD = 2N</code></td><td class="left">Johnson uses inverted feedback <code>Q&#772;<sub>N-1</sub> &rarr; D<sub>0</sub></code></td></tr>
+              <tr><td><strong>Ripple Counter f<sub>max</sub></strong></td><td><code>f<sub>max</sub> = 1 / (N &middot; t<sub>pd</sub>)</code></td><td class="left">Total delay grows linearly with number of FFs (N)</td></tr>
+              <tr><td><strong>MOD-N Flip-Flops</strong></td><td><code>2<sup>n-1</sup> &lt; N &le; 2<sup>n</sup></code></td><td class="left">Number of unused states = <code>2<sup>n</sup> - N</code></td></tr>
+              <tr><td><strong>IC 7490</strong></td><td>Internal <code>MOD-2</code> (CLK A) + <code>MOD-5</code> (CLK B)</td><td class="left">Pins: V<sub>CC</sub>=5, GND=10, Q<sub>A</sub>=12 &rarr; CLK B=1 for BCD</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cheat-group" data-cheat-unit="u4">
+        <h3><span class="unit-badge u4">UNIT IV</span> Microprocessors &amp; Edge AI Quick Facts</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Topic / Architecture</th>
+                <th>Key Specs &amp; Architecture</th>
+                <th>Exam Watch-Out</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Intel Evolution</strong></td><td><code>4004</code> (4-bit, 1971) &rarr; <code>8086</code> (16-bit) &rarr; <code>80386</code> (32-bit) &rarr; <code>Pentium</code> (Superscalar)</td><td class="left">8086 introduced x86 ISA; 80486 added on-chip L1 cache + FPU</td></tr>
+              <tr><td><strong>Pentium P5 (1993)</strong></td><td>Dual <code>U &amp; V</code> 5-stage pipes, <code>16 KB</code> split L1 (8K Code + 8K Data), 64-bit data bus</td><td class="left">256-entry BTB for branch prediction; MESI write-back cache</td></tr>
+              <tr><td><strong>IA-32 Registers</strong></td><td><code>EAX/EBX/ECX/EDX</code> (32-bit) &rarr; <code>AX/BX/CX/DX</code> (16-bit) &rarr; <code>AH/AL</code> (8-bit)</td><td class="left"><code>EIP</code> = next instruction offset; <code>EFLAGS</code> = CF, PF, AF, ZF, SF, OF</td></tr>
+              <tr><td><strong>ARM Cortex Profiles</strong></td><td><code>Cortex-A</code> (Apps/OS + MMU), <code>Cortex-R</code> (Real-Time), <code>Cortex-M</code> (MCU/IoT)</td><td class="left">Strictly RISC Load-Store (<code>LDR/STR</code>); 31 regs in ARM64</td></tr>
+              <tr><td><strong>ARM Mobile AI</strong></td><td><code>NEON</code> / <code>SVE2</code> SIMD + <code>big.LITTLE</code> + <code>Arm Ethos-U/N</code> NPU</td><td class="left">On-device INT8/INT16 inference for privacy &amp; low latency</td></tr>
+              <tr><td><strong>NVIDIA Jetson Orin</strong></td><td>Up to <code>275 TOPS</code>, <code>2048 CUDA</code> + <code>64 Tensor</code> Cores + 2&times; NVDLA, Unified LPDDR5</td><td class="left">JetPack SDK: CUDA, cuDNN, TensorRT, DeepStream, Isaac ROS</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        <strong>DELD Endsem Exam Guide</strong> &middot;
+        <a href="U2/index.html">Unit II Hub</a> &middot;
+        <a href="#unit-3">Unit III Modules</a> &middot;
+        <a href="U4/index.html">Unit IV Hub</a>
+      </p>
+    </footer>
   </main>
 
   <script src="assets/common.js"></script>
-  <script src="assets/simulators.js"></script>
+  <script>
+    (function () {
+      // Module filter & search
+      const filterPills = document.querySelectorAll('#unitFilterPills .filter-pill');
+      const searchInput = document.getElementById('moduleSearch');
+      const unitSections = document.querySelectorAll('.unit-section');
+      const emptyMsg = document.getElementById('emptySearchMsg');
+      let activeUnit = 'all';
+
+      function applyModuleFilter() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let totalVisible = 0;
+
+        unitSections.forEach(sec => {
+          const secUnit = sec.dataset.unit;
+          const unitMatches = activeUnit === 'all' || activeUnit === secUnit;
+          const cards = sec.querySelectorAll('.hub-card');
+          let visibleInSec = 0;
+
+          cards.forEach(card => {
+            const textMatch = !q || card.textContent.toLowerCase().includes(q);
+            const showCard = unitMatches && textMatch;
+            card.classList.toggle('is-hidden', !showCard);
+            if (showCard) {
+              visibleInSec++;
+              totalVisible++;
+            }
+          });
+
+          sec.classList.toggle('is-hidden', !unitMatches || visibleInSec === 0);
+        });
+
+        if (emptyMsg) emptyMsg.classList.toggle('is-hidden', totalVisible > 0);
+      }
+
+      filterPills.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterPills.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeUnit = btn.dataset.unitFilter;
+          applyModuleFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyModuleFilter);
+      }
+
+      // Reusable unit tab switcher for Tracker & Cheat Sheet
+      function wireTabGroup(tabSelector, btnAttr, itemSelector, itemAttr) {
+        const btns = document.querySelectorAll(tabSelector);
+        const items = document.querySelectorAll(itemSelector);
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const target = btn.getAttribute(btnAttr);
+            items.forEach(el => {
+              const show = target === 'all' || el.getAttribute(itemAttr) === target;
+              el.classList.toggle('is-hidden', !show);
+            });
+          });
+        });
+      }
+
+      wireTabGroup('#trackerTabs .tab-btn', 'data-tracker-tab', '.tracker-group', 'data-tracker-unit');
+      wireTabGroup('#cheatTabs .tab-btn', 'data-cheat-tab', '.cheat-group', 'data-cheat-unit');
+    })();
+  </script>
 </body>
 </html>

@@ -27,28 +27,63 @@
       });
     });
 
-    // 3. Syllabus Progress Tracker (Index page)
+    // 3. Syllabus Progress Tracker (Index page - supports single or multi-unit stores)
     const checks = document.querySelectorAll('.syllabus-check');
     if (checks.length) {
-      const saved = JSON.parse(localStorage.getItem('dld_progress') || '{}');
+      const stores = {};
+      const getStore = (key) => {
+        if (!stores[key]) {
+          try {
+            stores[key] = JSON.parse(localStorage.getItem(key) || '{}');
+          } catch (_) {
+            stores[key] = {};
+          }
+        }
+        return stores[key];
+      };
+
       const updateBar = () => {
         let done = 0;
+        const perStore = {};
         checks.forEach(cb => {
+          const storeKey = cb.dataset.store || 'dld_progress';
+          if (!perStore[storeKey]) perStore[storeKey] = { done: 0, total: 0 };
+          perStore[storeKey].total++;
           const item = cb.closest('.check-item');
-          if (cb.checked) { done++; item.classList.add('done'); }
-          else { item.classList.remove('done'); }
+          if (cb.checked) {
+            done++;
+            perStore[storeKey].done++;
+            if (item) item.classList.add('done');
+          } else if (item) {
+            item.classList.remove('done');
+          }
         });
         const pct = Math.round((done / checks.length) * 100);
         const bar = document.getElementById('progressFill');
         const txt = document.getElementById('progressText');
         if (bar) bar.style.width = pct + '%';
         if (txt) txt.textContent = `${done} / ${checks.length} topics revised (${pct}%)`;
+
+        Object.keys(perStore).forEach(storeKey => {
+          const { done: uDone, total: uTotal } = perStore[storeKey];
+          const uPct = uTotal ? Math.round((uDone / uTotal) * 100) : 0;
+          document.querySelectorAll(`[data-unit-progress="${storeKey}"]`).forEach(el => {
+            el.textContent = `${uDone} / ${uTotal} revised (${uPct}%)`;
+          });
+          document.querySelectorAll(`[data-unit-bar="${storeKey}"]`).forEach(el => {
+            el.style.width = uPct + '%';
+          });
+        });
       };
+
       checks.forEach(cb => {
+        const storeKey = cb.dataset.store || 'dld_progress';
+        const saved = getStore(storeKey);
         if (saved[cb.dataset.id]) cb.checked = true;
         cb.addEventListener('change', () => {
-          saved[cb.dataset.id] = cb.checked;
-          localStorage.setItem('dld_progress', JSON.stringify(saved));
+          const storeObj = getStore(storeKey);
+          storeObj[cb.dataset.id] = cb.checked;
+          localStorage.setItem(storeKey, JSON.stringify(storeObj));
           updateBar();
         });
       });
