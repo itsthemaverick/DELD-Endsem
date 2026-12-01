@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversion of Flip-Flops | Sequential Logic Exam Guide</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">DLD</span>
+      <span>Sequential Circuits Exam Guide</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="">Home</a>
+<a href="01-flip-flops.html" class="">1. Flip-Flops</a>
+<a href="02-ff-conversion.html" class="active">2. FF Conversion</a>
+<a href="03-shift-registers.html" class="">3. Shift Registers</a>
+<a href="04-async-sync-counters.html" class="">4. Async & Sync Counters</a>
+<a href="05-bcd-mod-presettable.html" class="">5. BCD, IC 7490 & Preset</a>
+<a href="06-sequential-circuits.html" class="">6. Moore, Mealy & FSM</a>
+    </nav>
+    <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Module 2: Conversion of Flip-Flops</h1>
+      <p>Master the 5-step exam methodology, K-map simplifications, circuit diagrams, and test all 12 flip-flop conversions interactively.</p>
+      <div class="hero-tags"><span class="hero-tag">5-Step Methodology</span>
+<span class="hero-tag">K-Map Derivations</span>
+<span class="hero-tag">All 12 Conversions</span>
+<span class="hero-tag">Exam Solutions</span></div>
+    </section>
+
+    
+<section class="section-card">
+  <h2>1. Standard 5-Step Exam Procedure for Flip-Flop Conversion</h2>
+  <p>Converting one flip-flop (<strong>Available / Given FF</strong>) into another (<strong>Required / Target FF</strong>) simply means placing a small <strong>combinational logic circuit</strong> in front of the Available FF's inputs.</p>
+  <ol>
+    <li><strong>Step 1 — Identify:</strong> Clearly state which FF is <em>Available</em> (hardware you have) and which is <em>Required</em> (behaviour you want).</li>
+    <li><strong>Step 2 — Excitation Table of Available FF:</strong> Write the excitation table for the Available FF.</li>
+    <li><strong>Step 3 — Conversion Table:</strong> List all combinations of Required FF's inputs + Present State <code>Q<sub>n</sub></code>. Determine Next State <code>Q<sub>n+1</sub></code> from the Required FF's truth table.</li>
+    <li><strong>Step 4 — Fill Available FF Inputs:</strong> For each transition <code>Q<sub>n</sub> &rarr; Q<sub>n+1</sub></code>, fill in the Available FF's excitation inputs using Step 2.</li>
+    <li><strong>Step 5 — K-Map &amp; Logic Diagram:</strong> Simplify each Available FF input as a Boolean function of (Required Inputs, Q<sub>n</sub>) using K-Maps, then draw the final circuit.</li>
+  </ol>
+  <div class="callout callout-tip">
+    <strong>Exam Golden Rule:</strong> Always use the <strong>Truth Table</strong> of the <em>Required FF</em> and the <strong>Excitation Table</strong> of the <em>Available FF</em>! Never mix these two up.
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>2. Interactive 12-Way Flip-Flop Conversion Explorer</h2>
+  <div class="sim-box">
+    <div class="sim-header">
+      <span class="sim-title">Explore Any Flip-Flop Conversion Instantly</span>
+      <div class="sim-controls">
+        <label><strong>Available (Given) FF:</strong>
+          <select id="convFrom">
+            <option value="SR" selected>SR Flip-Flop</option>
+            <option value="JK">JK Flip-Flop</option>
+            <option value="D">D Flip-Flop</option>
+            <option value="T">T Flip-Flop</option>
+          </select>
+        </label>
+        <span style="font-weight:800; font-size:1.1rem;">&rarr;</span>
+        <label><strong>Required (Target) FF:</strong>
+          <select id="convTo">
+            <option value="SR">SR Flip-Flop</option>
+            <option value="JK" selected>JK Flip-Flop</option>
+            <option value="D">D Flip-Flop</option>
+            <option value="T">T Flip-Flop</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div id="convOutput"></div>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>3. Worked University Exam Examples (with K-Maps &amp; Diagrams)</h2>
+
+  <h3>Example A: Convert SR Flip-Flop into JK Flip-Flop (Most Frequently Asked!)</h3>
+  <p><strong>Available FF:</strong> SR &nbsp;|&nbsp; <strong>Required FF:</strong> JK. We express <code>S</code> and <code>R</code> in terms of <code>J, K, Q<sub>n</sub></code>.</p>
+  <div class="grid-2">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>J</th><th>K</th><th>Q<sub>n</sub></th><th>Q<sub>n+1</sub></th><th>S</th><th>R</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>X</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>X</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>X</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>X</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="kmap-wrap">
+        <div class="kmap-title">K-Map for S (J \ KQ<sub>n</sub>)</div>
+        <table class="kmap">
+          <tr><th>J \ KQ<sub>n</sub></th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+          <tr><th>0</th><td>0</td><td class="gx">X</td><td>0</td><td>0</td></tr>
+          <tr><th>1</th><td class="g1">1</td><td class="gx">X</td><td>0</td><td class="g1">1</td></tr>
+        </table>
+        <div style="font-family:var(--mono); font-size:0.86rem; margin-top:4px;">&rArr; <strong>S = J&middot;Q&#772;<sub>n</sub></strong></div>
+      </div>
+      <div class="kmap-wrap">
+        <div class="kmap-title">K-Map for R (J \ KQ<sub>n</sub>)</div>
+        <table class="kmap">
+          <tr><th>J \ KQ<sub>n</sub></th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+          <tr><th>0</th><td class="gx">X</td><td>0</td><td class="g2">1</td><td class="gx">X</td></tr>
+          <tr><th>1</th><td>0</td><td>0</td><td class="g2">1</td><td>0</td></tr>
+        </table>
+        <div style="font-family:var(--mono); font-size:0.86rem; margin-top:4px;">&rArr; <strong>R = K&middot;Q<sub>n</sub></strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="diagram-box">
+    <svg viewBox="0 0 520 175" width="490" height="165">
+      <defs><style>.w{stroke:#2563eb;stroke-width:2.2;fill:none}.b{fill:#eff6ff;stroke:#1d4ed8;stroke-width:2}.g{fill:#f1f5f9;stroke:#0f172a;stroke-width:2}.t{font:bold 13px monospace;fill:#0f172a}</style></defs>
+      <!-- J, K inputs -->
+      <line x1="25" y1="45" x2="105" y2="45" class="w"/><text x="8" y="50" class="t">J</text>
+      <line x1="25" y1="125" x2="105" y2="125" class="w"/><text x="8" y="130" class="t">K</text>
+      <!-- AND gates -->
+      <path d="M105,32 L145,32 A22,22 0 0,1 145,76 L105,76 Z" class="g"/><text x="115" y="58" class="t">AND</text>
+      <path d="M105,98 L145,98 A22,22 0 0,1 145,142 L105,142 Z" class="g"/><text x="115" y="124" class="t">AND</text>
+      <!-- Outputs of AND to S, R -->
+      <line x1="167" y1="54" x2="250" y2="54" class="w"/><text x="200" y="47" class="t">S</text>
+      <line x1="167" y1="120" x2="250" y2="120" class="w"/><text x="200" y="113" class="t">R</text>
+      <!-- SR FF Box -->
+      <rect x="250" y="30" width="130" height="115" rx="8" class="b"/>
+      <text x="292" y="82" class="t">SR FF</text>
+      <text x="260" y="58" class="t">S</text><text x="260" y="124" class="t">R</text>
+      <text x="358" y="58" class="t">Q</text><text x="355" y="124" class="t">Q&#772;</text>
+      <!-- CLK -->
+      <line x1="205" y1="88" x2="250" y2="88" class="w"/><text x="172" y="92" class="t">CLK</text>
+      <!-- Q and Q' outputs + feedback -->
+      <line x1="380" y1="54" x2="475" y2="54" class="w"/><text x="485" y="59" class="t">Q</text>
+      <line x1="380" y1="120" x2="475" y2="120" class="w"/><text x="485" y="125" class="t">Q&#772;</text>
+      <!-- Feedback Q' to top AND, Q to bottom AND -->
+      <path d="M430,120 L430,162 L65,162 L65,64 L105,64" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="4,3"/>
+      <path d="M412,54 L412,14 L80,14 L80,108 L105,108" stroke="#16a34a" stroke-width="1.8" fill="none" stroke-dasharray="4,3"/>
+    </svg>
+    <div class="diagram-caption">Fig 2.1: SR Flip-Flop Converted to JK Flip-Flop (S = J&middot;Q&#772;, R = K&middot;Q)</div>
+  </div>
+
+  <h3>Example B: Convert D Flip-Flop into JK Flip-Flop</h3>
+  <p><strong>Available FF:</strong> D (Excitation: <code>D = Q<sub>n+1</sub></code>) &nbsp;|&nbsp; <strong>Required FF:</strong> JK. Since <code>D = Q<sub>n+1</sub></code>, the K-map for D directly yields the JK characteristic equation:</p>
+  <div class="eq-box"><strong>D = J&middot;Q&#772;<sub>n</sub> + K&#772;&middot;Q<sub>n</sub></strong> &nbsp;&nbsp;(Requires 1 NOT gate, 2 AND gates, 1 OR gate)</div>
+
+  <h3>Example C: Convert JK Flip-Flop into D and T Flip-Flops</h3>
+  <ul>
+    <li><strong>JK &rarr; D:</strong> <code>J = D</code>, <code>K = D&#772;</code> (Connect D to J, and via one NOT gate to K).</li>
+    <li><strong>JK &rarr; T:</strong> <code>J = T</code>, <code>K = T</code> (Short J and K pins together and feed T).</li>
+  </ul>
+</section>
+
+<section class="section-card">
+  <h2>4. Quick Reference Summary of All 12 Conversions</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Conversion (Available &rarr; Required)</th><th>Boolean Equations</th><th>Gates Needed</th></tr></thead>
+      <tbody>
+        <tr><td>SR &rarr; JK</td><td><code>S = JQ&#772;, R = KQ</code></td><td>2 AND</td></tr>
+        <tr><td>SR &rarr; D</td><td><code>S = D, R = D&#772;</code></td><td>1 NOT</td></tr>
+        <tr><td>SR &rarr; T</td><td><code>S = TQ&#772;, R = TQ</code></td><td>2 AND</td></tr>
+        <tr><td>JK &rarr; SR</td><td><code>J = S, K = R</code></td><td>None (Direct)</td></tr>
+        <tr><td>JK &rarr; D</td><td><code>J = D, K = D&#772;</code></td><td>1 NOT</td></tr>
+        <tr><td>JK &rarr; T</td><td><code>J = T, K = T</code></td><td>None (Short J &amp; K)</td></tr>
+        <tr><td>D &rarr; SR</td><td><code>D = S + R&#772;Q</code></td><td>1 NOT, 1 AND, 1 OR</td></tr>
+        <tr><td>D &rarr; JK</td><td><code>D = JQ&#772; + K&#772;Q</code></td><td>1 NOT, 2 AND, 1 OR</td></tr>
+        <tr><td>D &rarr; T</td><td><code>D = T &oplus; Q</code></td><td>1 XOR</td></tr>
+        <tr><td>T &rarr; SR</td><td><code>T = SQ&#772; + RQ</code></td><td>2 AND, 1 OR</td></tr>
+        <tr><td>T &rarr; JK</td><td><code>T = JQ&#772; + KQ</code></td><td>2 AND, 1 OR</td></tr>
+        <tr><td>T &rarr; D</td><td><code>T = D &oplus; Q</code></td><td>1 XOR</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-card">
+  <h2>5. Possible University Exam Questions</h2>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q1. Convert an SR Flip-Flop into a JK Flip-Flop showing conversion table, K-maps, and logic diagram.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Follow Example A above: write 8-row conversion table (J, K, Q<sub>n</sub> &rarr; Q<sub>n+1</sub> &rarr; S, R), solve two 3-variable K-maps to get <code>S = JQ&#772;</code> and <code>R = KQ</code>, and draw Fig 2.1.</div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q2. Realize a T Flip-Flop using a D Flip-Flop, and a D Flip-Flop using a T Flip-Flop.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">
+      <ul>
+        <li><strong>D &rarr; T:</strong> Conversion table gives <code>D = 1</code> when <code>(T=0, Q=1)</code> or <code>(T=1, Q=0)</code> &rArr; <code>D = T &oplus; Q</code> (one XOR gate).</li>
+        <li><strong>T &rarr; D:</strong> Toggle whenever <code>D &ne; Q</code> &rArr; <code>T = D &oplus; Q</code> (also one XOR gate!).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="qa-item">
+    <button class="qa-q"><span>Q3. Convert a D Flip-Flop into a JK Flip-Flop.</span><span class="marks-badge">6 Marks</span></button>
+    <div class="qa-a">Since D excitation is simply <code>D = Q<sub>n+1</sub></code>, the 8-row conversion table yields <code>D = JQ&#772; + K&#772;Q</code>. Implement with 1 NOT gate (for K&#772;), 2 AND gates, and 1 OR gate feeding D.</div>
+  </div>
+</section>
+
+
+    <div class="page-footer-nav"><a class="btn" href="01-flip-flops.html">&larr; Module 1: Flip-Flops</a><a class="btn btn-primary" href="03-shift-registers.html">Module 3: Shift Registers &rarr;</a></div>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/simulators.js"></script>
+</body>
+</html>
